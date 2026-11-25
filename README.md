@@ -301,6 +301,27 @@ A economia já tinha 4 mercados (comida, ferramentas, luxo e remédios) com pre�
 - **Tratamento e moradia:** o preço do tratamento acompanha o preço dos remédios, e o limite de dinheiro para perder ou alugar uma moradia acompanha o custo de vida.
 - O painel **Economia** mostra os preços atuais já com esses efeitos, a estação, a colheita, a guerra, o custo de vida semanal e o preço do tratamento.
 
+### Comércio entre vilas e reinos
+
+- **Ação "Enviar mercadorias a outra vila ou reino"** (categoria Negócios). Vende o estoque do item escolhido (comida, ferramentas, luxo ou remédios) no destino escolhido. Os destinos são as vilas e os reinos que você já descobriu, e a lista mostra os preços locais e a tarifa.
+- **Quem pode:** quem tem ofício de comerciante (Comerciante ou Mercador da Guilda) ou um negócio de comércio (Barraca, Oficina, Ferraria, Alquimia, Loja, Caravana, Mensageria ou Casa de Câmbio).
+- **Preços regionais:** cada vila e reino tem seu próprio fator de preço por item, que oscila devagar. Comprar barato aqui e vender caro lá dá lucro, mas cada venda satura o mercado do destino (o preço cai até 30% e se recupera aos poucos).
+- **Tarifas:** o reino de origem (Valdoria) cobra 3%. Aliados, 0%. Reinos com boa relação, 5%. Relação neutra, 10%. Ruim, 18%. Hostil, 25%. Uma Casa de Câmbio reduz a tarifa à metade. Reinos em guerra com você fecham as estradas.
+- **Capacidade e risco:** cada viagem leva até 100 unidades (150 para comerciante, mais 50% por nível de Caravana). Há risco de bandidos, que levam de 30% a 60% da carga. O risco cresce com a distância e cai para comerciantes, com Caravana e com Mensageria.
+- **Bônus:** vender um item que seus negócios produzem rende +10%, e ser comerciante rende +10%. Cada viagem bem-sucedida a um reino melhora a relação com ele em 1.
+- **Comparação:** o log mostra quanto a venda renderia no mercado da vila, para você comparar.
+
+- **Comerciantes NPC:** NPCs com ofício de Comerciante ou com negócio próprio às vezes levam mercadorias a outras vilas e reinos. Cada viagem aproxima o preço regional do preço da vila e rende lucro ao NPC. Quanto menos comerciantes, mais os preços regionais se afastam, o que cria mais oportunidades para você.
+- **Histórico de preços:** o painel Economia tem um gráfico das últimas 104 semanas dos quatro mercados, com o preço atual de cada um.
+- **Melhores rotas:** o painel mostra as 3 rotas com maior margem (já descontada a tarifa) em relação ao preço da vila, para quem tem ofício ou negócio de comércio.
+- **Contratos de entrega:** vilas e reinos pedem quantidades de um item (50 a 100 unidades) em 8 a 14 semanas, com prêmio de 35% do valor de mercado. Para cumprir, envie ao destino pelo menos a quantidade pedida com a ação de enviar mercadorias. Cumprir melhora a relação com o reino em 5 e dá +1 de fama. Contratos vencidos custam metade do prêmio e -2 na relação. Há no máximo 3 abertos.
+
+### Custos e decretos de preço
+
+- **Aluguel do jogador:** adultos que não governam a vila pagam aluguel toda semana, junto com a comida.
+- **Ação "Pagar um tratamento de saúde":** recupera 25 de saúde, e o preço acompanha o dos remédios.
+- **Decretos (governante):** subsidiar a comida ou os remédios (-15% no preço, custa à tesouraria por semana), e taxar artigos de luxo (+10% no preço, rende à tesouraria). Os subsídios são cancelados se a tesouraria zerar.
+
 ## Vida própria dos NPCs
 
 Cada pessoa da vila age por conta própria, mesmo sem você:
