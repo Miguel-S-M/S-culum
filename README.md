@@ -289,6 +289,42 @@ Ação **Comprar edifícios** (Negócios). Cada obra leva 3 semanas. Só dá par
 | Barracão de treino | 350 | +1 treino aleatório por semana |
 | Posto de Guarda | 400 | +1 fama a cada 8 semanas |
 
+## Legado: o que acontece quando o personagem morre
+
+Ao morrer, você escolhe quem continua o legado entre os herdeiros adultos (16+): filhos, cônjuge e amigos próximos. Cada botão mostra a ambição de vida da pessoa, o dinheiro estimado que ela herda, o que acontece com os negócios e se ela mantém seus contatos.
+
+- **Imposto de herança:** se a vila tem um senhor que não é você, ele fica com 10% do dinheiro.
+- **Divisão do patrimônio (herdeiro da família):** o restante é dividido por pesos entre o herdeiro escolhido (peso 2), o cônjuge (1,5) e cada filho (1). O dinheiro dos outros vai para a riqueza deles, e fica no histórico de cada um.
+- **Herdeiro de fora da família:** fica com 20% do dinheiro, sem negócios, títulos ou contatos. O restante vai para a família.
+- **Negócios:** o herdeiro escolhido fica com os mais valiosos. Cada irmão adulto recebe um dos negócios de menor valor, que passa a ser dele como NPC.
+- **Contatos e rancores:** para quem é da família, o afeto das pessoas diminui um pouco (amigos com 60% e inimigos com 70% do que eram), mas os amigos próximos nunca caem abaixo de 25, e os rancores continuam. Para quem é de fora, o afeto cai para um quarto.
+- **Disputa pela herança:** irmãos muito ambiciosos podem ficar ressentidos e passar a ter afeto negativo por você.
+- **Outros efeitos:** o nível de "procurado" cai pela metade, os contratos de entrega abertos passam ao herdeiro, e o log registra a geração, com a contagem de contatos e rancores herdados.
+
+### Testamento, dívidas e Dinastia
+
+- **Testamento (Pessoas, "Fazer ou mudar o testamento"):** custa 30 e não passa tempo. Você indica um herdeiro adulto (filho, cônjuge ou amigo próximo). Quem for indicado recebe peso 3 na divisão (em vez de 2), ou 35% do dinheiro se for de fora da família (em vez de 20%). Na tela de morte ele aparece marcado como "indicado no testamento". Dá para trocar (custa 30 de novo e o antigo indicado perde 5 de afeto) ou revogar.
+- **Reação dos parentes:** ao fazer o testamento, filhos ambiciosos (Ambição acima de 65) podem perder 6 de afeto, e filhos leais (Lealdade acima de 60) ganham 3. Na sucessão, se o testamento for cumprido, a chance de um filho ambicioso ficar ressentido cai de 50% para 20% e os leais ganham 8 de afeto. Se você escolher outra pessoa, o indicado perde 25 de afeto e a chance de ressentimento sobe para 70%. Se o indicado morreu ou saiu da vila, o testamento fica sem efeito.
+- **Empréstimos (Negócios, "Pedir empréstimo"):** uma dívida por vez, com valores de 50, 100 ou 200. O senhor da vila empresta com juros entre 0,4% e 1,2% por semana: quanto maior sua fama, menor o juro (cai 0,02 ponto por ponto de fama). Os 200 exigem fama 10 ou um negócio. Até 5 NPCs adultos com afeto 20 ou mais e posses suficientes emprestam 50 ou 100, com juros entre 0,8% e 2,5% por semana, menores quanto maior o afeto deles por você. "Pagar a dívida" paga o máximo que você puder e não passa tempo.
+- **Cobrança:** depois de 8 semanas sem pagar, e a cada 4 semanas, o credor cobra. Se você tem dinheiro, ele leva 30% (senhor) ou 25% (NPC) da dívida. Se não tem, o senhor sobe seu nível de "procurado" em 1 e o NPC perde 4 de afeto por você. Se o credor morrer ou deixar de ser senhor, a dívida é esquecida.
+- **Dívida na morte:** o imposto de herança é calculado primeiro, e o patrimônio paga a dívida antes da divisão. Se sobrar dívida, ela passa ao herdeiro da família. O herdeiro de fora não assume nada, e o credor NPC perde 10 de afeto pelo herdeiro. A prévia de cada herdeiro mostra quanto da dívida o patrimônio paga e quanto sobra.
+- **Aba Dinastia (painel Status):** mostra a árvore de gerações, com cada antepassado, a causa da morte, o ofício, as maiores conquistas (títulos, cargos, governo, negócios, fama e maior fortuna), a dívida com que morreu e quem o sucedeu (com a relação e se foi pelo testamento). No topo aparecem o número de gerações, a maior fortuna da dinastia, o testamento atual e a dívida atual.
+
+- **Legado no testamento (Pessoas, "Deixar um legado no testamento"):** custa 20 e não passa tempo. Você escolhe entre órfãos e protegidos, ou a sua instituição (dojo, torre, templo ou círculo). Na morte, 15% do patrimônio (depois do imposto e da dívida) vai para eles. Cada órfão ou protegido ganha afeto e ajuda. A instituição passa ao herdeiro, com +8 de reputação e +2 alunos, em vez de se perder. A prévia dos herdeiros mostra o valor.
+- **Disputa de herança:** depois da sucessão, um filho ressentido (afeto -20 ou menos) tem 70% de chance de contestar a herança, de 3 a 8 semanas depois. O evento oferece três saídas: fazer acordo (paga 25% do seu dinheiro, afeto +35), recusar (50% de chance de perder 20% do dinheiro na justiça e afeto -15, senão ele desiste magoado) ou pedir mediação ao senhor da vila (30, 70% de chance de resolver). A mediação só aparece se houver senhor da vila.
+
+## Oportunidades e missões espontâneas
+
+- **Ofertas:** a cada semana há 12% de chance de surgir uma oferta nova (até 3 abertas ao mesmo tempo). O tipo depende do seu ofício, fama e cargo: escolta (guarda, mensageiro, comerciante, artista marcial, mago), investigação (guarda, estudioso, avaliador, mensageiro ou quem tem cargo/título), caça (guarda, artista marcial, mago, pescador, agricultor ou fama 15) e mediação (sacerdote, curandeiro, estudioso, cargo ou fama 20). Quem não se encaixa recebe escolta ou caça.
+- **Quem oferece:** NPCs, grandes casas (com fama 8 ou mais) e o governo (para quem tem cargo, título ou é guarda). Casas pagam 60% a mais e o governo 40% a mais. O título soma 10 de prêmio por nível.
+- **Aceitar, recusar ou perder:** na categoria Missões, "Aceitar uma oferta" (máximo de 2 ativas) e "Recusar uma oferta" (o afeto de quem ofereceu cai 4, ou 6 no caso de casa). Cada oferta aberta tem 7% de chance por semana de ser aceita por outro NPC, e vence depois de 3 a 6 semanas sem resposta.
+- **Cumprir:** "Cumprir uma missão aceita" custa 20 de fôlego e abre um evento com 3 abordagens, cada uma com chance, risco de saúde e multiplicador de prêmio (por exemplo, o atalho na escolta paga 1,5 vez mais, mas fere mais). A chance sobe com a habilidade no ofício e com a saúde. Sucesso paga o prêmio, dá fama e melhora a relação. Fracasso fere (a saúde nunca cai abaixo de 1), piora a relação e tira 1 de fama. Subornar na mediação tem 20% de chance de render +1 de "procurado".
+- **Prazo:** missão aceita tem de 5 a 9 semanas. Se vencer, perde 1 de fama e a relação cai 5. Missões em andamento são canceladas quando o personagem morre.
+- **Aba Missões (painel Status):** lista as missões ativas e as ofertas abertas, com prazos.
+- **Caça com combate:** nas caças, as três abordagens abrem o combate em tela cheia contra uma criatura (lobo-das-sombras, javali gigante, urso cavernoso, grifo ferido ou serpente das ravinas). A emboscada começa com a criatura a 75% da vida (prêmio ×1), as armadilhas a 60% (prêmio ×0,8) e a caçada direta a 100% (prêmio ×1,8). Vencer paga o prêmio da missão além do ganho normal do combate. Fugir ou ser derrotado conta como fracasso da missão.
+- **Cadeias de missões:** cada NPC, casa ou o governo tem uma confiança com você. Ela sobe 1 a cada missão cumprida e cai 1 ao falhar ou deixar o prazo vencer. A cada 2 pontos o nível sobe, até o nível 4. Quem confia em você oferece missões mais bem pagas (+35% por nível) e mais arriscadas: -5 de chance e +4 de dano por nível, e se você falhar a relação cai 2 a mais por nível e a fama cai 1 a mais por nível. Sucesso também rende +1 de afeto e +1 de fama por nível. Quando há confiança, 45% das ofertas novas vêm de quem já confia em você. O log avisa quando o nível sobe, e a aba Missões lista a confiança de cada um.
+- **Aviso na tela:** o botão da categoria Missões mostra 🔔 e o número de ofertas abertas. Um cartão no topo mostra a oferta que vence primeiro, com um botão "Ver ofertas" que abre a categoria. Missões a 2 semanas do prazo ganham um cartão de aviso.
+
 ## Economia: estações, colheita, guerra e custo de vida
 
 A economia já tinha 4 mercados (comida, ferramentas, luxo e remédios) com preços por oferta e demanda. Agora há mais camadas por cima:
