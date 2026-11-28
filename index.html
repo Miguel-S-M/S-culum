@@ -831,7 +831,7 @@ function revM(){var w=W(),u=PA.filter(function(p){return!w.mf[p.id];});if(!u.len
 var _dc=disc;disc=function(){var p=_dc();if(rnd()<.18)revM();return p;};
 NA.master=function(){var P=PA.find(function(x){return x.id===$('pa').value;}),m=S.me;if(!P||!W().mf[P.id]){msg('Você ainda não encontrou o mestre deste caminho. Explore, viaje e converse para ouvir rumores.');return false;}if(m.m<25||m.en<15){msg('Custa 25 de dinheiro e 15 de fôlego.');return false;}m.m-=25;m.en-=15;m.ms=m.ms||{};XP=function(){return mini('Treino com '+MST(P),MG[P.e],5,function(s){if(s>=3){m.ms[P.id]=(m.ms[P.id]||0)+1;m.tr[P.e]+=3+s;m.k+=2;lg('Treinou com '+MST(P)+' ('+s+'/5): lição '+m.ms[P.id]+'.');}else{m.tr[P.e]+=1;lg('O treino com '+MST(P)+' foi mal ('+s+'/5). O mestre pede que volte.');}});};return true;};
 var _mt=mkTech;mkTech=function(ei,a){_mt(ei,a);var m=S.me,t=(m.tq||[])[m.tq.length-1],P=m.pa&&PA.find(function(x){return x.id===m.pa[ei];});if(t&&P){t.n=P.n+': '+t.n;t.p=Math.round(t.p*1.25);t.c=Math.max(8,t.c-3);lg('O caminho '+P.n+' moldou a técnica: mais forte e mais barata.');}};
-var PS=[['sang','Sanguinário','+20% de dano contra humanos',function(m){return(m.kh||0)>=10;}],['labor','Mãos Calejadas','+10% no salário',function(m){return ac(m,'work')>=30;}],['pers','Língua de Prata','o afeto cresce sozinho',function(m){return ac(m,'soc')+ac(m,'talk')>=25;}],['estu','Mente Afiada','+1 conhecimento a cada 4 semanas',function(m){return ac(m,'study')>=25;}],['cari','Coração Generoso','+1 fama a cada 8 semanas',function(m){return ac(m,'charity')>=8;}],['somb','Passos Sombrios','reduz o quanto você é procurado',function(m){return ac(m,'smug')+ac(m,'blackm')>=5;}],['viaj','Pé na Estrada','expedições rendem mais rumores',function(m){return ac(m,'travel')+ac(m,'seek')>=8;}]];
+var PS=[['sang','Sanguinário','+20% de dano contra humanos',function(m){return(m.kh||0)>=10;}],['labor','Mãos Calejadas','+10% no salário',function(m){return ac(m,'work')>=30;}],['pers','Língua de Prata','o afeto cresce sozinho',function(m){return ac(m,'soc')+ac(m,'talk')>=25;}],['estu','Mente Afiada','+1 conhecimento a cada 4 semanas',function(m){return ac(m,'study')>=25;}],['cari','Coração Generoso','+1 fama a cada 8 semanas',function(m){return ac(m,'charity')>=8;}],['somb','Pés de Veludo','reduz o quanto você é procurado',function(m){return ac(m,'smug')+ac(m,'blackm')>=5;}],['viaj','Pé na Estrada','expedições rendem mais rumores',function(m){return ac(m,'travel')+ac(m,'seek')>=8;}]];
 function ac(m,k){return(m.ac||{})[k]||0;}function hp(id){return(S.me.ps||[]).indexOf(id)>=0;}
 function chkP(){var m=S.me;m.ps=m.ps||[];PS.forEach(function(p){if(m.ps.indexOf(p[0])<0&&p[3](m)){m.ps.push(p[0]);lg('Nova passiva: '+p[1]+' ('+p[2]+').');}});}
 function hum(n){return!/Lobo|Cervo|Raposa|Coruja|Dragão|Wyvern|Fênix|Unicórnio|Grifo/.test(n);}
@@ -1571,11 +1571,11 @@ var _tkE=tick;tick=function(){_tkE();var m=S.me;
   pend={x:'Disputa de herança: '+x.n,d:x.n+' contesta a herança e exige parte do patrimônio. Se ignorar, pode custar mais caro.',o:os};return;}}
  if(!m||S.over)return;var q0=S.qs=S.qs||[];if(q0.filter(function(q){return!q.st;}).length<3&&rnd()<.12)qnew();
  S.qs=S.qs.filter(function(q){if(q.st){if(S.week>q.due){qrel(q,-5);m.fm=Math.max(0,(m.fm||0)-1);S.qc=S.qc||{};S.qc[qk(q)]=Math.max(0,(S.qc[qk(q)]||0)-1);lg('Você deixou vencer a '+qdesc(q)+'.');return false;}return true;}
-  if(rnd()<.07){var rv=S.npcs.filter(function(p){return!p.dead&&p.age>=18;});if(rv.length)lg(pk(rv).n+' aceitou antes de você: '+qdesc(q)+'.');return false;}
+  if(qriv(q))return false;
   if(S.week>q.exp){lg('A oferta de '+qdesc(q)+' venceu sem resposta.');return false;}return true;});};
 var _stM=stat;stat=function(){_stM();var b=$('stabs'),e=$('stat');if(!b||!e||!S.me||!S.me.tr)return;b.insertAdjacentHTML('beforeend','<button class="btn '+(stab==='mis'?'':'alt')+'" onclick="stTab(\'mis\')">Missões</button>');if(stab==='mis')e.innerHTML=misHtml();};
 /* ===== v9: cadeias de missões, caça com combate em tela cheia e aviso na tela ===== */
-function qn(q){return MQ[q.t].n+(q.tr?' (nível '+(q.tr+1)+')':'');}
+function qn(q){return(q.t==='hist'?'Especial: '+ST[q.sid].n:MQ[q.t].n)+(q.tr?' (nível '+(q.tr+1)+')':'');}
 function gkey(g,gi){return g+':'+(gi===null||gi===undefined?'g':gi);}
 function qk(q){return q.key||gkey(q.g,q.gi);}
 function gname(g,gi){if(g==='npc'){var p=byId(gi);return p&&!p.dead?p.n:null;}if(g==='casa'){var h=W().fh[gi];return h&&h.f?'a '+h.n:null;}var l=S.lord&&S.lord!=='me'?byId(S.lord):null;return l?l.n:'o Reino';}
@@ -1593,7 +1593,7 @@ qnew=function(){var m=S.me,j=m.job,pos=(m.of||0)>=1||(m.ti||0)>=1,ts=[];
   if(hs.length&&(m.fm||0)>=8)gs.push('casa');if(gov)gs.push('gov');g=pk(gs);
   if(g==='npc'){var c=S.npcs.filter(function(p){return!p.dead&&p.age>=18&&p.rel>-30;});if(!c.length)return;gi=pk(c).id;}else if(g==='casa')gi=pk(hs);}
  var gn=gname(g,gi);if(!gn)return;var key=gkey(g,gi),tr=qtier(key),pay=Math.round((ri(25,55)+(m.ti||0)*10)*gmu(g)*(1+.35*tr)),ex=ri(3,6),du=ri(5,9);
- S.qid=(S.qid||0)+1;var q={id:S.qid,t:t,g:g,gn:gn,gi:gi,pay:pay,exp:S.week+ex,du:du,st:0,tr:tr,key:key};S.qs.push(q);
+ S.qid=(S.qid||0)+1;var q={id:S.qid,t:t,g:g,gn:gn,gi:gi,pay:pay,exp:S.week+ex,du:du,st:0,tr:tr,key:key};if(tr>=2&&rnd()<.5){q.t='hist';q.sid=ri(0,ST.length-1);q.pay=Math.round(q.pay*1.5);q.du+=3;}S.qs.push(q);
  lg('Nova oferta: '+qn(q).toLowerCase()+' para '+gn+' (prêmio '+pay+'). Responda em '+ex+' semanas.');};
 function qwin(q,mu,ht){var m=S.me,pay=Math.round(q.pay*mu),t=q.tr||0;m.m+=pay;fa((q.g==='npc'?1:2)+t);qrel(q,(q.g==='npc'?8:4)+t);m.qd=(m.qd||0)+1;
  S.qc=S.qc||{};var o=qtier(qk(q));S.qc[qk(q)]=(S.qc[qk(q)]||0)+1;var n=qtier(qk(q));lg('Missão cumprida: '+qdesc(q)+'. Prêmio de '+pay+'.');
@@ -1605,8 +1605,8 @@ var HB=['Lobo-das-sombras','Javali gigante','Urso cavernoso','Grifo ferido','Ser
 NA.qdo=function(){var m=S.me,q=qact().find(function(x){return x.id===+$('pl').value;});if(!q){msg('Escolha uma missão ativa.');return false;}if(m.en<20){msg('Você precisa de 20 de fôlego.');return false;}m.en-=20;var T=MQ[q.t],tr=q.tr||0;
  XP=function(){return{x:qn(q)+' para '+q.gn,d:T.d+' Prêmio: '+q.pay+'. '+(q.t==='caca'?'Você vai enfrentar a criatura em combate. Como se prepara?':'Como você vai agir?'),
   o:T.o.map(function(x,i){return[x,i];}).filter(function(z){return z[0][4]<=m.m;}).map(function(z){var x=z[0],i=z[1];
-   if(q.t==='caca')return ob(x[0]+' (a criatura começa com '+Math.round(HF[i]*100)+'% da vida, prêmio ×'+x[2]+')',function(){foe('mq',[pk(HB),45+tr*10+ri(0,10),6+tr*2,11+tr*2,10]);var c=S.cb;c.ctx='mq';c.q=q.id;c.mu=x[2];c.e.hp=Math.max(1,Math.round(c.e.mhp*HF[i]));c.l.push('Você começa a caçada: '+x[0].toLowerCase()+'.');});
-   var c=qch(m,x[1]-tr*5),hu=x[3]+tr*4;return ob(x[0]+' ('+c+'% de chance, risco: -'+hu+' de saúde)',function(){S.qs=S.qs.filter(function(y){return y.id!==q.id;});if(x[4])lm(x[4]);if(rnd()*100<c)qwin(q,x[2],x[5]);else qlose(q,x[3]);});})};};return true;};
+   if(q.t==='caca')return ob(x[0]+' (a criatura começa com '+Math.round(HF[i]*100)+'% da vida, prêmio ×'+x[2]+')',function(){q.oi=i;q.ol=x[0];foe('mq',[pk(HB),45+tr*10+ri(0,10),6+tr*2,11+tr*2,10]);var c=S.cb;c.ctx='mq';c.q=q.id;c.mu=x[2];c.e.hp=Math.max(1,Math.round(c.e.mhp*HF[i]));c.l.push('Você começa a caçada: '+x[0].toLowerCase()+'.');});
+   var c=qch(m,x[1]-tr*5),hu=x[3]+tr*4;return ob(x[0]+' ('+c+'% de chance, risco: -'+hu+' de saúde)',function(){q.oi=i;q.ol=x[0];S.qs=S.qs.filter(function(y){return y.id!==q.id;});if(x[4])lm(x[4]);if(rnd()*100<c)qwin(q,x[2],x[5]);else qlose(q,x[3]);});})};};return true;};
 var _ce8=cbEnd;cbEnd=function(){var c=S.cb,won=c&&c.ctx==='mq'&&c.e.hp<=0;_ce8();if(c&&c.ctx==='mq'){var q=(S.qs||[]).find(function(z){return z.id===c.q;});if(q){S.qs=S.qs.filter(function(z){return z.id!==q.id;});if(won)qwin(q,c.mu,0);else qlose(q,0);save();draw();}}};
 var _mh=misHtml;misHtml=function(){var h=_mh(),qc=S.qc||{},ks=Object.keys(qc).filter(function(k){return qc[k]>0;});
  if(ks.length)h+='<p class="sd" style="margin:6px 0 2px"><b>Confiança de quem oferece missões</b></p>'+ks.map(function(k){var a=k.split(':'),n=gname(a[0],a[0]==='gov'?null:+a[1]);return n?srow('🤝',n,'Confiança '+qc[k]+' (oferece missões de nível '+(qtier(k)+1)+'). Sobe a cada missão cumprida e cai 1 ao falhar ou perder o prazo; a cada 2 pontos o nível sobe, até o 4.'):'';}).join('');return h;};
@@ -1615,6 +1615,335 @@ var _drF=draw;draw=function(){_drF();var ev=$('ev');if(!ev||!S.me||S.over||S.cb|
  if(o.length){var q=o.slice().sort(function(x,y){return x.exp-y.exp;})[0];h+='<div class="ev"><h2>📨 '+(o.length>1?o.length+' ofertas abertas':'Nova oferta')+'</h2><p>'+qn(q)+' para '+q.gn+': prêmio '+q.pay+'. '+(q.exp-S.week<=1?'Vence esta semana.':'Responda em '+Math.max(0,q.exp-S.week)+' semanas.')+'</p><button class="btn alt" onclick="setCat(\'Missões\')">Ver ofertas</button></div>';}
  var u=a.filter(function(q){return q.due-S.week<=2;});if(u.length)h+='<div class="ev"><h2>⏳ Missão perto do prazo</h2><p>'+u.map(function(q){return qn(q)+' para '+q.gn+' (em '+Math.max(0,q.due-S.week)+' sem.)';}).join('; ')+'.</p></div>';
  if(h)ev.innerHTML=h;};
+
+/* ===== v10: emboscada nas escoltas, missões especiais em etapas e rival de missões ===== */
+var BD=['Salteador da estrada','Bando de ladrões','Bandoleiro armado'],AMB=[.35,.6,.25];
+var ST=[{n:'O comboio desaparecido',s:[
+ {d:'Um comboio sumiu na estrada. Por onde começar?',o:[['Seguir as pegadas na lama',70,2,0,6],['Perguntar aos viajantes da estalagem',90,1,0,0],['Vigiar a estrada à noite, do alto da colina',55,3,0,12]]},
+ {d:'Você encontra o acampamento dos ladrões. O que faz?',o:[['Esperar e contar os guardas',85,1,0,0],['Entrar disfarçado de mercador',60,3,0,8],['Atacar de surpresa',45,3,0,16]]},
+ {d:'O chefe do bando se rende e pede clemência.',o:[['Levá-lo preso ao mandante',80,2,1,0],['Soltá-lo em troca do paradeiro da carga',65,3,0,4],['Ficar com parte da carga em segredo',50,1,0,0]]}],
+ e:['Você recuperou o comboio inteiro e o bando foi preso.','Parte da carga voltou e o mandante ficou satisfeito.','O comboio se perdeu e o bando escapou.']},
+ {n:'O segredo do cofre',s:[
+ {d:'Alguém abriu um cofre guardado e sumiu com seu conteúdo. Quem interrogar primeiro?',o:[['Os criados da casa',85,1,0,0],['Os vizinhos que ouviram barulho',70,2,0,3],['O próprio dono, que parece nervoso',55,3,0,0]]},
+ {d:'Todas as pistas apontam para um suspeito poderoso. Como agir?',o:[['Reunir provas com calma',80,2,1,0],['Revistar a casa dele à noite',50,3,0,14],['Avisar o senhor da vila',90,1,0,0]]},
+ {d:'O suspeito oferece dinheiro para você esquecer o caso.',o:[['Recusar e denunciar',75,3,0,6],['Aceitar metade e entregar o caso incompleto',60,1,0,0],['Fingir aceitar e armar uma armadilha',50,3,0,8]]}],
+ e:['O culpado foi desmascarado e o cofre foi recuperado.','O caso foi resolvido pela metade, sem todas as provas.','O suspeito escapou e o mandante perdeu a confiança no caso.']},
+ {n:'A disputa dos pastos',s:[
+ {d:'Dois povoados brigam por um pasto. Por onde começar?',o:[['Ouvir os dois lados em público',80,2,1,0],['Visitar o pasto e medir a terra',90,1,0,0],['Conversar a sós com os líderes',65,3,0,0]]},
+ {d:'Os ânimos esquentam e há ameaça de briga.',o:[['Acalmar os ânimos com palavras firmes',70,2,0,3],['Propor uma prova de força limpa entre os dois',55,3,0,10],['Chamar a guarda',90,1,0,0]]},
+ {d:'Falta decidir o pasto de uma vez por todas.',o:[['Dividir o pasto ao meio',85,2,1,0],['Revezar o pasto por estações',65,3,0,0],['Dar o pasto a quem pagar mais',50,1,0,0]]}],
+ e:['Os dois povoados fizeram as pazes e a região comemorou.','A briga acabou, mas ficou um ressentimento.','A disputa degringolou e o mandante ficou desapontado.']}];
+MQ.hist={n:'Especial',d:'Uma missão especial em várias etapas.',o:[]};
+function stg(q,i,sc){var S0=ST[q.sid],g=S0.s[i],m=S.me;return{x:S0.n+' ('+(i+1)+'/'+S0.s.length+')',d:g.d,o:g.o.map(function(x,xi){var c=qch(m,x[1]-((q.tr||2)-1)*3);return ob(x[0]+' ('+c+'% de chance'+(x[4]?', risco: -'+x[4]+' de saúde':'')+')',function(){var w=rnd()*100<c;sc+=w?x[2]:x[3];q.tg=q.tg||{};var tgk=STG[q.sid][i][xi];q.tg[tgk]=(q.tg[tgk]||0)+1;if(!w&&x[4])m.h=Math.max(1,m.h-x[4]);lg('Etapa '+(i+1)+': "'+x[0]+'" '+(w?'deu certo.':'não deu certo.'));if(i+1<S0.s.length)pend=stg(q,i+1,sc);else endStory(q,sc);});})};}
+function endStory(q,sc){var S0=ST[q.sid];S.qs=S.qs.filter(function(z){return z.id!==q.id;});
+ if(sc>=6){qwin(q,2,0);fa(3);S.qc[qk(q)]=(S.qc[qk(q)]||0)+1;lg(S0.e[0]+' (pontuação '+sc+'/9, final completo: prêmio dobrado e +1 de confiança extra).');}
+ else if(sc>=3){qwin(q,1.2,0);lg(S0.e[1]+' (pontuação '+sc+'/9).');}else{qlose(q,10);lg(S0.e[2]+' (pontuação '+sc+'/9).');}}
+NA.qdo=function(){var m=S.me,q=qact().find(function(x){return x.id===+$('pl').value;});if(!q){msg('Escolha uma missão ativa.');return false;}if(m.en<20){msg('Você precisa de 20 de fôlego.');return false;}m.en-=20;var T=MQ[q.t],tr=q.tr||0;
+ if(q.t==='hist'){XP=function(){return stg(q,0,0);};return true;}
+ XP=function(){return{x:qn(q)+' para '+q.gn,d:T.d+' Prêmio: '+q.pay+'. '+(q.t==='caca'?'Você vai enfrentar a criatura em combate. Como se prepara?':(q.t==='escolta'?'A estrada pode esconder bandidos. Qual caminho seguir?':'Como você vai agir?')),
+  o:T.o.map(function(x,i){return[x,i];}).filter(function(z){return z[0][4]<=m.m;}).map(function(z){var x=z[0],i=z[1];
+   if(q.t==='caca')return ob(x[0]+' (a criatura começa com '+Math.round(HF[i]*100)+'% da vida, prêmio ×'+x[2]+')',function(){q.oi=i;q.ol=x[0];foe('mq',[pk(HB),45+tr*10+ri(0,10),6+tr*2,11+tr*2,10]);var c=S.cb;c.ctx='mq';c.q=q.id;c.mu=x[2];c.e.hp=Math.max(1,Math.round(c.e.mhp*HF[i]));c.l.push('Você começa a caçada: '+x[0].toLowerCase()+'.');});
+   if(q.t==='escolta'){var pa=Math.min(85,Math.round((AMB[i]+tr*.05)*100));return ob(x[0]+' (chance de emboscada '+pa+'%, prêmio ×'+x[2]+')',function(){q.oi=i;q.ol=x[0];if(x[4])lm(x[4]);
+    if(rnd()*100<pa){foe('mq',[pk(BD),40+tr*10+ri(0,10),5+tr*2,10+tr*2,10]);var c=S.cb;c.ctx='mq';c.q=q.id;c.mu=x[2];if(i===2)c.e.hp=Math.max(1,Math.round(c.e.mhp*.7));c.l.push('Bandidos atacam a escolta!');}
+    else{S.qs=S.qs.filter(function(y){return y.id!==q.id;});qwin(q,x[2],0);lg('A viagem foi tranquila.');}});}
+   var c=qch(m,x[1]-tr*5),hu=x[3]+tr*4;return ob(x[0]+' ('+c+'% de chance, risco: -'+hu+' de saúde)',function(){q.oi=i;q.ol=x[0];S.qs=S.qs.filter(function(y){return y.id!==q.id;});if(x[4])lm(x[4]);if(rnd()*100<c)qwin(q,x[2],x[5]);else qlose(q,x[3]);});})};};return true;};
+/* rival de missões */
+function qriv(q){var r=S.rv?byId(S.rv):null;
+ if(r&&!r.dead&&rnd()<.12){S.rvn=(S.rvn||0)+1;S.rc=S.rc||{};S.rc[qk(q)]=(S.rc[qk(q)]||0)+1;S.qc=S.qc||{};var cut=(S.qc[qk(q)]||0)>0;if(cut)S.qc[qk(q)]--;r.rel=Math.max(-100,r.rel-2);lg(r.n+', seu rival, aceitou antes de você: '+qdesc(q)+'.'+(cut?' A confiança de '+q.gn+' em você caiu.':''));return true;}
+ if(rnd()<.03){var c=S.npcs.filter(function(p){return!p.dead&&p.age>=18&&(!r||p.id!==r.id);});if(c.length)lg(pk(c).n+' aceitou antes de você: '+qdesc(q)+'.');return true;}return false;}
+var _qw=qwin;qwin=function(q,mu,ht){_qw(q,mu,ht);var r=S.rv?byId(S.rv):null;if(r&&!r.dead){S.rvw=(S.rvw||0)+1;if(rnd()<.3){r.rel=Math.max(-100,r.rel-3);}}};
+var _tkG=tick;tick=function(){_tkG();var m=S.me;if(!m||S.over)return;var r=S.rv?byId(S.rv):null;
+ if(!r||r.dead){if(S.week>=12&&rnd()<.3){var c=S.npcs.filter(function(p){return!p.dead&&p.age>=18&&!p.pf&&p.id!==S.lord;});if(c.length){var sm=c.filter(function(p){return p.job===m.job;});r=pk(sm.length?sm:c);S.rv=r.id;S.rvn=0;S.rvw=0;lg(r.n+' passou a disputar as mesmas missões que você.');}}}};
+var _mh2=misHtml;misHtml=function(){var h=_mh2(),r=S.rv?byId(S.rv):null;if(r&&!r.dead)h+='<p class="sd" style="margin:6px 0 2px"><b>Rival de missões</b></p>'+srow('⚔️',r.n+' ('+r.job+')','Placar: você '+(S.rvw||0)+' × '+(S.rvn||0)+' ele. Cada oferta aberta tem 12% de chance por semana de ser tomada por ele, o que derruba 1 ponto da sua confiança com o mandante.');return h;};
+
+/* ===== v11a: raridades, dons genéticos, técnicas e passivas ocultas, recompensas de missão e cards ===== */
+var RN=['','Comum','Incomum','Raro','Épico','Lendário'],TGN={f:'força',a:'astúcia',m:'misericórdia',g:'ganância'};
+var FXL={dm:function(v){return'+'+Math.round(v*100)+'% de dano em combate';},df:function(v){return'-'+Math.round(v*100)+'% de dano recebido';},rd:function(v){return'+'+Math.round(v*100)+'% de dano à distância';},ob:function(v){return'+'+Math.round(v*100)+'% de dano de objetos do ambiente';},ev:function(v){return(v>=0?'+':'')+Math.round(v*100)+'% de esquiva';},bd:function(v){return'+'+Math.round(v*100)+'% de dano contra feras';},fire:function(v){return'+'+Math.round(v*100)+'% de dano de fogo';},sh:function(v){return'+'+Math.round(v*100)+'% de esquiva nas sombras';},gd:function(v){return(v>=0?'+':'')+v+' de renda por semana';},fm:function(v){return(v>=0?'+':'')+v+' de fama a cada 4 semanas';},rn:function(v){return'+'+v+' de energia por semana';}};
+function fxTxt(f,s){var r=[];Object.keys(f||{}).forEach(function(k){if(FXL[k])r.push(FXL[k](Math.round(f[k]*(s||1)*100)/100));});return r;}
+var REG={};
+[['drag','gen','Sangue de Dragão',5,'🐲','Escamas finas sob a pele: o fogo pouco o fere e suas chamas queimam mais forte.',{fire:.25,df:.04},'Nasce com o dom (muito raro). Filhos herdam com 40% de chance por pai ou mãe.'],
+ ['noit','gen','Visão Noturna',3,'👁️','Enxerga no escuro: revela objetos escondidos nos combates e move-se melhor nas sombras.',{sh:.12},'Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe.'],
+ ['osso','gen','Ossos de Ferro',3,'🦴','Ossos densos que absorvem pancadas.',{df:.08},'Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe.'],
+ ['cora','gen','Coração Duplo',4,'🫀','Dois ritmos de sangue: recupera energia sozinho a cada semana.',{rn:4},'Nasce com o dom (muito raro). Filhos herdam com 40% de chance por pai ou mãe.'],
+ ['aguia','gen','Olhos de Águia',3,'🦅','Mira perfeita: ataques à distância causam mais dano.',{rd:.12},'Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe.'],
+ ['sombr','gen','Sangue das Sombras',4,'🌑','Nasce sabendo Passos Sombrios, a arte de se mover pelas sombras.',{sh:.06},'Nasce com o dom (muito raro). Filhos herdam com 40% de chance por pai ou mãe.'],
+ ['punho','gen','Punhos Ancestrais',3,'👊','Força herdada de gerações de lutadores.',{dm:.07},'Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe.'],
+ ['alma','gen','Alma Antiga',5,'✨','Uma alma que já viveu muitas vidas: mais dano, mais resistência e mais energia.',{dm:.05,df:.05,rn:2},'Nasce com o dom (muito raro). Filhos herdam com 40% de chance por pai ou mãe.'],
+ ['pred','gen','Faro de Predador',3,'🐺','Sente o medo das feras: mais dano contra animais.',{bd:.14},'Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe.'],
+ ['sombra','tec','Passos Sombrios',3,'🌑','Desliza de sombra em sombra, sem ser visto.',{sh:.1},'Ter a passiva Pés de Veludo e vencer 3 combates. Também vem de nascença (Sangue das Sombras) ou de uma missão especial.','Teleporta até o alvo quando há sombra no ambiente, deixa o inimigo sem reação e prepara um golpe pelas costas (×1,6, até ×2 no nível 3). Custa 12.'],
+ ['metal','tec','Metalurgia',2,'⚒️','Conhecimento de forja: armas melhores e armadura improvisada.',{dm:.05,df:.05},'12 semanas de trabalho sendo ferreiro ou tendo uma ferraria.','Tempera sua arma: +35% de dano por 4 turnos. Custa 14.'],
+ ['ponta','tec','Pontaria Mortal',3,'🎯','Tiros certeiros: mais dano à distância.',{rd:.12},'Acertar 12 ataques à distância em combate.','Tiro Certeiro: dano que cresce 25% por nível de distância, com 25% de chance de crítico. Custa 10.'],
+ ['ambi','tec','Mestre do Ambiente',3,'🧰','Usa tudo ao redor como arma: objetos causam mais dano, tudo serve de faísca e nada fica escondido.',{ob:.5},'Usar objetos do ambiente em combate 10 vezes.','Passiva: revela objetos escondidos e permite acender barris e capim sem fonte de fogo.'],
+ ['salto','tec','Salto Acrobático',2,'🤸','Reposiciona-se num salto e esquiva do próximo golpe.',{ev:.04},'Fugir de 3 combates, ou ser ensinado numa missão especial.','Fecha a distância (ou se afasta, se já estiver colado) e esquiva do próximo golpe. Custa 8.'],
+ ['chama','tec','Chama Controlada',3,'🔥','Conduz o fogo à distância: acende objetos e queima inimigos por vários turnos.',{fire:.2},'Incendiar objetos 5 vezes em combate.','Ataque de fogo à distância que queima por 3 turnos e detona um barril de óleo se houver. Custa 12.'],
+ ['grito','tec','Grito de Guerra',2,'📣','Um berro que paralisa os inimigos próximos e anima você.',{dm:.03},'Vencer 10 combates, ou ser ensinado numa missão especial.','Inimigos a até 1 de distância têm 50% de chance de perder a vez; seus golpes ficam 30% mais fortes por 3 turnos. Custa 10.'],
+ ['facas','tec','Chuva de Facas',3,'🗡️','Uma saraivada que atinge todos os inimigos, perto ou longe.',{rd:.06},'Arremessar objetos 8 vezes em combate.','Ataque à distância contra todos os inimigos. Custa 14.'],
+ ['raio','tec','Raio em Cadeia',4,'⚡','Um raio salta de inimigo em inimigo, mais forte na água.',{},'Mana no nível 3 e usar objetos do ambiente 5 vezes.','Atinge todos os inimigos; ×1,6 se houver água no ambiente. Custa 18.'],
+ ['sfrio','hpa','Sangue Frio',2,'🧊','Quanto mais perto da morte, mais calmo: recebe menos dano.',{df:.05},'Vencer 3 combates com 20 de saúde ou menos.'],
+ ['cacaf','hpa','Caçador de Feras',2,'🏹','Conhece os hábitos dos animais: mais dano contra feras.',{bd:.2},'Derrotar 12 feras.'],
+ ['mira','hpa','Mira Firme',2,'🎯','Mão firme: ataques à distância mais fortes.',{rd:.1},'Acertar 20 ataques à distância.'],
+ ['maol','hpa','Mão Leve',2,'🤾','Arremessa qualquer coisa com precisão.',{ob:.25},'Arremessar objetos 10 vezes.'],
+ ['sobr','hpa','Sobrevivente',2,'🛡️','Sabe a hora de sair: esquiva um pouco mais.',{ev:.05},'Fugir de 5 combates.'],
+ ['pirot','hpa','Pirotécnico',3,'💥','Explosões o seguem: mais dano de fogo.',{fire:.15},'Incendiar objetos 3 vezes.'],
+ ['lend','hpa','Lenda Viva',3,'🏆','Histórias de suas lutas correm a região: ganha fama com o tempo.',{fm:1},'Vencer 40 combates.'],
+ ['barg','hpa','Faro de Barganha',2,'💰','Cheiro de bom negócio: renda extra por semana.',{gd:2},'20 semanas em ações de negócio (abrir, gerir, vender ou comprar).'],
+ ['selo','itm','Selo do Comboio',2,'📜','Selo de uma companhia de viajantes: pagamentos extras.',{gd:2},'Missão de escolta, pela estrada principal.'],
+ ['bussola','itm','Bússola do Desbravador',3,'🧭','Aponta atalhos que ninguém vê.',{ev:.05},'Missão de escolta, pelo atalho da floresta.'],
+ ['brasao','stt','Brasão da Companhia',2,'🛡️','Reconhecido pelos guardas: recebe menos dano por 20 semanas.',{df:.08},'Missão de escolta, com guarda contratado.',null,20],
+ ['caderno','itm','Caderno de Anotações',2,'📓','Registros bem guardados rendem fama.',{fm:1},'Missão de investigação, interrogando testemunhas.'],
+ ['capa','itm','Capa de Sombras',3,'🧥','Tecido escuro que some na penumbra.',{sh:.1,ev:.03},'Missão de investigação, seguindo o suspeito à noite.'],
+ ['inform','stt','Rede de Informantes',2,'🕵️','Bocas pagas trabalham por você por 16 semanas.',{gd:3},'Missão de investigação, pagando informantes.',null,16],
+ ['presa','itm','Presa Trabalhada',2,'🦷','Um troféu afiado: mais dano contra feras.',{bd:.15},'Missão de caça, com emboscada.'],
+ ['armad','itm','Armadilha Ancestral',3,'🪤','Mecanismo antigo: objetos causam mais dano.',{ob:.2},'Missão de caça, com armadilhas.'],
+ ['corfera','rel','Coração de Fera',4,'❤️','Ainda pulsa: dá força e sede de sangue.',{dm:.06,bd:.1},'Missão de caça, na caçada direta.'],
+ ['selarb','itm','Selo de Árbitro',2,'⚖️','Quem o vê sabe que você é justo.',{fm:1},'Missão de mediação, ouvindo as duas partes.'],
+ ['cetro','itm','Cetro do Juiz',3,'🪄','Autoridade em forma de cetro.',{df:.05,fm:1},'Missão de mediação, impondo uma solução.'],
+ ['bolsa','stt','Mão Suja',2,'💸','Dinheiro fácil e reputação pior por 20 semanas.',{gd:4,fm:-1},'Missão de mediação, subornando um dos lados.',null,20],
+ ['lamina','rel','Lâmina do Salteador',4,'🗡️','Aço de quem vive na estrada.',{dm:.07,ev:.02},'História O comboio desaparecido, com estilo de força.'],
+ ['medalh','rel','Medalhão do Comboio',4,'🏅','Honra dos mercadores salvos.',{df:.06,fm:1},'História O comboio desaparecido, com estilo de misericórdia.'],
+ ['saque','stt','Marcado pelos Ladrões',3,'☠️','Você ficou com parte do saque. Renda boa, olhos ruins, por 30 semanas.',{gd:5,ev:-.03},'História O comboio desaparecido, com estilo de ganância.',null,30],
+ ['chavem','rel','Chave Mestra',4,'🗝️','Abre qualquer fechadura, e qualquer improviso.',{ob:.3,sh:.05},'História O segredo do cofre, com estilo de força.'],
+ ['selesc','rel','Selo do Escrivão',4,'🔏','Seu nome vale como lei nos papéis.',{fm:2},'História O segredo do cofre, com estilo de misericórdia.'],
+ ['ouro','stt','Ouro Manchado',3,'🪙','Riqueza com cheiro de culpa, por 30 semanas.',{gd:6,fm:-1},'História O segredo do cofre, com estilo de ganância.',null,30],
+ ['cajado','rel','Cajado do Pastor',4,'🪄','Guia rebanhos e acalma feras.',{df:.06,bd:.1},'História A disputa dos pastos, com estilo de força.'],
+ ['coroa','rel','Coroa de Flores',4,'🌼','Presente de dois povoados em paz.',{fm:2,df:.03},'História A disputa dos pastos, com estilo de misericórdia.'],
+ ['favor','stt','Favorito dos Ricos',3,'💎','Quem paga mais, sorri mais, por 30 semanas.',{gd:5},'História A disputa dos pastos, com estilo de ganância.',null,30],
+ ['elfo','gen','Sangue Élfico Antigo',4,'🧝','Magia antiga nas veias: recupera energia sozinho e mira melhor à distância.',{rn:3,rd:.06},'Só nasce em Elfos (raro). Filhos herdam com 40% de chance por pai ou mãe.',null,null,{sp:'Elfo'}],
+ ['anao','gen','Forja no Sangue',4,'⛏️','Nasce sabendo Metalurgia e com a pele dura dos anões.',{df:.06},'Só nasce em Anões (raro). Filhos herdam com 40% de chance por pai ou mãe.',null,null,{sp:'Anão'}],
+ ['fera','gen','Instinto Selvagem',3,'🐾','Reflexos de caça: mais dano contra feras e mais esquiva.',{bd:.1,ev:.05},'Só nasce em Povo-fera (raro). Filhos herdam com 40% de chance por pai ou mãe.',null,null,{sp:'Povo-fera'}],
+ ['hum','gen','Vontade de Ferro',3,'🔥','Teimosia que vira força: mais dano e mais resistência.',{dm:.04,df:.04},'Só nasce em Humanos (raro). Filhos herdam com 40% de chance por pai ou mãe.',null,null,{sp:'Humano'}],
+ ['corte','tec','Corte Fantasma',3,'👻','Um corte tão rápido que atinge também o inimigo seguinte.',{dm:.04},'Usar golpes de Espada 40 vezes.','Atinge o alvo e o inimigo mais próximo (60% do dano). Só com Espada equipada, corpo a corpo. Custa 12.',null,{wp:'Espada'}],
+ ['estoc','tec','Estocada Longa',3,'🔱','Ataque que aproveita o alcance da lança.',{dm:.03},'Usar golpes de Lança 40 vezes.','Atinge o alvo a até 2 de distância e o puxa para perto. Só com Lança equipada. Custa 10.',null,{wp:'Lança'}],
+ ['rachar','tec','Rachar Escudos',3,'🪓','Um golpe brutal que quebra a defesa do inimigo.',{dm:.04},'Usar golpes de Machado 40 vezes.','Dano alto, 30% de atordoar, mas deixa você exposto. Só com Machado equipado, corpo a corpo. Custa 14.',null,{wp:'Machado'}],
+ ['perfur','tec','Flecha Perfurante',3,'🏹','A flecha atravessa o alvo e acerta quem está atrás.',{rd:.05},'Usar golpes de Arco 40 vezes.','Ataque à distância que atinge o alvo e o inimigo seguinte. Só com Arco equipado. Custa 12.',null,{wp:'Arco'}],
+ ['traic','tec','Golpe Traiçoeiro',3,'🗡️','Quem ataca de surpresa nunca erra.',{ev:.03},'Usar golpes de Adaga 40 vezes.','Dobra o dano contra alvos atordoados ou atingidos pelas costas, com 35% de crítico. Só com Adaga equipada, corpo a corpo. Custa 10.',null,{wp:'Adaga'}],
+ ['sismo','tec','Impacto Sísmico',3,'💥','O chão treme com a pancada.',{df:.03},'Usar golpes de Maça 40 vezes.','Atinge todos os inimigos a até 1 de distância, com 40% de atordoar cada um. Só com Maça equipada. Custa 16.',null,{wp:'Maça'}],
+ ['resso','tec','Ressonância Arcana',3,'🔮','O cajado amplifica a sua mana.',{rd:.04},'Usar golpes de Cajado 40 vezes.','Dano arcano à distância que cresce com o nível de Mana e devolve 10 de energia. Só com Cajado equipado. Custa 12.',null,{wp:'Cajado'}],
+ ['ondaki','tec','Onda de Ki',3,'🌀','Libera o Ki numa onda em volta de você.',{dm:.03},'Ki no nível 4 e 8 vitórias em combate.','Atinge todos os inimigos a até 1 de distância; o dano cresce com o nível de Ki. Custa 14.'],
+ ['escarc','tec','Escudo Arcano',3,'🛡️','Uma cúpula de mana absorve o dano.',{df:.03},'Mana no nível 4 e 8 vitórias em combate.','Por 3 turnos, reduz em 60% o dano recebido. Custa 14.'],
+ ['sopro','tec','Sopro Espiritual',3,'🌬️','Um sopro que assusta inimigos e acalma você.',{ev:.03},'Espiritual no nível 4 e 8 vitórias em combate.','50% de chance de atordoar cada inimigo e recupera 8 de saúde. Custa 12.'],
+ ['furia','tec','Fúria Vital',3,'❤️','Transforma a própria vida em força.',{dm:.03},'Vital no nível 4 e 8 vitórias em combate.','Gasta 10 de saúde e deixa seus golpes 35% mais fortes por 4 turnos. Custa 8.'],
+ ['manto','rel','Manto da Invisibilidade',5,'🧥','Um manto tecido com a própria sombra.',{sh:.1},'Teleportar-se pelas sombras 15 vezes (Passos Sombrios) tendo a passiva Pés de Veludo.','Sumir no Manto: uma vez por combate, 3 turnos em que ninguém consegue acertá-lo e o primeiro golpe é pelas costas (×1,5). Fora de combate, reduz o nível de procurado em 1 a cada 4 semanas.',null,{uq:1}],
+ ['botas','rel','Botas dos Ventos',3,'👢','Botas leves que parecem não tocar o chão.',{ev:.04},'Fugir com sucesso de 8 combates tendo Salto Acrobático.','Golpes corpo a corpo alcançam inimigos a 1 de distância, e os inimigos nunca começam o combate a mais de 1 de distância.',null,{uq:1}],
+ ['escudo','rel','Escudo Espelhado',4,'🪞','Polido como um espelho de elfos.',{df:.04},'Derrotar 5 inimigos de ataque à distância.','Reflete 35% do dano de ataques à distância de volta ao atacante.',null,{uq:1}],
+ ['carr','rel','Lâmina do Carrasco',4,'⚔️','Uma lâmina que nunca precisa de um segundo golpe.',{dm:.05},'Derrotar 25 humanos.','Execução: inimigos (menos chefes) que ficam com 20% da vida ou menos morrem na hora.',null,{uq:1}],
+ ['merc','rel','Anel do Mercador Eterno',4,'💍','Cada moeda que passa pelo anel volta com juros.',{gd:8,fm:1},'Ter 4 negócios e 600 de dinheiro ao mesmo tempo.','Todo prêmio de missão rende 25% a mais.',null,{uq:1}],
+ ['tempest','rel','Olho da Tempestade',5,'🌩️','Uma gema que guarda um trovão preso.',{},'Usar Raio em Cadeia 25 vezes.','Raios comuns saltam para todos os inimigos (60% do dano) e o Raio em Cadeia causa 50% a mais.',null,{uq:1}],
+ ['magma','rel','Coração de Magma',5,'🌋','Uma pedra incandescente que nunca esfria.',{fire:.5},'Incendiar objetos em combate 20 vezes.','As queimaduras duram 2 turnos a mais e todo dano de fogo sobe 50%.',null,{uq:1}],
+ ['lant','rel','Lanterna da Alma',4,'🏮','Uma luz azul que revela o que está escondido.',{dm:.1,sh:.05},'Ter 4 passivas ocultas descobertas.','Revela todos os objetos escondidos nos combates e mostra o ponto fraco dos inimigos (+10% de dano).',null,{uq:1}],
+ ['fenix','rel','Pena da Fênix',5,'🪶','Uma pena que queima sem se consumir... uma vez.',{},'Perder 3 combates e depois vencer 15.','Uma vez, ao ser derrotado, você se levanta com 60 de saúde sem perder dinheiro (a pena se queima).',null,{uq:1}],
+ ['calice','rel','Cálice da Concórdia',4,'🏆','Quem bebe dele esquece as rixas.',{fm:1},'Cumprir 8 missões de mediação.','Toda semana, 3 moradores aleatórios ganham +1 de afeto por você.',null,{uq:1}],
+ ['duelo','rel','Anel do Duelista',3,'💍','Um anel de ferro, gasto pelos duelos.',{},'Vencer 5 duelos.','Nos duelos você ataca primeiro e causa 15% a mais de dano.',null,{uq:1}],
+ ['elmo','rel','Elmo do Guardião',3,'⛑️','O elmo de um velho capitão da guarda.',{df:.08},'Cumprir 10 missões de escolta.','Proteger-se atrás de um objeto dura 3 turnos, e missões de escolta pagam 25% a mais.',null,{uq:1}],
+ ['bussrei','rel','Bússola do Rei Perdido',3,'🧭','Aponta para onde há algo a achar.',{},'Fazer 25 viagens ou buscas.','Cada viagem, busca ou exploração rende +15 de dinheiro e +1 de conhecimento.',null,{uq:1}]
+].forEach(function(a){REG[a[0]]={k:a[1],n:a[2],r:a[3],e:a[4],d:a[5],fx:a[6]||{},src:a[7],mv:a[8],ex:a[9]};if(a[10])for(var q in a[10])REG[a[0]][q]=a[10][q];});
+var MRW={escolta:['selo','bussola','brasao'],invest:['caderno','capa','inform'],caca:['presa','armad','corfera'],media:['selarb','cetro','bolsa']};
+var SR=[{f:'lamina',a:'sombra',m:'medalh',g:'saque'},{f:'chavem',a:'ambi',m:'selesc',g:'ouro'},{f:'cajado',a:'salto',m:'coroa',g:'favor'}];
+var STG=[[['a','m','a'],['a','a','f'],['m','a','g']],[['m','a','f'],['a','f','m'],['m','g','a']],[['m','a','a'],['m','f','a'],['m','a','g']]];
+var GID=['drag','noit','osso','cora','aguia','sombr','punho','alma','pred'];
+function rollG(sp){if(rnd()>=.06)return[];var pool=[];GID.concat(Object.keys(REG).filter(function(k){return REG[k].k==='gen'&&REG[k].sp&&REG[k].sp===sp;})).forEach(function(id){var w=REG[id].r===5?1:REG[id].r===4?2:5;for(var i=0;i<w;i++)pool.push(id);});return[pk(pool)];}
+function cn(m,k){return(m.cn||{})[k]||0;}
+function cnu(k){var m=S.me;m.cn=m.cn||{};m.cn[k]=(m.cn[k]||0)+1;}
+function owns(id){var m=S.me,R=REG[id];if(!m||!R)return false;if(R.k==='tec')return!!(m.tc&&m.tc[id]);if(R.k==='hpa')return(m.hp||[]).indexOf(id)>=0;if(R.k==='gen')return(m.gn||[]).indexOf(id)>=0;if(R.k==='stt')return(m.sts||[]).some(function(x){return x.id===id&&(!x.exp||x.exp>S.week);});return(m.it||[]).some(function(x){return x.id===id;});}
+var KL={gen:'DOM GENÉTICO',tec:'NOVA HABILIDADE ESPECIAL',hpa:'PASSIVA DESCOBERTA',itm:'NOVO ITEM',rel:'NOVA RELÍQUIA',stt:'NOVO STATUS'};
+function rwCard(id,how){var R=REG[id],fx=[R.d].concat(fxTxt(R.fx));if(R.mv)fx.push((R.k==='rel'?'Poder único: ':'Poder de combate: ')+R.mv);if(R.ex)fx.push('Dura '+R.ex+' semanas.');return{t:KL[R.k],r:R.r,e:R.e,h:hh(R.n),n:R.n,s:RN[R.r]+(R.k==='tec'?' · evolui com o uso':''),fx:fx,how:how,rn:RN[R.r]};}
+function give(id,how){var m=S.me,R=REG[id];if(!R||owns(id))return false;
+ if(R.k==='tec'){m.tc=m.tc||{};m.tc[id]={u:0,w:S.week};}else if(R.k==='hpa'){(m.hp=m.hp||[]).push(id);}else if(R.k==='gen'){(m.gn=m.gn||[]).push(id);}
+ else if(R.k==='stt'){(m.sts=m.sts||[]).push({id:id,how:how,exp:R.ex?S.week+R.ex:0,w:S.week});}else{(m.it=m.it||[]).push({id:id,how:how,w:S.week});}
+ lg('Você ganhou: '+R.n+' ('+RN[R.r]+').');showCards([rwCard(id,how)]);return true;}
+function tcl(id){var u=((S.me.tc||{})[id]||{}).u||0;return 1+(u>=12?1:0)+(u>=30?1:0);}
+function tcUse(id){var m=S.me,t=m.tc&&m.tc[id];if(!t)return;var l0=tcl(id);t.u++;var l1=tcl(id);if(l1>l0){var R=REG[id];lg(R.n+' evoluiu para o nível '+l1+'.');showCards([{t:'HABILIDADE EVOLUIU',r:R.r,e:R.e,h:hh(R.n),n:R.n+' (nível '+l1+')',s:RN[R.r],fx:[R.d].concat(fxTxt(R.fx,1+.25*(l1-1))).concat(['Poder de combate: '+R.mv]),how:'Usada '+t.u+' vezes em combate.',rn:RN[R.r]}]);}}
+function FXs(){var m=S.me,o={dm:0,df:0,rd:0,ob:0,ev:0,gd:0,fm:0,bd:0,fire:0,sh:0,rn:0};if(!m)return o;
+ function add(f,s){Object.keys(f||{}).forEach(function(k){o[k]=(o[k]||0)+f[k]*(s||1);});}
+ (m.gn||[]).forEach(function(id){if(REG[id])add(REG[id].fx);});Object.keys(m.tc||{}).forEach(function(id){if(REG[id])add(REG[id].fx,1+.25*(tcl(id)-1));});
+ (m.hp||[]).forEach(function(id){if(REG[id])add(REG[id].fx);});(m.it||[]).forEach(function(x){if(REG[x.id])add(REG[x.id].fx);});(m.sts||[]).forEach(function(x){if(REG[x.id]&&(!x.exp||x.exp>S.week))add(REG[x.id].fx);});return o;}
+var HU={sombra:function(m){return hp('somb')&&cn(m,'win')>=3;},metal:function(m){return ac(m,'work')>=12&&(m.job==='Ferreiro'||(m.biz||[]).some(function(b){return b.t==='Ferraria';}));},ponta:function(m){return cn(m,'rk')>=12;},ambi:function(m){return cn(m,'obj')>=10;},salto:function(m){return cn(m,'flee')>=3;},chama:function(m){return cn(m,'fire')>=5;},grito:function(m){return cn(m,'win')>=10;},facas:function(m){return cn(m,'thr')>=8;},raio:function(m){return lvl(1)>=3&&cn(m,'obj')>=5;},
+ sfrio:function(m){return cn(m,'low')>=3;},cacaf:function(m){return cn(m,'beast')>=12;},mira:function(m){return cn(m,'rk')>=20;},maol:function(m){return cn(m,'thr')>=10;},sobr:function(m){return cn(m,'flee')>=5;},pirot:function(m){return cn(m,'fire')>=3;},lend:function(m){return cn(m,'win')>=40;},barg:function(m){return ac(m,'open')+ac(m,'manage')+ac(m,'sell')+ac(m,'sellg')+ac(m,'buyg')>=20;}};
+function chkU(){var m=S.me;if(!m||!m.tr)return;Object.keys(HU).forEach(function(id){if(!owns(id)&&HU[id](m))give(id,'Desbloqueado: '+REG[id].src);});}
+nextCard=function(){var ov=$("cardov");if(!cardQ.length){cardOpen=false;ov.style.display='none';ov.innerHTML='';return;}cardOpen=true;var c=cardQ.shift();ov.style.display='flex';
+ ov.innerHTML='<div class="gcard r'+c.r+'"><div class="gtop">'+c.t+(c.rn?' · '+c.rn.toUpperCase():'')+'</div><div class="gicon"><div class="rays"></div>'+icon(c.e,c.h,96)+'</div><h3>'+c.n+'</h3><div class="gsub">'+c.s+'</div>'+(c.how?'<div class="ghow"><b>Como obtido:</b> '+c.how+'</div>':'')+'<div class="gfx">'+c.fx.map(function(x){return'<div>'+x+'</div>';}).join('')+'</div><button class="btn" onclick="nextCard()">'+(cardQ.length?'Próximo ('+cardQ.length+')':'Continuar')+'</button></div>';};
+var _mkc=mkCard;mkCard=function(k){var c=_mkc(k),a=k.split(':'),ty=a[0];
+ if(ty==='sk'){c.how='Chegou ao nível '+(+a[2]+1)+' de '+EN[+a[1]]+' (treino e prática).';c.rn='Comum';}
+ else if(ty==='ps'){var r=PSR[a[1]];c.how=r?'Acumulou '+r[1]+' '+r[2]+'.':'Desbloqueada pelas suas ações.';c.rn='Incomum';}
+ else if(ty==='ra'){c.r=5;c.rn='Lendário';c.how='Encontrado em expedição, missão ou comprado no mercado negro.';}
+ else if(ty==='pet'){c.rn='Raro';c.how='Domesticado ao explorar ou comprado no mercado negro.';}
+ else{c.rn='Raro';c.how='Caminho escolhido e aprendido com um mestre.';}return c;};
+try{var _sty=document.createElement('style');_sty.textContent='.gcard.r5{--rc:#ffd34a}.ghow{margin:6px 0;padding:6px 8px;background:rgba(255,255,255,.07);border-radius:8px;font-size:.85rem;text-align:left}';(document.head||document.body).appendChild(_sty);}catch(e){}
+/* genética */
+var _mk11=mk;mk=function(a){var n=_mk11(a);n.gx=a>=2?1:0;n.gn=a>=2?rollG(n.sp):[];return n;};
+function bornCards(m,how){(m.gn||[]).forEach(function(id){showCards([rwCard(id,how)]);if(id==='sombr')give('sombra','Dom de nascença: Sangue das Sombras.');if(id==='anao')give('metal','Dom de nascença: Forja no Sangue.');});}
+var _ng11=newGame;newGame=function(){_ng11();var m=S.me;if(m){m.gn=rollG(m.sp);bornCards(m,'Nasceu com este dom (herança genética).');}};
+var _succ11=succ;succ=function(id){var p=byId(id),o=S.me,g=p?(p.gn||[]).slice():[],nm=p?p.n:'',it=o?(o.it||[]).slice():[],fam=!!(p&&o&&(p.pf||o.sx===p.id));_succ11(id);var m=S.me;if(!p||!m||m.n!==nm)return;m.gn=g;if(fam&&it.length){m.it=it.map(function(x){return{id:x.id,how:x.how+' (herdado)',w:x.w};});lg('Os itens e relíquias de '+o.n+' passaram ao herdeiro.');}bornCards(m,'Herdou este dom de '+nm+' (herança genética).');};
+var _qw11=qwin;qwin=function(q,mu,ht){_qw11(q,mu,ht);if(q.t==='media'||q.t==='escolta')cnu(q.t);var bn=(owns('merc')?.25:0)+(q.t==='escolta'&&owns('elmo')?.25:0);if(bn>0){var ex=Math.round(q.pay*mu*bn);S.me.m+=ex;lg('Bônus de relíquia na missão: +'+ex+'.');}if(q.t!=='hist'&&q.oi!==undefined&&MRW[q.t]){var id=MRW[q.t][q.oi],p=Math.min(70,25+(q.tr||0)*10+(mu>1?10:0));if(id&&rnd()*100<p)give(id,'Missão: '+qdesc(q)+', abordagem "'+q.ol+'".');}};
+var _es11=endStory;endStory=function(q,sc){_es11(q,sc);if(sc>=3&&SR[q.sid]){var tg=q.tg||{},b='f';['f','a','m','g'].forEach(function(k){if((tg[k]||0)>(tg[b]||0))b=k;});var id=SR[q.sid][b];if(id)give(id,'Missão especial: '+ST[q.sid].n+', seu estilo foi '+TGN[b]+'.');}};
+/* efeitos permanentes */
+var _pdm11=pdm;pdm=function(){var c=S.cb,x=_pdm11()+FXs().dm;if(c){if(c.ctx==='duel'&&owns('duelo'))x+=.15;if(c.tm>0)x+=.35;if(c.eb)x+=c.eb;if(c.bs)x*=c.bs;if(!hum(c.e.n))x+=FXs().bd;}return x;};
+var _tk11=tick;tick=function(){_tk11();var m=S.me;if(!m||!m.tr||S.over)return;
+ S.npcs.forEach(function(p){if(p.gx)return;p.gx=1;var g=[],par=[];if(p.pa)par=p.pa.map(byId);else if(p.pf)par=[{gn:m.gn},m.sx&&m.sx!=='me'?byId(m.sx):null];
+  if(p.pa||p.pf){par.forEach(function(q){((q&&q.gn)||[]).forEach(function(id){if(g.indexOf(id)<0&&rnd()<.4)g.push(id);});});if(!g.length&&rnd()<.02)g=rollG(p.sp);}else g=rollG(p.sp);p.gn=g;});
+ var F=FXs();if(F.gd)m.m=Math.max(0,m.m+F.gd);if(F.rn)m.en=Math.min(100,m.en+F.rn);if(F.fm&&S.week%4===0)fa(F.fm);
+ if(m.sts&&m.sts.length){m.sts=m.sts.filter(function(x){if(x.exp&&x.exp<=S.week){lg('O status '+REG[x.id].n+' acabou.');return false;}return true;});}chkU();};
+/* abas Técnicas e Itens */
+function rrow(R,how,extra){return srow(R.e,R.n+' · '+RN[R.r],R.d+(fxTxt(R.fx).length?'<br>'+fxTxt(R.fx).join('. ')+'.':'')+(R.k==='rel'&&R.mv?'<br><b>Poder único:</b> '+R.mv:'')+(extra||'')+(how?'<br><i>'+how+'</i>':''));}
+function tecHtml(){var m=S.me,o='<h4>Dons genéticos</h4>',gn=m.gn||[],tc=m.tc||{},hp2=m.hp||[],all=Object.keys(REG);
+ o+=gn.length?gn.map(function(id){return rrow(REG[id],REG[id].src);}).join(''):'<p class="sd">Você nasceu sem dons raros. Só uma em cada dezesseis pessoas ou menos nasce com um.</p>';
+ o+='<h4>Técnicas especiais</h4>';Object.keys(tc).forEach(function(id){var R=REG[id],l=tcl(id);o+=srow(R.e,R.n+' · '+RN[R.r]+' · nível '+l+'/3',R.d+'<br>'+fxTxt(R.fx,1+.25*(l-1)).join('. ')+'.<br>Combate: '+R.mv+'<br>Usos: '+tc[id].u+(l<3?' (próximo nível com '+(l===1?12:30)+').':' (nível máximo).'));});
+ var nt1=all.filter(function(k){return REG[k].k==='tec';}).length-Object.keys(tc).length;o+=nt1>0?srow('','Técnicas ocultas',nt1+' ainda por descobrir. Elas surgem do que você faz.',1):'';
+ o+='<h4>Passivas ocultas</h4>';hp2.forEach(function(id){o+=rrow(REG[id],REG[id].src);});var np=all.filter(function(k){return REG[k].k==='hpa';}).length-hp2.length;o+=np>0?srow('','Passivas ocultas',np+' ainda por descobrir. Elas surgem do que você faz.',1):'';return o;}
+function itnHtml(){var m=S.me,o='<h4>Itens e relíquias</h4>',it=m.it||[],st=(m.sts||[]).filter(function(x){return!x.exp||x.exp>S.week;});
+ o+=it.length?it.map(function(x){var R=REG[x.id];return rrow(R,x.how);}).join(''):'<p class="sd">Nenhum item de missão ainda. Cada abordagem escolhida nas missões pode render uma recompensa diferente.</p>';
+ var nu=Object.keys(REG).filter(function(k){return REG[k].uq&&!owns(k);}).length;if(nu)o+=srow('','Relíquias únicas ocultas',nu+' ainda por descobrir. Cada uma exige um feito diferente.',1);o+='<h4>Status únicos</h4>';o+=st.length?st.map(function(x){var R=REG[x.id];return rrow(R,x.how,x.exp?' Acaba em '+(x.exp-S.week)+' semanas.':'');}).join(''):'<p class="sd">Nenhum status ativo.</p>';return o;}
+var _stT=stat;stat=function(){_stT();var b=$('stabs'),e=$('stat');if(!b||!e||!S.me||!S.me.tr)return;b.insertAdjacentHTML('beforeend','<button class="btn '+(stab==='tec'?'':'alt')+'" onclick="stTab(\'tec\')">Técnicas</button><button class="btn '+(stab==='itn'?'':'alt')+'" onclick="stTab(\'itn\')">Itens</button>');if(stab==='tec')e.innerHTML=tecHtml();else if(stab==='itn')e.innerHTML=itnHtml();};
+
+
+function wuc(w){return((S.me.wu||{})[w])||0;}
+[['corte','Espada'],['estoc','Lança'],['rachar','Machado'],['perfur','Arco'],['traic','Adaga'],['sismo','Maça'],['resso','Cajado']].forEach(function(a){HU[a[0]]=function(m){return wuc(a[1])>=40;};});
+[['ondaki',0],['escarc',1],['sopro',2],['furia',3]].forEach(function(a){HU[a[0]]=function(m){return lvl(a[1])>=4&&cn(m,'win')>=8;};});
+HU.manto=function(m){return hp('somb')&&cn(m,'stp')>=15;};HU.botas=function(m){return cn(m,'flee')>=8&&owns('salto');};HU.escudo=function(m){return cn(m,'rgwin')>=5;};HU.carr=function(m){return(m.kh||0)>=25;};
+HU.merc=function(m){return(m.biz||[]).length>=4&&m.m>=600;};HU.tempest=function(m){return((m.tc||{}).raio||{}).u>=25;};HU.magma=function(m){return cn(m,'fire')>=20;};HU.lant=function(m){return(m.hp||[]).length>=4;};
+HU.fenix=function(m){return cn(m,'def')>=3&&cn(m,'win')>=15;};HU.calice=function(m){return cn(m,'media')>=8;};HU.duelo=function(m){return cn(m,'duelw')>=5;};HU.elmo=function(m){return cn(m,'escolta')>=10;};HU.bussrei=function(m){return ac(m,'travel')+ac(m,'seek')>=25;};
+var _tk12=tick;tick=function(){_tk12();var m=S.me;if(!m||!m.tr||S.over)return;
+ if(owns('manto')&&m.ht>0&&S.week%4===0){m.ht--;lg('O Manto da Invisibilidade apaga seu rastro: procurado -1.');}
+ if(owns('calice')){var cc=S.npcs.filter(function(p){return!p.dead&&p.age>=16;});for(var i=0;i<3&&cc.length;i++){var p=pk(cc);p.rel=Math.min(100,p.rel+1);}}};
+var _s12=step;step=function(){var a=$('act').value,w0=S.week;_s12();if(S.week>w0&&owns('bussrei')&&(a==='travel'||a==='seek'||a==='explore')){var m=S.me;m.m+=15;m.k+=1;lg('A Bússola do Rei Perdido aponta um achado: +15 e +1 de conhecimento.');draw();}};
+
+/* ===== v11b: campo de batalha (distância, vários inimigos, ambiente, técnicas e relíquias) ===== */
+var OBJ={cadeira:{n:'Cadeira',e:'🪑',th:1},banco:{n:'Banco',e:'🪑',th:1},pedra:{n:'Pedra',e:'🪨',th:1},caixote:{n:'Caixote',e:'📦',th:1},tocha:{n:'Tocha',e:'🔥',th:1},barril:{n:'Barril de óleo',e:'🛢️'},capim:{n:'Capim seco',e:'🌾'},arvore:{n:'Árvore',e:'🌳',cv:1},pilar:{n:'Pilar',e:'🏛️',cv:1},carroca:{n:'Carroça',e:'🛒',cv:1},poca:{n:'Poça de água',e:'💧'},sombra:{n:'Sombra',e:'🌑'},lustre:{n:'Lustre',e:'🕯️'},estante:{n:'Estante',e:'📚'},fogueira:{n:'Fogueira',e:'🏕️'},armadura:{n:'Armadura velha',e:'🛡️'}};
+var ENV={floresta:{n:'Floresta',sp:.85,o:['arvore','capim','pedra','sombra','tocha']},estrada:{n:'Estrada',sp:.5,o:['carroca','barril','pedra','caixote','sombra']},taverna:{n:'Taverna',sp:.6,o:['cadeira','cadeira','barril','tocha','sombra','caixote','lustre']},praca:{n:'Praça',sp:.4,o:['banco','barril','poca','pedra','sombra']},masmorra:{n:'Masmorra',sp:.95,o:['pilar','tocha','poca','sombra','caixote','barril','armadura']},salao:{n:'Salão nobre',sp:.5,o:['cadeira','pilar','tocha','sombra','barril','lustre','estante']},pantano:{n:'Pântano',sp:.7,o:['poca','poca','arvore','capim','sombra','pedra']},castelo:{n:'Castelo',sp:.6,o:['pilar','lustre','armadura','tocha','sombra','estante','barril']},ruinas:{n:'Ruínas',sp:.8,o:['pilar','pedra','sombra','poca','capim','caixote']},acampamento:{n:'Acampamento',sp:.5,o:['fogueira','caixote','arvore','barril','sombra','cadeira']},caverna:{n:'Caverna',sp:.98,o:['pedra','poca','sombra','tocha','pilar','capim']}};
+var DL=['corpo a corpo','perto','longe'],RGT=['corpo a corpo','curto alcance','à distância'];
+var TCM=[['sombra',12,2],['metal',14,2],['ponta',10,2],['salto',8,2],['chama',12,2],['grito',10,2],['facas',14,2],['raio',18,2],['corte',12,0],['estoc',10,2],['rachar',14,0],['perfur',12,2],['traic',10,0],['sismo',16,'a'],['resso',12,2],['ondaki',14,'a'],['escarc',14,2],['sopro',12,2],['furia',8,2]];
+function byd(a,b){return a.dist-b.dist;}
+function isRg(e){return/Cultista|Arqueiro|Mago|Feiticeiro|Bruxo|Coruja|Grifo|Wyvern|Dragão|Fênix|Espectro/.test(e.n);}
+function liv(c){return[c.e].concat(c.xs||[]).filter(function(x){return x.hp>0;});}
+function vis(o){return!o.u&&!o.hid;}
+function shadow(c){return c.objs.some(function(o){return o.k==='sombra'&&vis(o);});}
+function burn(c,t,d){c.dn=t+(owns('magma')?2:0);c.dot=d;}
+function ensureField(c){if(c.fi)return;c.fi=1;var e=c.e,ctx=c.ctx||'',sv=nt('percepcao')>0||owns('noit')||owns('ambi')||owns('lant'),
+ key=ctx==='amb'?'estrada':ctx==='casa'?pk(['salao','castelo']):ctx==='duel'?pk(['praca','taverna']):ctx==='mq'?(BD.indexOf(e.n)>=0?'estrada':pk(['floresta','caverna'])):(ctx==='wild'||ctx==='hunt')?pk(['floresta','floresta','pantano','caverna','acampamento']):pk(['praca','taverna','floresta','estrada','masmorra','ruinas','caverna','acampamento','castelo']),E=ENV[key];
+ c.env=key;c.objs=[];E.o.forEach(function(k){if(k==='sombra'){if(rnd()<E.sp)c.objs.push({k:k,u:0,at:ri(0,2),hid:false});}else if(rnd()<.8)c.objs.push({k:k,u:0,at:ri(0,2),hid:!sv&&rnd()<.25});});
+ var n=(c.boss||ctx==='duel'||ctx==='casa')?0:(ctx==='amb'||(ctx==='mq'&&BD.indexOf(e.n)>=0))?ri(1,2):((ctx==='wild'||ctx==='hunt')&&mon(e.n).tg==='fera'&&rnd()<.5)?ri(1,2):0,bt=owns('botas');
+ e.dist=ctx==='duel'?0:pk([1,1,2]);if(bt)e.dist=Math.min(e.dist,1);c.xs=[];for(var i=0;i<n;i++)c.xs.push({n:e.n,hp:Math.round(e.mhp*.7),mhp:Math.round(e.mhp*.7),a:[Math.round(e.a[0]*.8),Math.round(e.a[1]*.8)],hit:e.hit,dist:bt?1:ri(1,2)});
+ if(ctx==='duel'&&owns('duelo'))c.first=1;
+ if(n)c.rw=Math.round(c.rw*.6);c.l.push('Ambiente: '+E.n+(n?'. Há '+(n+1)+' inimigos espalhados.':'.'));}
+function hasFire(L,c){return L.some(function(v){return v.el==='fogo'&&v.k!=='h';})||c.objs.some(function(o){return(o.k==='tocha'||o.k==='fogueira')&&vis(o);})||owns('chama')||owns('ambi')||owns('drag')||owns('magma');}
+function rgOf(v){var m=S.me;if(v.k==='x'||v.k==='f'||v.k==='b'||v.k==='v'||v.k==='h'||v.ut)return null;if(v.rg!==undefined)return v.rg;if(v.w||/^Soco/.test(v.n)||/^Atacar/.test(v.n)){var W=m.wp,r=W==='Arco'?2:(W==='Lança'?1:0);if(r===0&&owns('botas'))r=1;return r;}if(v.e===0)return 1;return 2;}
+var _mv11=moves;moves=function(){var L=_mv11(),c=S.cb,m=S.me;if(!c||!m)return L;ensureField(c);var e=c.e,add=[],al=liv(c),fire=hasFire(L,c),seen={};L.forEach(function(v){v.id=v.id||v.n;});
+ var mk2=function(n,id,cst,ut,tip,x){var o={n:n,id:id,c:cst||0,k:'u',ut:ut,tip:tip};if(x)for(var q in x)o[q]=x[q];return o;};
+ if(e.dist>0)add.push(mk2('Aproximar de '+e.n,'mv-ap',0,'ap','Avança até o alvo: a distância cai 1.'));
+ if(al.some(function(x){return x.dist<2;}))add.push(mk2('Recuar','mv-re',0,'re','Todos os inimigos ficam 1 mais longe. Bom para ataques à distância.'));
+ if(al.length>1)add.push(mk2('Trocar alvo','mv-tg',0,'tg','Passa a mirar o inimigo mais próximo.'));
+ if(owns('manto')&&!c.inv0)add.push(mk2('Sumir no Manto','rel-manto',0,'manto','Manto da Invisibilidade: por 3 turnos ninguém o acerta e o próximo golpe é pelas costas. Uma vez por combate.'));
+ c.objs.forEach(function(o){if(!vis(o))return;var d=OBJ[o.k];
+  if(d.th&&!seen['t'+o.k]){seen['t'+o.k]=1;add.push(mk2('Arremessar '+d.n.toLowerCase(),'ob-th-'+o.k,0,'th','Arremessa o objeto no alvo: dano e 25% de atordoar.',{ok:o.k}));}
+  if(o.k==='barril'&&!seen.b){seen.b=1;add.push(fire?mk2('Incendiar barril','ob-bf',0,'bf','Explosão que atinge todos os inimigos e os queima.'):mk2('Rolar barril','ob-br',0,'br','Dano no alvo e empurra todos os inimigos 1 para longe. Com uma fonte de fogo, vira explosão.'));}
+  if(o.k==='capim'&&!seen.c&&fire){seen.c=1;add.push(mk2('Atear fogo no capim','ob-cp',0,'cp','Incendeia o capim: todos os inimigos queimam.'));}
+  if(o.k==='lustre'&&!seen.l){seen.l=1;add.push(mk2('Derrubar o lustre','ob-lu',0,'lu','O lustre cai sobre todos os inimigos e atordoa o alvo.'));}
+  if(o.k==='estante'&&!seen.s){seen.s=1;add.push(mk2('Derrubar a estante','ob-es',0,'es','A estante tomba sobre os 2 inimigos mais próximos e todos recuam.'));}
+  if(o.k==='fogueira'&&!seen.f){seen.f=1;add.push(mk2('Chutar as brasas','ob-fo',0,'fo','Brasas no alvo: dano e queimadura por 3 turnos.'));}
+  if(o.k==='armadura'&&!seen.a){seen.a=1;add.push(mk2('Vestir armadura velha','ob-ar',0,'ar','Por 3 turnos, recebe 35% menos dano.'));}
+  if(d.cv&&!seen.v&&!(c.cv>0)){seen.v=1;add.push(mk2('Proteger-se atrás de '+d.n.toLowerCase(),'ob-cv',0,'cv','Por '+(owns('elmo')?3:2)+' turnos, os inimigos acertam bem menos (mais ainda à distância).',{on:d.n.toLowerCase()}));}});
+ TCM.forEach(function(t){var R=REG[t[0]];if(!owns(t[0])||(R.wp&&R.wp!==m.wp))return;var lk=0,tp=R.mv;
+  if(t[0]==='sombra'&&!shadow(c)){lk=1;tp='Precisa de sombra no ambiente.';}
+  else if(t[2]==='a'&&!al.some(function(x){return x.dist<=1;})){lk=1;tp='Nenhum inimigo a até 1 de distância.';}
+  else if(typeof t[2]==='number'&&t[2]<2&&e.dist>t[2]){lk=1;tp='Longe demais para esta técnica.';}
+  add.push(mk2(R.n+(lk?' ✖':''),'tc-'+t[0],t[1],t[0],tp,{lock:lk}));});
+ Array.prototype.splice.apply(L,[L.length-2,0].concat(add));
+ L.forEach(function(v){if(v.ut||v.lock)return;var r=rgOf(v);if(r!==null&&e.dist>r){v.lock=1;v.n+=' ✖';v.tip='Longe demais: aproxime-se ou use um ataque à distância.';}});return L;};
+var _mt11=mvTip;mvTip=function(v){var r=v.ut?null:rgOf(v);return(v.tip?v.tip:_mt11(v))+(r!==null&&r!==undefined?' Alcance: '+RGT[r]+'.':'');};
+function dmgTo(x,p,el){var E=EL[el||'fis']||EL.fis,d=Math.round(p*pdm()*modT(E.a,E.d,mon(x.n).tg));x.hp-=d;return d;}
+function killX(c,x){var m=S.me;m.m+=c.rw;if(isRg(x))cnu('rgwin');if(!hum(x.n))cnu('beast');else{m.kh=(m.kh||0)+1;chkP();}lg('Derrotou '+x.n+' e ganhou '+c.rw+'.');}
+function exec(c){if(!owns('carr')||c.boss)return;liv(c).forEach(function(x){if(x.hp>0&&x.hp<=x.mhp*.2){x.hp=0;c.l.push('Execução: '+x.n+' é abatido pela Lâmina do Carrasco.');}});}
+function sweep(c){exec(c);(c.xs||[]).filter(function(x){return x.hp<=0;}).forEach(function(x){killX(c,x);});c.xs=(c.xs||[]).filter(function(x){return x.hp>0;});}
+function killMain(c){var m=S.me,e=c.e,rw=Math.round(c.rw*(c.ctx==='hunt'?1.5:1));m.m+=rw;if(c.ctx==='hunt')m.sk++;lg('Derrotou '+e.n+' e ganhou '+rw+'.');dmgNum('Vitória!',0,'#fff');cbUpd();cbEnd();}
+function eAct(c,e){var m=S.me,F=FXs(),rg=isRg(e),main=e===c.e;
+ if(main&&c.st){c.st=0;return e.n+' está atordoado.';}if(!main&&e.stn){e.stn=0;return e.n+' está atordoado.';}
+ if(e.dist>0&&!rg){e.dist--;return e.n+' se aproxima.';}
+ if(c.inv>0)return e.n+' não consegue vê-lo.';
+ if(main&&c.ev){c.ev=0;return e.n+' erra (esquiva).';}
+ var ph=e.hit-.06*Math.min(nt('percepcao'),4)-(c.d?.2:0)+(main&&c.open?.1:0)-F.ev-(shadow(c)?F.sh:0)-(c.cv>0?(rg?.7:.3):0);
+ if(rnd()<ph){var x=ri(e.a[0],e.a[1]);if(rg)x=Math.round(x*.8);if(c.d)x=Math.round(x/2);if(main&&c.frag)x=Math.round(x*1.15);if(c.ab>0)x=Math.round(x*(1-(c.abp||.35)));x=Math.max(1,Math.round(x*(1-Math.min(.6,(1-pdf())+F.df))));m.h-=x;dmgNum('-'+x,1,'#f66');CV.shk=6;var rf='';if(rg&&owns('escudo')){var r1=Math.round(x*.35);e.hp-=r1;rf=' O escudo reflete '+r1+'.';}return e.n+' acerta '+x+'.'+rf;}
+ return e.n+' erra.';}
+function defeat(c){var m=S.me;cnu('def');if(owns('fenix')){m.it=m.it.filter(function(x){return x.id!=='fenix';});m.h=60;lg('A Pena da Fênix se queima: você se levanta com 60 de saúde.');c.l.push('A Pena da Fênix queima e você se levanta!');cm();save();cbUpd();draw();return;}m.h=8;m.m=Math.floor(m.m/2);lg('Foi derrotado por '+c.e.n+', roubado e deixado ferido.');cbEnd();}
+function phoenix(mm0){var m=S.me;if(!owns('fenix'))return false;m.it=m.it.filter(function(x){return x.id!=='fenix';});m.h=60;m.m=mm0;lg('A Pena da Fênix se queima: você se levanta com 60 de saúde, sem perder nada.');return true;}
+function ePhase(c,t,skipMain){var m=S.me,u=[];
+ if(c.dn>0&&c.dot){c.e.hp-=c.dot;u.push('A queimadura causa '+c.dot+'.');c.dn--;if(!c.dn)c.dot=0;sweep(c);if(c.e.hp<=0){c.l.push(t+' '+u.join(' '));killMain(c);return;}}
+ liv(c).forEach(function(x){if(m.h<=0)return;if(x===c.e&&skipMain){u.push(x.n+' foi pego de surpresa.');return;}u.push(eAct(c,x));});
+ c.d=0;c.open=0;c.frag=0;if(c.cv>0)c.cv--;if(c.tm>0)c.tm--;if(c.inv>0)c.inv--;if(c.ab>0)c.ab--;c.first=0;c.l.push(t+' '+u.join(' '));
+ if(m.h<=0){defeat(c);return;}
+ sweep(c);if(c.e.hp<=0){killMain(c);return;}
+ cm();save();cbUpd();draw();}
+function doUt(c,v){var m=S.me,e=c.e,F=FXs(),t='',u=v.ut,skip=false;
+ if(v.c&&m.en<v.c){c.l.push('Energia insuficiente.');cbUpd();return;}m.en-=v.c||0;
+ var use=function(k){var o=c.objs.find(function(q){return q.k===k&&vis(q);});if(o)o.u=1;cnu('obj');},all=function(f){liv(c).forEach(f);},nxt=function(){return liv(c).filter(function(x){return x!==e;}).sort(byd)[0];},stn=function(x){if(x===c.e)c.st=1;else x.stn=1;};
+ if(u==='ap'){e.dist=Math.max(0,e.dist-1);t='Você avança até '+e.n+'.';}
+ else if(u==='re'){all(function(x){x.dist=Math.min(2,x.dist+1);});t='Você recua e ganha distância.';}
+ else if(u==='tg'){var o=(c.xs||[]).filter(function(x){return x.hp>0;}).sort(byd)[0];if(o){c.xs=c.xs.filter(function(x){return x!==o;});c.xs.push(e);c.e=o;t='Você mira em '+o.n+' ('+DL[o.dist]+').';}}
+ else if(u==='cv'){c.cv=owns('elmo')?3:2;cnu('cover');t='Você se protege atrás de '+v.on+'.';fxp('shield');}
+ else if(u==='manto'){c.inv=3;c.inv0=1;c.bs=Math.max(c.bs||0,1.5);t='Você some sob o Manto da Invisibilidade: ninguém consegue acertá-lo por 3 turnos e o próximo golpe é pelas costas.';fxp('shadow');}
+ else if(u==='th'){var k=v.ok,d=dmgTo(e,(7+lvl(0)*2)*(1+F.ob),'fis');use(k);cnu('thr');t='Você arremessa '+OBJ[k].n.toLowerCase()+': '+d+' de dano.';fxp('smash');dmgNum('-'+d,0,'#fc6');if(rnd()<.25){c.st=1;t+=' '+e.n+' fica atordoado.';}if(k==='tocha'){cnu('fire');burn(c,2,4);t+=' A tocha o queima.';fxp('fire');}}
+ else if(u==='bf'){var p=24*(1+F.fire+F.ob),ds=[];use('barril');cnu('fire');all(function(x){ds.push(dmgTo(x,p,'fogo'));});burn(c,3,5);t='O barril explode e atinge '+ds.length+' inimigo(s), '+ds[0]+' no alvo, e todos queimam.';fxp('fire');}
+ else if(u==='br'){var d2=dmgTo(e,9*(1+F.ob),'fis');use('barril');all(function(x){x.dist=Math.min(2,x.dist+1);});t='Você rola o barril: '+d2+' de dano e todos recuam.';fxp('smash');}
+ else if(u==='cp'){use('capim');cnu('fire');all(function(x){dmgTo(x,16*(1+F.fire+F.ob),'fogo');});burn(c,3,4);t='O capim pega fogo e queima todos os inimigos.';fxp('fire');}
+ else if(u==='lu'){var d5=[];use('lustre');all(function(x){d5.push(dmgTo(x,20*(1+F.ob),'fis'));});c.st=1;t='O lustre desaba sobre os inimigos: '+d5[0]+' no alvo, que fica atordoado.';fxp('smash');}
+ else if(u==='es'){use('estante');var tg=liv(c).slice().sort(byd).slice(0,2);tg.forEach(function(x){dmgTo(x,14*(1+F.ob),'fis');});all(function(x){x.dist=Math.min(2,x.dist+1);});t='A estante tomba sobre '+tg.length+' inimigo(s) e todos recuam.';fxp('smash');}
+ else if(u==='fo'){use('fogueira');var d6=dmgTo(e,10*(1+F.fire+F.ob),'fogo');cnu('fire');burn(c,3,4);t='Você chuta as brasas no alvo: '+d6+' de dano e ele queima.';fxp('fire');}
+ else if(u==='ar'){use('armadura');c.ab=3;c.abp=.35;t='Você veste uma armadura velha: -35% de dano por 3 turnos.';fxp('shield');}
+ else if(u==='sombra'){e.dist=0;c.bs=1.6+.2*(tcl('sombra')-1);skip=true;cnu('stp');t='Passos Sombrios: você surge atrás de '+e.n+'. O próximo golpe é pelas costas (×'+c.bs.toFixed(1)+').';fxp('shadow');}
+ else if(u==='metal'){c.tm=5;t='Aço Temperado: sua arma ganha +35% de dano por 4 turnos.';fxp('slash');}
+ else if(u==='ponta'){var l=tcl('ponta'),p1=(18+l*4)*(1+.25*e.dist)*(1+F.rd),cr=rnd()<.25;if(cr)p1*=1.6;var d3=dmgTo(e,p1,'fis');cnu('rk');t='Tiro Certeiro'+(cr?' (crítico!)':'')+': '+d3+' de dano.';fxp('slash');dmgNum('-'+d3,0,'#ff6');}
+ else if(u==='salto'){e.dist=e.dist>0?0:2;c.ev=1;t='Salto Acrobático: você se reposiciona ('+DL[e.dist]+') e prepara a esquiva.';fxp('wind');}
+ else if(u==='chama'){var l2=tcl('chama'),p2=(14+l2*4)*(1+F.fire),d4=dmgTo(e,p2,'fogo');burn(c,3,Math.round(p2*.3));cnu('fire');t='Chama Controlada: '+d4+' de dano e o alvo queima.';
+  var br=c.objs.find(function(q){return q.k==='barril'&&vis(q);});if(br){br.u=1;cnu('obj');all(function(x){dmgTo(x,20*(1+F.fire+F.ob),'fogo');});t+=' O barril de óleo explode!';}fxp('fire');}
+ else if(u==='grito'){all(function(x){if(x.dist<=1&&rnd()<.5)stn(x);});c.tm=Math.max(c.tm||0,4);t='Grito de Guerra: os inimigos próximos hesitam e seus golpes ficam mais fortes.';}
+ else if(u==='facas'){var l3=tcl('facas');all(function(x){dmgTo(x,(8+l3*3)*(1+F.rd),'fis');});cnu('rk');t='Chuva de Facas atinge todos os inimigos.';fxp('slash');}
+ else if(u==='raio'){var l4=tcl('raio'),w=c.objs.some(function(q){return q.k==='poca'&&vis(q);});all(function(x){dmgTo(x,(14+l4*4)*(w?1.6:1)*(owns('tempest')?1.5:1),'raio');});t='Raio em Cadeia salta entre os inimigos'+(w?' (a água amplifica o dano)':'')+'.';fxp('bolt');}
+ else if(u==='corte'){var l5=tcl('corte'),p5=16+l5*4,d7=dmgTo(e,p5,'fis'),o5=nxt();if(o5)dmgTo(o5,p5*.6,'fis');t='Corte Fantasma: '+d7+' no alvo'+(o5?' e '+o5.n+' também é atingido':'')+'.';fxp('slash');dmgNum('-'+d7,0,'#ff6');}
+ else if(u==='estoc'){var l6=tcl('estoc'),d8=dmgTo(e,18+l6*4,'fis');e.dist=Math.min(e.dist,1);t='Estocada Longa: '+d8+' de dano e o alvo é puxado para perto.';fxp('slash');}
+ else if(u==='rachar'){var l7=tcl('rachar'),d9=dmgTo(e,24+l7*5,'fis');c.open=1;if(rnd()<.3)c.st=1;t='Rachar Escudos: '+d9+' de dano'+(c.st?' e o alvo fica atordoado':'')+'. Você fica exposto.';fxp('smash');}
+ else if(u==='perfur'){var l8=tcl('perfur'),p8=(16+l8*4)*(1+F.rd),d10=dmgTo(e,p8,'fis'),o8=nxt();if(o8)dmgTo(o8,p8,'fis');cnu('rk');t='Flecha Perfurante: '+d10+' no alvo'+(o8?' e atravessa até '+o8.n:'')+'.';fxp('slash');}
+ else if(u==='traic'){var l9=tcl('traic'),mu=(c.st||c.bs)?2:1,cr2=rnd()<.35,d11=dmgTo(e,(14+l9*4)*mu*(cr2?1.6:1),'fis');t='Golpe Traiçoeiro'+(mu>1?' (alvo desprevenido ×2)':'')+(cr2?' (crítico!)':'')+': '+d11+' de dano.';fxp('slash');}
+ else if(u==='sismo'){var l10=tcl('sismo'),n10=0;all(function(x){if(x.dist<=1){dmgTo(x,14+l10*3,'fis');n10++;if(rnd()<.4)stn(x);}});t='Impacto Sísmico atinge '+n10+' inimigo(s) e o chão treme.';fxp('smash');}
+ else if(u==='resso'){var l11=tcl('resso'),d12=dmgTo(e,(12+lvl(1)*4+l11*3)*(1+F.rd),'arc');m.en=Math.min(100,m.en+10);cnu('rk');t='Ressonância Arcana: '+d12+' de dano e você recupera 10 de energia.';fxp('arc');}
+ else if(u==='ondaki'){var l12=tcl('ondaki'),n12=0;all(function(x){if(x.dist<=1){dmgTo(x,12+lvl(0)*5+l12*3,'fis');n12++;}});t='Onda de Ki atinge '+n12+' inimigo(s).';fxp('ki');}
+ else if(u==='escarc'){c.ab=3;c.abp=.6;t='Escudo Arcano: -60% de dano por 3 turnos.';fxp('shield');}
+ else if(u==='sopro'){all(function(x){if(rnd()<.5)stn(x);});m.h=Math.min(100,m.h+8);t='Sopro Espiritual: inimigos assustados e você recupera 8 de saúde.';fxp('heal');}
+ else if(u==='furia'){m.h=Math.max(1,m.h-10);c.tm=Math.max(c.tm||0,5);t='Fúria Vital: você gasta 10 de saúde e seus golpes ficam mais fortes.';fxp('smash');}
+ if(REG[u]&&REG[u].k==='tec')tcUse(u);
+ sweep(c);if(c.e.hp<=0){c.l.push(t);killMain(c);return;}
+ ePhase(c,t,skip);}
+var _ca11=cbAct;cbAct=function(i){var c=S.cb;if(!c)return;var m=S.me,L=moves(),v=L[i];if(!v||c.busy)return;
+ if(v.lock){c.l.push(v.tip||'Indisponível.');cbUpd();return;}
+ if(v.ut){doUt(c,v);return;}
+ if(v.c&&m.en<v.c){_ca11(i);return;}
+ var F=FXs(),e=c.e,rg=rgOf(v),eh=e.hit,h0=m.h,mm0=m.m,d0=e.dist,far=d0>0&&!isRg(e),blk=c.inv>0?'inv':(c.first?'first':''),dm=!(v.k==='x'||v.k==='f'||v.k==='b'||v.k==='v'||v.k==='h');
+ e.hit=(far||blk)?-9:eh-F.ev-(shadow(c)?F.sh:0)-(c.cv>0?(isRg(e)?.7:.3):0);c.eb=(v.el==='fogo'?F.fire:0)+(rg===2?F.rd:0);
+ _ca11(i);e.hit=eh;c.eb=0;var c2=S.cb;
+ if(v.k==='f'&&!c2){if(S.log[0]&&/Fugiu/.test(S.log[0])){cnu('flee');chkU();}return;}
+ if(!c2&&S.log[0]&&/Foi derrotado/.test(S.log[0])){cnu('def');if(phoenix(mm0)){chkU();draw();}return;}
+ if(!c2||c2.e!==e)return;
+ var ln=c.l.length-1,last=c.l[ln]||'';
+ if(far&&!/atordoado/.test(last)){c.l[ln]=last.replace(e.n+' erra.',e.n+' se aproxima.');e.dist=Math.max(0,e.dist-1);}
+ else if(blk&&!/atordoado/.test(last)){c.l[ln]=last.replace(e.n+' erra.',blk==='inv'?e.n+' não consegue vê-lo.':e.n+' não reage a tempo.');}
+ var dl=h0-m.h;if(dl>0){m.h+=Math.round(dl*Math.min(.8,(1-pdf())+F.df+(c.ab>0?(c.abp||.35):0)));if(isRg(e)&&owns('escudo')){e.hp-=Math.round(dl*.35);c.l[ln]+=' O escudo espelhado reflete o ataque.';}}
+ if(dm&&rg===2&&d0>=1)cnu('rk');
+ if(v.el==='raio'){if(c.objs.some(function(q){return q.k==='poca'&&vis(q);})){liv(c).forEach(function(x){dmgTo(x,8,'raio');});c.l[ln]+=' A água espalha o raio.';}
+  if(owns('tempest')){liv(c).forEach(function(x){if(x!==c.e)dmgTo(x,(v.p||12)*.6,'raio');});c.l[ln]+=' O raio salta para os outros inimigos.';}}
+ sweep(c);if(c.e.hp<=0){killMain(c);return;}
+ var u=[];(c.xs||[]).forEach(function(x){if(x.hp>0&&m.h>0)u.push(eAct(c,x));});if(u.length)c.l[ln]+=' '+u.join(' ');
+ sweep(c);if(c.e.hp<=0){killMain(c);return;}
+ if(dm)c.bs=0;if(c.tm>0)c.tm--;if(c.cv>0)c.cv--;if(c.inv>0)c.inv--;if(c.ab>0)c.ab--;c.first=0;
+ if(m.h<=0){defeat(c);return;}cm();save();cbUpd();draw();};
+var _ce11=cbEnd;cbEnd=function(){var c=S.cb,m=S.me;
+ if(c&&c.objs&&c.e.hp<=0){var al=(c.xs||[]).filter(function(a){return a.hp>0;}).sort(byd);
+  if(isRg(c.e))cnu('rgwin');if(!hum(c.e.n))cnu('beast');
+  if(al.length){if(hum(c.e.n)){m.kh=(m.kh||0)+1;chkP();}var nx=al[0];c.xs=al.filter(function(a){return a!==nx;});c.e=nx;c.l.push(nx.n+' assume a luta.');cm();save();cbUpd();draw();return;}
+  cnu('win');if(m.h<=20)cnu('low');if(c.ctx==='duel')cnu('duelw');}
+ _ce11();chkU();};
+var _cd11=cbDraw;cbDraw=function(){_cd11();var cv=document.getElementById('cbc'),c=S.cb;if(!cv||!c||!c.objs)return;var x=cv.getContext('2d');x.save();x.fillStyle='rgba(8,10,16,.8)';x.fillRect(0,190,480,50);x.font='14px sans-serif';x.textBaseline='middle';x.fillStyle='#9ab';x.fillText(ENV[c.env].n,6,198);x.fillText(c.inv>0?'👻':'🧍',14,222);
+ c.objs.filter(vis).forEach(function(o,i){x.fillText(OBJ[o.k].e,90+i*28,198);});
+ var X=[90,210,340];liv(c).forEach(function(en,i){var ex=X[en.dist]+(i%2)*14,ey=222;x.fillStyle=en===c.e?'#ffd34a':'#c55';x.beginPath();x.arc(ex,ey,9,0,6.28);x.fill();x.fillStyle='#fff';x.font='bold 11px sans-serif';x.fillText(en.n.charAt(0),ex-3,ey);x.fillStyle='#e55';x.fillRect(ex-10,ey-16,20*Math.max(0,en.hp)/en.mhp,3);});x.restore();};
+var _cu11=cbUpd;cbUpd=function(){_cu11();var c=S.cb;if(!c||!c.objs)return;var h=document.getElementById('cbh');if(!h)return;var p=document.getElementById('cbe');if(!p){p=document.createElement('p');p.id='cbe';p.style.cssText='margin:4px;max-width:760px;color:#9fb0d0;font-size:.9rem';if(h.parentNode)h.parentNode.insertBefore(p,h.nextSibling);}
+ var ot=(c.xs||[]).filter(function(a){return a.hp>0;});p.textContent='Ambiente: '+ENV[c.env].n+'. Alvo: '+c.e.n+' ('+DL[c.e.dist]+')'+(ot.length?'. Outros: '+ot.map(function(a){return a.n+' '+a.hp+'/'+a.mhp+' ('+DL[a.dist]+')';}).join(', '):'')+'. Objetos: '+(c.objs.filter(vis).map(function(o){return OBJ[o.k].e+' '+OBJ[o.k].n;}).join(', ')||'nenhum')+(c.tm>0?'. Arma temperada.':'')+(c.cv>0?'. Em cobertura.':'')+(c.ab>0?'. Protegido.':'')+(c.inv>0?'. Invisível.':'')+(c.bs?'. Golpe pelas costas preparado.':'');};
 
 (function(){var ok=0;try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.me&&o.npcs){S=o;ok=1;}}}catch(e){}$("bz").innerHTML=Object.keys(BZ).map(function(k){return'<option value="'+k+'">'+k+' (custo '+BZ[k].c+(BZ[k].q?', exige '+TG[BZ[k].q]:'')+')</option>';}).join("");initActs();if(!ok)newGame();draw();})();
 </script>

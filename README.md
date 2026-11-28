@@ -324,6 +324,12 @@ Ao morrer, você escolhe quem continua o legado entre os herdeiros adultos (16+)
 - **Caça com combate:** nas caças, as três abordagens abrem o combate em tela cheia contra uma criatura (lobo-das-sombras, javali gigante, urso cavernoso, grifo ferido ou serpente das ravinas). A emboscada começa com a criatura a 75% da vida (prêmio ×1), as armadilhas a 60% (prêmio ×0,8) e a caçada direta a 100% (prêmio ×1,8). Vencer paga o prêmio da missão além do ganho normal do combate. Fugir ou ser derrotado conta como fracasso da missão.
 - **Cadeias de missões:** cada NPC, casa ou o governo tem uma confiança com você. Ela sobe 1 a cada missão cumprida e cai 1 ao falhar ou deixar o prazo vencer. A cada 2 pontos o nível sobe, até o nível 4. Quem confia em você oferece missões mais bem pagas (+35% por nível) e mais arriscadas: -5 de chance e +4 de dano por nível, e se você falhar a relação cai 2 a mais por nível e a fama cai 1 a mais por nível. Sucesso também rende +1 de afeto e +1 de fama por nível. Quando há confiança, 45% das ofertas novas vêm de quem já confia em você. O log avisa quando o nível sobe, e a aba Missões lista a confiança de cada um.
 - **Aviso na tela:** o botão da categoria Missões mostra 🔔 e o número de ofertas abertas. Um cartão no topo mostra a oferta que vence primeiro, com um botão "Ver ofertas" que abre a categoria. Missões a 2 semanas do prazo ganham um cartão de aviso.
+- **Emboscada nas escoltas:** cada caminho tem uma chance de emboscada: estrada principal 35%, atalho pela floresta 60% e guarda contratado 25%, mais 5 pontos por nível de confiança (máximo de 85%). Se houver emboscada, abre o combate em tela cheia contra bandidos (com o guarda contratado eles começam com 70% da vida). Vencer paga o prêmio, e fugir ou perder conta como fracasso. Sem emboscada, a viagem é tranquila e o prêmio é pago na hora.
+- **Missões especiais em história:** a partir do nível 3 de confiança (4 pontos), metade das ofertas de quem confia em você vira uma missão especial, com prêmio 50% maior e 3 semanas a mais de prazo. Há três histórias: O comboio desaparecido, O segredo do cofre e A disputa dos pastos. Cada uma tem 3 etapas com 3 escolhas, e cada escolha tem chance, risco de saúde e pontos próprios. A pontuação vai de 0 a 9:
+  - 6 ou mais: final completo, com prêmio dobrado, +3 de fama e +1 de confiança extra.
+  - de 3 a 5: final parcial, com prêmio 20% maior.
+  - menos de 3: fracasso, com dano de 10 de saúde e as penalidades normais.
+- **Rival de missões:** a partir da semana 12, um NPC adulto de fora da família (de preferência do mesmo ofício que o seu) passa a ser seu rival. Cada oferta aberta tem 12% de chance por semana de ser tomada por ele, o que derruba 1 ponto da sua confiança com o mandante e piora o afeto dele por você em 2. Mais 3% de chance por semana de ser tomada por outro NPC. Quando você cumpre uma missão, ele perde 3 de afeto por você com 30% de chance. O placar de vitórias aparece na aba Missões. Se o rival morrer, outro aparece depois.
 
 ## Economia: estações, colheita, guerra e custo de vida
 
@@ -575,3 +581,188 @@ O submundo se desbloqueia quando você abre uma taverna, vira mercenário, fica 
 - Vários minigames compartilham a mesma mecânica com temas e parâmetros diferentes.
 - Origens e predisposições só valem em partidas novas.
 - O jogo é um único arquivo grande, montado em camadas. Mudanças futuras podem precisar de reorganização do código.
+
+## Habilidades especiais, dons genéticos, passivas ocultas, relíquias e recompensas de missão
+
+Todo item abaixo aparece num **card na tela** ao ser conquistado, com a raridade (Comum, Incomum, Raro, Épico ou Lendário), **como foi obtido**, a descrição e os efeitos. Técnicas, passivas ocultas, itens, relíquias e status ficam nas abas **Técnicas** e **Itens** do painel Status. As técnicas, passivas e relíquias únicas só aparecem com nome depois de conseguidas: antes disso, a aba mostra só quantas faltam descobrir. Os efeitos somam com os de caminhos, artefatos e companheiros.
+
+Efeitos numéricos usados: dano em combate, dano recebido (redução), dano à distância, dano de objetos do ambiente, esquiva, esquiva nas sombras, dano contra feras, dano de fogo, renda por semana, fama a cada 4 semanas e energia por semana.
+
+**Mudanças:** a passiva antiga "Passos Sombrios" (reduz o quanto você é procurado) passou a se chamar **Pés de Veludo**, com as mesmas condições, para liberar o nome à nova técnica de combate. Também passou a valer em combate a redução de dano dos caminhos e do Amuleto do Dragão, que antes não era aplicada.
+
+### Relíquias únicas
+
+São 13 relíquias, cada uma com um **poder único** (além dos efeitos numéricos) e um feito diferente para ser conquistada. Elas se desbloqueiam sozinhas ao cumprir o feito. Passam ao herdeiro da família, e só a Pena da Fênix some ao ser usada.
+
+| Relíquia | Raridade | Poder único | Efeitos numéricos | Como obter |
+|---|---|---|---|---|
+| 🌋 **Coração de Magma** | Lendário | As queimaduras duram 2 turnos a mais e todo dano de fogo sobe 50%. | +50% de dano de fogo | Incendiar objetos em combate 20 vezes. |
+| 🧥 **Manto da Invisibilidade** | Lendário | Sumir no Manto: uma vez por combate, 3 turnos em que ninguém consegue acertá-lo e o primeiro golpe é pelas costas (×1,5). Fora de combate, reduz o nível de procurado em 1 a cada 4 semanas. | +10% de esquiva nas sombras | Teleportar-se pelas sombras 15 vezes (Passos Sombrios) tendo a passiva Pés de Veludo. |
+| 🌩️ **Olho da Tempestade** | Lendário | Raios comuns saltam para todos os inimigos (60% do dano) e o Raio em Cadeia causa 50% a mais. | — | Usar Raio em Cadeia 25 vezes. |
+| 🪶 **Pena da Fênix** | Lendário | Uma vez, ao ser derrotado, você se levanta com 60 de saúde sem perder dinheiro (a pena se queima). | — | Perder 3 combates e depois vencer 15. |
+| 💍 **Anel do Mercador Eterno** | Épico | Todo prêmio de missão rende 25% a mais. | +8 de renda por semana; +1 de fama a cada 4 semanas | Ter 4 negócios e 600 de dinheiro ao mesmo tempo. |
+| 🏆 **Cálice da Concórdia** | Épico | Toda semana, 3 moradores aleatórios ganham +1 de afeto por você. | +1 de fama a cada 4 semanas | Cumprir 8 missões de mediação. |
+| 🪞 **Escudo Espelhado** | Épico | Reflete 35% do dano de ataques à distância de volta ao atacante. | -4% de dano recebido | Derrotar 5 inimigos de ataque à distância. |
+| 🏮 **Lanterna da Alma** | Épico | Revela todos os objetos escondidos nos combates e mostra o ponto fraco dos inimigos (+10% de dano). | +10% de dano em combate; +5% de esquiva nas sombras | Ter 4 passivas ocultas descobertas. |
+| ⚔️ **Lâmina do Carrasco** | Épico | Execução: inimigos (menos chefes) que ficam com 20% da vida ou menos morrem na hora. | +5% de dano em combate | Derrotar 25 humanos. |
+| 💍 **Anel do Duelista** | Raro | Nos duelos você ataca primeiro e causa 15% a mais de dano. | — | Vencer 5 duelos. |
+| 👢 **Botas dos Ventos** | Raro | Golpes corpo a corpo alcançam inimigos a 1 de distância, e os inimigos nunca começam o combate a mais de 1 de distância. | +4% de esquiva | Fugir com sucesso de 8 combates tendo Salto Acrobático. |
+| 🧭 **Bússola do Rei Perdido** | Raro | Cada viagem, busca ou exploração rende +15 de dinheiro e +1 de conhecimento. | — | Fazer 25 viagens ou buscas. |
+| ⛑️ **Elmo do Guardião** | Raro | Proteger-se atrás de um objeto dura 3 turnos, e missões de escolta pagam 25% a mais. | -8% de dano recebido | Cumprir 10 missões de escolta. |
+
+### Dons genéticos (raros, de nascença)
+
+| Dom | Raridade | Efeitos | O que faz | Como conseguir |
+|---|---|---|---|---|
+| 🐲 **Sangue de Dragão** | Lendário | +25% de dano de fogo; -4% de dano recebido | Escamas finas sob a pele: o fogo pouco o fere e suas chamas queimam mais forte. | Nasce com o dom (muito raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 👁️ **Visão Noturna** | Raro | +12% de esquiva nas sombras | Enxerga no escuro: revela objetos escondidos nos combates e move-se melhor nas sombras. | Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 🦴 **Ossos de Ferro** | Raro | -8% de dano recebido | Ossos densos que absorvem pancadas. | Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 🫀 **Coração Duplo** | Épico | +4 de energia por semana | Dois ritmos de sangue: recupera energia sozinho a cada semana. | Nasce com o dom (muito raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 🦅 **Olhos de Águia** | Raro | +12% de dano à distância | Mira perfeita: ataques à distância causam mais dano. | Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 🌑 **Sangue das Sombras** | Épico | +6% de esquiva nas sombras | Nasce sabendo Passos Sombrios, a arte de se mover pelas sombras. | Nasce com o dom (muito raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 👊 **Punhos Ancestrais** | Raro | +7% de dano em combate | Força herdada de gerações de lutadores. | Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| ✨ **Alma Antiga** | Lendário | +5% de dano em combate; -5% de dano recebido; +2 de energia por semana | Uma alma que já viveu muitas vidas: mais dano, mais resistência e mais energia. | Nasce com o dom (muito raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 🐺 **Faro de Predador** | Raro | +14% de dano contra feras | Sente o medo das feras: mais dano contra animais. | Nasce com o dom (raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 🧝 **Sangue Élfico Antigo** | Épico | +3 de energia por semana; +6% de dano à distância | Magia antiga nas veias: recupera energia sozinho e mira melhor à distância. | Só nasce em Elfos (raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| ⛏️ **Forja no Sangue** | Épico | -6% de dano recebido | Nasce sabendo Metalurgia e com a pele dura dos anões. | Só nasce em Anões (raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 🐾 **Instinto Selvagem** | Raro | +10% de dano contra feras; +5% de esquiva | Reflexos de caça: mais dano contra feras e mais esquiva. | Só nasce em Povo-fera (raro). Filhos herdam com 40% de chance por pai ou mãe. |
+| 🔥 **Vontade de Ferro** | Raro | +4% de dano em combate; -4% de dano recebido | Teimosia que vira força: mais dano e mais resistência. | Só nasce em Humanos (raro). Filhos herdam com 40% de chance por pai ou mãe. |
+
+Cada pessoa tem cerca de 6% de chance de nascer com um dom. Os dons de Épico e Lendário saem menos, e há dons que só nascem em certas espécies (Elfos, Anões, Povo-fera e Humanos). Quem nasce de um casal herda cada dom dos pais com 40% de chance. O personagem novo e o herdeiro mostram o card do dom na hora. Sangue das Sombras ensina Passos Sombrios de nascença, e Forja no Sangue ensina Metalurgia.
+
+### Técnicas especiais (ocultas até serem conquistadas)
+
+| Técnica | Raridade | Efeito passivo | O que faz em combate | Como desbloquear |
+|---|---|---|---|---|
+| 🌑 **Passos Sombrios** | Raro | +10% de esquiva nas sombras | Teleporta até o alvo quando há sombra no ambiente, deixa o inimigo sem reação e prepara um golpe pelas costas (×1,6, até ×2 no nível 3). Custa 12. | Ter a passiva Pés de Veludo e vencer 3 combates. Também vem de nascença (Sangue das Sombras) ou de uma missão especial. |
+| ⚒️ **Metalurgia** | Incomum | +5% de dano em combate; -5% de dano recebido | Tempera sua arma: +35% de dano por 4 turnos. Custa 14. | 12 semanas de trabalho sendo ferreiro ou tendo uma ferraria. |
+| 🎯 **Pontaria Mortal** | Raro | +12% de dano à distância | Tiro Certeiro: dano que cresce 25% por nível de distância, com 25% de chance de crítico. Custa 10. | Acertar 12 ataques à distância em combate. |
+| 🧰 **Mestre do Ambiente** | Raro | +50% de dano de objetos do ambiente | Passiva: revela objetos escondidos e permite acender barris e capim sem fonte de fogo. | Usar objetos do ambiente em combate 10 vezes. |
+| 🤸 **Salto Acrobático** | Incomum | +4% de esquiva | Fecha a distância (ou se afasta, se já estiver colado) e esquiva do próximo golpe. Custa 8. | Fugir de 3 combates, ou ser ensinado numa missão especial. |
+| 🔥 **Chama Controlada** | Raro | +20% de dano de fogo | Ataque de fogo à distância que queima por 3 turnos e detona um barril de óleo se houver. Custa 12. | Incendiar objetos 5 vezes em combate. |
+| 📣 **Grito de Guerra** | Incomum | +3% de dano em combate | Inimigos a até 1 de distância têm 50% de chance de perder a vez; seus golpes ficam 30% mais fortes por 3 turnos. Custa 10. | Vencer 10 combates, ou ser ensinado numa missão especial. |
+| 🗡️ **Chuva de Facas** | Raro | +6% de dano à distância | Ataque à distância contra todos os inimigos. Custa 14. | Arremessar objetos 8 vezes em combate. |
+| ⚡ **Raio em Cadeia** | Épico | — | Atinge todos os inimigos; ×1,6 se houver água no ambiente. Custa 18. | Mana no nível 3 e usar objetos do ambiente 5 vezes. |
+
+### Técnicas de arma (só funcionam com a arma equipada)
+
+| Técnica | Raridade | Efeito passivo | O que faz em combate | Como desbloquear |
+|---|---|---|---|---|
+| 👻 **Corte Fantasma** | Raro | +4% de dano em combate | Atinge o alvo e o inimigo mais próximo (60% do dano). Só com Espada equipada, corpo a corpo. Custa 12. | Usar golpes de Espada 40 vezes. |
+| 🔱 **Estocada Longa** | Raro | +3% de dano em combate | Atinge o alvo a até 2 de distância e o puxa para perto. Só com Lança equipada. Custa 10. | Usar golpes de Lança 40 vezes. |
+| 🪓 **Rachar Escudos** | Raro | +4% de dano em combate | Dano alto, 30% de atordoar, mas deixa você exposto. Só com Machado equipado, corpo a corpo. Custa 14. | Usar golpes de Machado 40 vezes. |
+| 🏹 **Flecha Perfurante** | Raro | +5% de dano à distância | Ataque à distância que atinge o alvo e o inimigo seguinte. Só com Arco equipado. Custa 12. | Usar golpes de Arco 40 vezes. |
+| 🗡️ **Golpe Traiçoeiro** | Raro | +3% de esquiva | Dobra o dano contra alvos atordoados ou atingidos pelas costas, com 35% de crítico. Só com Adaga equipada, corpo a corpo. Custa 10. | Usar golpes de Adaga 40 vezes. |
+| 💥 **Impacto Sísmico** | Raro | -3% de dano recebido | Atinge todos os inimigos a até 1 de distância, com 40% de atordoar cada um. Só com Maça equipada. Custa 16. | Usar golpes de Maça 40 vezes. |
+| 🔮 **Ressonância Arcana** | Raro | +4% de dano à distância | Dano arcano à distância que cresce com o nível de Mana e devolve 10 de energia. Só com Cajado equipado. Custa 12. | Usar golpes de Cajado 40 vezes. |
+
+### Técnicas de energia
+
+| Técnica | Raridade | Efeito passivo | O que faz em combate | Como desbloquear |
+|---|---|---|---|---|
+| 🌀 **Onda de Ki** | Raro | +3% de dano em combate | Atinge todos os inimigos a até 1 de distância; o dano cresce com o nível de Ki. Custa 14. | Ki no nível 4 e 8 vitórias em combate. |
+| 🛡️ **Escudo Arcano** | Raro | -3% de dano recebido | Por 3 turnos, reduz em 60% o dano recebido. Custa 14. | Mana no nível 4 e 8 vitórias em combate. |
+| 🌬️ **Sopro Espiritual** | Raro | +3% de esquiva | 50% de chance de atordoar cada inimigo e recupera 8 de saúde. Custa 12. | Espiritual no nível 4 e 8 vitórias em combate. |
+| ❤️ **Fúria Vital** | Raro | +3% de dano em combate | Gasta 10 de saúde e deixa seus golpes 35% mais fortes por 4 turnos. Custa 8. | Vital no nível 4 e 8 vitórias em combate. |
+
+**Evolução:** cada técnica sobe de nível com o uso em combate: nível 2 com 12 usos e nível 3 com 30 usos. Cada nível soma 25% aos efeitos passivos, e um card avisa a evolução. Algumas técnicas também podem ser ensinadas por missões especiais (veja as histórias abaixo), sem precisar da condição.
+
+### Passivas ocultas
+
+| Passiva | Raridade | Efeitos | O que faz | Como desbloquear |
+|---|---|---|---|---|
+| 🧊 **Sangue Frio** | Incomum | -5% de dano recebido | Quanto mais perto da morte, mais calmo: recebe menos dano. | Vencer 3 combates com 20 de saúde ou menos. |
+| 🏹 **Caçador de Feras** | Incomum | +20% de dano contra feras | Conhece os hábitos dos animais: mais dano contra feras. | Derrotar 12 feras. |
+| 🎯 **Mira Firme** | Incomum | +10% de dano à distância | Mão firme: ataques à distância mais fortes. | Acertar 20 ataques à distância. |
+| 🤾 **Mão Leve** | Incomum | +25% de dano de objetos do ambiente | Arremessa qualquer coisa com precisão. | Arremessar objetos 10 vezes. |
+| 🛡️ **Sobrevivente** | Incomum | +5% de esquiva | Sabe a hora de sair: esquiva um pouco mais. | Fugir de 5 combates. |
+| 💥 **Pirotécnico** | Raro | +15% de dano de fogo | Explosões o seguem: mais dano de fogo. | Incendiar objetos 3 vezes. |
+| 🏆 **Lenda Viva** | Raro | +1 de fama a cada 4 semanas | Histórias de suas lutas correm a região: ganha fama com o tempo. | Vencer 40 combates. |
+| 💰 **Faro de Barganha** | Incomum | +2 de renda por semana | Cheiro de bom negócio: renda extra por semana. | 20 semanas em ações de negócio (abrir, gerir, vender ou comprar). |
+
+**Herança:** só os dons genéticos e os itens e relíquias passam ao herdeiro da família (herdeiros de fora não levam os itens). Técnicas, passivas ocultas e status recomeçam do zero.
+
+Os contadores (vitórias, ataques à distância, objetos arremessados, fugas, derrotas, duelos vencidos, missões de mediação e de escolta cumpridas, e assim por diante) são do personagem atual e recomeçam com um herdeiro.
+
+### Recompensas por escolha nas missões
+
+Quando você cumpre uma missão, a abordagem escolhida pode render um item, uma relíquia ou um status único. A chance é de 25%, mais 10 pontos por nível de confiança e mais 10 se o prêmio foi multiplicado acima de ×1 (limite de 70%). Cada abordagem rende uma recompensa diferente.
+
+| Missão | Abordagem | Recompensa | Raridade | Efeitos |
+|---|---|---|---|---|
+| Escolta | Estrada principal | 📜 **Selo do Comboio** (item) | Incomum | +2 de renda por semana |
+| Escolta | Atalho pela floresta | 🧭 **Bússola do Desbravador** (item) | Raro | +5% de esquiva |
+| Escolta | Guarda contratado | 🛡️ **Brasão da Companhia** (status (20 semanas)) | Incomum | -8% de dano recebido |
+| Investigação | Interrogar testemunhas | 📓 **Caderno de Anotações** (item) | Incomum | +1 de fama a cada 4 semanas |
+| Investigação | Seguir o suspeito à noite | 🧥 **Capa de Sombras** (item) | Raro | +10% de esquiva nas sombras; +3% de esquiva |
+| Investigação | Pagar informantes | 🕵️ **Rede de Informantes** (status (16 semanas)) | Incomum | +3 de renda por semana |
+| Caça | Preparar uma emboscada | 🦷 **Presa Trabalhada** (item) | Incomum | +15% de dano contra feras |
+| Caça | Usar armadilhas | 🪤 **Armadilha Ancestral** (item) | Raro | +20% de dano de objetos do ambiente |
+| Caça | Caçada direta | ❤️ **Coração de Fera** (relíquia) | Épico | +6% de dano em combate; +10% de dano contra feras |
+| Mediação | Ouvir as duas partes | ⚖️ **Selo de Árbitro** (item) | Incomum | +1 de fama a cada 4 semanas |
+| Mediação | Impor uma solução | 🪄 **Cetro do Juiz** (item) | Raro | -5% de dano recebido; +1 de fama a cada 4 semanas |
+| Mediação | Subornar um dos lados | 💸 **Mão Suja** (status (20 semanas)) | Incomum | +4 de renda por semana; -1 de fama a cada 4 semanas |
+
+### Recompensas das missões especiais (histórias)
+
+O final de cada história (pontuação 3 ou mais) dá uma recompensa conforme o **estilo** das suas escolhas: força, astúcia, misericórdia ou ganância. Vale o estilo mais escolhido, e, em empate, a ordem é força, astúcia, misericórdia, ganância.
+
+| História | Força | Astúcia | Misericórdia | Ganância |
+|---|---|---|---|---|
+| O comboio desaparecido | 🗡️ Lâmina do Salteador (relíquia, Épico) | 🌑 Passos Sombrios (habilidade, Raro) | 🏅 Medalhão do Comboio (relíquia, Épico) | ☠️ Marcado pelos Ladrões (status, Raro) |
+| O segredo do cofre | 🗝️ Chave Mestra (relíquia, Épico) | 🧰 Mestre do Ambiente (habilidade, Raro) | 🔏 Selo do Escrivão (relíquia, Épico) | 🪙 Ouro Manchado (status, Raro) |
+| A disputa dos pastos | 🪄 Cajado do Pastor (relíquia, Épico) | 🤸 Salto Acrobático (habilidade, Incomum) | 🌼 Coroa de Flores (relíquia, Épico) | 💎 Favorito dos Ricos (status, Raro) |
+
+### Itens, relíquias de missão e status
+
+| Nome | Tipo | Raridade | Efeitos | Como conseguir |
+|---|---|---|---|---|
+| 📜 **Selo do Comboio** | Item | Incomum | +2 de renda por semana | Missão de escolta, pela estrada principal. |
+| 🧭 **Bússola do Desbravador** | Item | Raro | +5% de esquiva | Missão de escolta, pelo atalho da floresta. |
+| 🛡️ **Brasão da Companhia** | Status (20 semanas) | Incomum | -8% de dano recebido | Missão de escolta, com guarda contratado. |
+| 📓 **Caderno de Anotações** | Item | Incomum | +1 de fama a cada 4 semanas | Missão de investigação, interrogando testemunhas. |
+| 🧥 **Capa de Sombras** | Item | Raro | +10% de esquiva nas sombras; +3% de esquiva | Missão de investigação, seguindo o suspeito à noite. |
+| 🕵️ **Rede de Informantes** | Status (16 semanas) | Incomum | +3 de renda por semana | Missão de investigação, pagando informantes. |
+| 🦷 **Presa Trabalhada** | Item | Incomum | +15% de dano contra feras | Missão de caça, com emboscada. |
+| 🪤 **Armadilha Ancestral** | Item | Raro | +20% de dano de objetos do ambiente | Missão de caça, com armadilhas. |
+| ❤️ **Coração de Fera** | Relíquia | Épico | +6% de dano em combate; +10% de dano contra feras | Missão de caça, na caçada direta. |
+| ⚖️ **Selo de Árbitro** | Item | Incomum | +1 de fama a cada 4 semanas | Missão de mediação, ouvindo as duas partes. |
+| 🪄 **Cetro do Juiz** | Item | Raro | -5% de dano recebido; +1 de fama a cada 4 semanas | Missão de mediação, impondo uma solução. |
+| 💸 **Mão Suja** | Status (20 semanas) | Incomum | +4 de renda por semana; -1 de fama a cada 4 semanas | Missão de mediação, subornando um dos lados. |
+| 🗡️ **Lâmina do Salteador** | Relíquia | Épico | +7% de dano em combate; +2% de esquiva | História O comboio desaparecido, com estilo de força. |
+| 🏅 **Medalhão do Comboio** | Relíquia | Épico | -6% de dano recebido; +1 de fama a cada 4 semanas | História O comboio desaparecido, com estilo de misericórdia. |
+| ☠️ **Marcado pelos Ladrões** | Status (30 semanas) | Raro | +5 de renda por semana; -3% de esquiva | História O comboio desaparecido, com estilo de ganância. |
+| 🗝️ **Chave Mestra** | Relíquia | Épico | +30% de dano de objetos do ambiente; +5% de esquiva nas sombras | História O segredo do cofre, com estilo de força. |
+| 🔏 **Selo do Escrivão** | Relíquia | Épico | +2 de fama a cada 4 semanas | História O segredo do cofre, com estilo de misericórdia. |
+| 🪙 **Ouro Manchado** | Status (30 semanas) | Raro | +6 de renda por semana; -1 de fama a cada 4 semanas | História O segredo do cofre, com estilo de ganância. |
+| 🪄 **Cajado do Pastor** | Relíquia | Épico | -6% de dano recebido; +10% de dano contra feras | História A disputa dos pastos, com estilo de força. |
+| 🌼 **Coroa de Flores** | Relíquia | Épico | +2 de fama a cada 4 semanas; -3% de dano recebido | História A disputa dos pastos, com estilo de misericórdia. |
+| 💎 **Favorito dos Ricos** | Status (30 semanas) | Raro | +5 de renda por semana | História A disputa dos pastos, com estilo de ganância. |
+
+## Combate com distância, vários inimigos e ambiente
+
+- **Distância:** cada inimigo está a uma distância do seu alvo: corpo a corpo, perto ou longe. Ataques corpo a corpo (soco e armas, exceto Lança e Arco) só funcionam colados no alvo. A Lança e a Técnica de Ki chegam a perto, e Arco, magias e técnicas de longe funcionam em qualquer distância. Golpes fora de alcance aparecem com ✖ e não gastam o turno. Use **Aproximar** (a distância do alvo cai 1) ou **Recuar** (todos os inimigos ficam 1 mais longe).
+- **Inimigos corpo a corpo** gastam o turno se aproximando quando estão longe. **Inimigos de longe** (cultistas, arqueiros, magos, corujas, grifos, wyverns, dragões, fênix e espectros) atacam de qualquer distância, com 80% do dano.
+- **Vários inimigos espalhados:** emboscadas e bandos de feras trazem de 2 a 3 inimigos, cada um com sua distância e com 70% da vida e 80% do dano do líder. Só o alvo recebe golpes comuns. Use **Trocar alvo** para mirar o mais próximo. Quando o alvo cai, o próximo assume a luta, sem contra-ataque nesse turno. Cada inimigo derrotado paga 60% da recompensa normal. Ataques em área atingem todos de uma vez.
+- **Ambiente:** cada combate acontece num lugar com objetos sorteados. Lugares: floresta, estrada, taverna, praça, masmorra, salão nobre, pântano, castelo, ruínas, acampamento e caverna. Cerca de 1 em 4 objetos está escondido; percepção, Visão Noturna, Lanterna da Alma e Mestre do Ambiente revelam todos.
+
+| Objeto | Onde aparece | O que dá para fazer |
+|---|---|---|
+| 🪑 Cadeira, 🪑 banco, 🪨 pedra, 📦 caixote | Quase todos os lugares | **Arremessar**: dano (7 + 2 por nível de Ki), 25% de atordoar o alvo. O objeto é gasto. |
+| 🔥 Tocha | Floresta, taverna, masmorra, salão, castelo, caverna | Arremessar com queimadura por 2 turnos. Também é fonte de fogo para barris e capim. |
+| 🏕️ Fogueira | Acampamento | Fonte de fogo. **Chutar as brasas**: 10 de dano e queimadura por 3 turnos. |
+| 🛢️ Barril de óleo | Estrada, taverna, praça, masmorra, salão, castelo, acampamento | Com fonte de fogo (tocha ou fogueira no ambiente, magia de fogo, Chama Controlada, Mestre do Ambiente, Sangue de Dragão ou Coração de Magma): **Incendiar** causa explosão em todos os inimigos (24 de dano) e os queima por 3 turnos. Sem fogo: **Rolar** o barril causa dano ao alvo e empurra todos os inimigos para longe. |
+| 🌾 Capim seco | Floresta, pântano, ruínas, caverna | Com fonte de fogo: **Atear fogo** queima todos os inimigos (16 de dano e queimadura por 3 turnos). |
+| 🕯️ Lustre | Taverna, salão nobre, castelo | **Derrubar o lustre**: 20 de dano em todos os inimigos e o alvo fica atordoado. |
+| 📚 Estante | Salão nobre, castelo | **Derrubar a estante**: 14 de dano nos 2 inimigos mais próximos e todos recuam. |
+| 🛡️ Armadura velha | Masmorra, castelo | **Vestir**: 35% menos dano por 3 turnos. |
+| 🌳 Árvore, 🏛️ pilar, 🛒 carroça | Floresta, pântano, estrada, masmorra, salão, castelo, ruínas, caverna, acampamento | **Proteger-se** por 2 turnos (3 com o Elmo do Guardião): os inimigos acertam bem menos, e muito menos ainda à distância. |
+| 💧 Poça de água | Praça, masmorra, pântano, ruínas, caverna | Qualquer ataque de raio causa mais dano: o Raio em Cadeia fica ×1,6 e raios comuns espalham 8 de dano a todos. |
+| 🌑 Sombra | Todos os lugares, com chance variável (quase sempre na caverna e na masmorra, às vezes na praça) | Necessária para **Passos Sombrios**, que teleporta você até o alvo. Também dá esquiva a quem tem Passos Sombrios, Capa de Sombras, Manto da Invisibilidade ou Visão Noturna. |
+
+- **Passos Sombrios:** com sombra no ambiente, você surge colado no alvo (a distância vira corpo a corpo), o alvo perde a vez e o seu próximo golpe causa ×1,6 de dano (×1,8 no nível 2 e ×2 no nível 3). Sem sombra, a técnica fica travada.
+- **Metalurgia:** Aço Temperado dá +35% de dano por 4 turnos, e a técnica soma dano e resistência passivos.
+- **Técnicas de arma:** só aparecem no combate com a arma equipada. As de corpo a corpo travam à distância, e as de área só funcionam com algum inimigo a até 1 de distância.
+- **Efeitos de status no combate:** atordoado (perde a vez), queimadura (dano por turno), invisível (ninguém acerta), cobertura (inimigos acertam menos) e protegido (menos dano).
+- **Contadores que desbloqueiam técnicas, passivas e relíquias:** vitórias, vitórias com 20 de saúde ou menos, derrotas, feras e humanos derrotados, inimigos de longe derrotados, ataques à distância, objetos usados, arremessados e incendiados, teleportes pelas sombras, fugas bem-sucedidas, duelos vencidos, e missões de escolta e mediação cumpridas.
+
