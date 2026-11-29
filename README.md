@@ -582,33 +582,130 @@ O submundo se desbloqueia quando você abre uma taverna, vira mercenário, fica 
 - Origens e predisposições só valem em partidas novas.
 - O jogo é um único arquivo grande, montado em camadas. Mudanças futuras podem precisar de reorganização do código.
 
-## Habilidades especiais, dons genéticos, passivas ocultas, relíquias e recompensas de missão
+## Habilidades especiais, relíquias, forja, consumíveis e combate tático
 
-Todo item abaixo aparece num **card na tela** ao ser conquistado, com a raridade (Comum, Incomum, Raro, Épico ou Lendário), **como foi obtido**, a descrição e os efeitos. Técnicas, passivas ocultas, itens, relíquias e status ficam nas abas **Técnicas** e **Itens** do painel Status. As técnicas, passivas e relíquias únicas só aparecem com nome depois de conseguidas: antes disso, a aba mostra só quantas faltam descobrir. Os efeitos somam com os de caminhos, artefatos e companheiros.
+Todo item abaixo aparece num **card na tela** ao ser conquistado, com a raridade (Comum, Incomum, Raro, Épico ou Lendário), **como foi obtido**, a descrição e os efeitos. Técnicas, passivas ocultas, itens, relíquias, itens forjados, materiais e consumíveis ficam nas abas **Técnicas** e **Itens** do painel Status. As técnicas, passivas e relíquias únicas só aparecem com nome depois de conseguidas: antes disso, a aba mostra só quantas faltam descobrir. Os efeitos somam com os de caminhos, artefatos e companheiros.
 
 Efeitos numéricos usados: dano em combate, dano recebido (redução), dano à distância, dano de objetos do ambiente, esquiva, esquiva nas sombras, dano contra feras, dano de fogo, renda por semana, fama a cada 4 semanas e energia por semana.
 
-**Mudanças:** a passiva antiga "Passos Sombrios" (reduz o quanto você é procurado) passou a se chamar **Pés de Veludo**, com as mesmas condições, para liberar o nome à nova técnica de combate. Também passou a valer em combate a redução de dano dos caminhos e do Amuleto do Dragão, que antes não era aplicada.
+**Mudanças:** a passiva antiga "Passos Sombrios" (reduz o quanto você é procurado) passou a se chamar **Pés de Veludo**, com as mesmas condições, para liberar o nome à nova técnica de combate. Também passou a valer em combate a redução de dano dos caminhos e do Amuleto do Dragão, que antes não era aplicada. O minigame de poções ganhou uma terceira opção, **Guardar para batalha**.
 
 ### Relíquias únicas
 
-São 13 relíquias, cada uma com um **poder único** (além dos efeitos numéricos) e um feito diferente para ser conquistada. Elas se desbloqueiam sozinhas ao cumprir o feito. Passam ao herdeiro da família, e só a Pena da Fênix some ao ser usada.
+São 23 relíquias, cada uma com um **poder único** (além dos efeitos numéricos) e um feito diferente para ser conquistada. Elas se desbloqueiam sozinhas ao cumprir o feito, passam ao herdeiro da família e (exceto a Pena da Fênix) **gastam e podem ser consertadas e aprimoradas na Forja**.
 
 | Relíquia | Raridade | Poder único | Efeitos numéricos | Como obter |
 |---|---|---|---|---|
+| ⚜️ **Cetro do Rei** | Lendário | Autoridade: inimigos humanos têm 30% de chance de perder a primeira vez em cada combate. | +3 de fama a cada 4 semanas | Governar o reino depois de um golpe bem-sucedido. |
 | 🌋 **Coração de Magma** | Lendário | As queimaduras duram 2 turnos a mais e todo dano de fogo sobe 50%. | +50% de dano de fogo | Incendiar objetos em combate 20 vezes. |
 | 🧥 **Manto da Invisibilidade** | Lendário | Sumir no Manto: uma vez por combate, 3 turnos em que ninguém consegue acertá-lo e o primeiro golpe é pelas costas (×1,5). Fora de combate, reduz o nível de procurado em 1 a cada 4 semanas. | +10% de esquiva nas sombras | Teleportar-se pelas sombras 15 vezes (Passos Sombrios) tendo a passiva Pés de Veludo. |
 | 🌩️ **Olho da Tempestade** | Lendário | Raios comuns saltam para todos os inimigos (60% do dano) e o Raio em Cadeia causa 50% a mais. | — | Usar Raio em Cadeia 25 vezes. |
-| 🪶 **Pena da Fênix** | Lendário | Uma vez, ao ser derrotado, você se levanta com 60 de saúde sem perder dinheiro (a pena se queima). | — | Perder 3 combates e depois vencer 15. |
+| 🧿 **Olho que Tudo Vê** | Lendário | Ao clicar numa pessoa, você vê o sexo, o status, todas as habilidades e dons, os pensamentos e o que ela acha de você. | — | Ter 8 amigos próximos (afeto 60 ou mais) e fama 40. |
+| 🪶 **Pena da Fênix** | Lendário | Uma vez, ao ser derrotado, você se levanta com 60 de saúde sem perder dinheiro (a pena se queima). | — | Derrotar uma Fênix (a pena cai dela), fazer amizade com uma Fênix (domesticar) ou completar a missão lendária O Ninho da Fênix. |
+| 🏆 **Troféu do Caçador de Lendas** | Lendário | Criaturas derrotadas dão 50% a mais de materiais. | +2 de fama a cada 4 semanas | Derrotar um Dragão. |
+| 👑 **Anel do Governante** | Épico | Impostos extras: +10 de dinheiro por semana para cada 10 moradores com afeto 30 ou mais. | +2 de fama a cada 4 semanas | Ser o senhor da vila por 52 semanas. |
 | 💍 **Anel do Mercador Eterno** | Épico | Todo prêmio de missão rende 25% a mais. | +8 de renda por semana; +1 de fama a cada 4 semanas | Ter 4 negócios e 600 de dinheiro ao mesmo tempo. |
+| 🪢 **Cinto do Domador** | Épico | Os poderes dos mascotes recarregam 1 turno mais rápido e causam 25% mais dano. | +3% de dano em combate | Ter 2 mascotes ao mesmo tempo. |
 | 🏆 **Cálice da Concórdia** | Épico | Toda semana, 3 moradores aleatórios ganham +1 de afeto por você. | +1 de fama a cada 4 semanas | Cumprir 8 missões de mediação. |
 | 🪞 **Escudo Espelhado** | Épico | Reflete 35% do dano de ataques à distância de volta ao atacante. | -4% de dano recebido | Derrotar 5 inimigos de ataque à distância. |
 | 🏮 **Lanterna da Alma** | Épico | Revela todos os objetos escondidos nos combates e mostra o ponto fraco dos inimigos (+10% de dano). | +10% de dano em combate; +5% de esquiva nas sombras | Ter 4 passivas ocultas descobertas. |
 | ⚔️ **Lâmina do Carrasco** | Épico | Execução: inimigos (menos chefes) que ficam com 20% da vida ou menos morrem na hora. | +5% de dano em combate | Derrotar 25 humanos. |
+| 🔨 **Martelo do Mestre Forjador** | Épico | A forja custa 30% menos ouro e materiais. | -3% de dano recebido | Forjar 5 itens ou consertar 5 relíquias. |
+| 📜 **Pergaminho do Fundador** | Épico | Suas instituições ganham +2 de reputação por semana. | +1 de fama a cada 4 semanas | Ter uma instituição própria de nível 2 ou mais. |
 | 💍 **Anel do Duelista** | Raro | Nos duelos você ataca primeiro e causa 15% a mais de dano. | — | Vencer 5 duelos. |
 | 👢 **Botas dos Ventos** | Raro | Golpes corpo a corpo alcançam inimigos a 1 de distância, e os inimigos nunca começam o combate a mais de 1 de distância. | +4% de esquiva | Fugir com sucesso de 8 combates tendo Salto Acrobático. |
 | 🧭 **Bússola do Rei Perdido** | Raro | Cada viagem, busca ou exploração rende +15 de dinheiro e +1 de conhecimento. | — | Fazer 25 viagens ou buscas. |
 | ⛑️ **Elmo do Guardião** | Raro | Proteger-se atrás de um objeto dura 3 turnos, e missões de escolta pagam 25% a mais. | -8% de dano recebido | Cumprir 10 missões de escolta. |
+| 🚩 **Estandarte da Casa** | Raro | A cada 4 semanas, a relação com a sua casa sobe 1. | +1 de fama a cada 4 semanas | Chegar ao posto de Capitão (6 promoções) numa grande casa. |
+| ⚗️ **Frasco do Alquimista Eterno** | Raro | Poções guardadas ficam 25% mais fortes e 20% das vezes não se gastam ao usar. | +1 de renda por semana | Criar 15 poções no minigame de alquimia. |
+| 🧸 **Lanterna dos Pequenos** | Raro | Cada protegido adulto traz +2 de renda por semana (máximo de +10). | — | Apoiar 3 órfãos ou protegidos ao mesmo tempo. |
+
+**Pena da Fênix:** a pena uma vez usada se queima, não tem durabilidade e **não pode ser consertada**. Ela só vem de uma Fênix: derrotando uma (a pena cai dela), fazendo amizade com uma (domesticar numa expedição) ou completando a missão lendária **O Ninho da Fênix**, que o Oráculo das Cinzas oferece a quem tem fama 30 ou mais (3 etapas com escolhas; pontuação 6 ou mais dá a pena, de 3 a 5 dá cinzas, menos que isso é fracasso). Se você já tem uma pena, derrotar uma Fênix dá Cinzas de Fênix.
+
+### Conjuntos de relíquias e itens
+
+Reunir peças do mesmo tema dá bônus extras. Só contam peças que não estão quebradas.
+
+| Conjunto | Peças | Bônus |
+|---|---|---|
+| **Trilha das Sombras** | 🧥 Manto da Invisibilidade, 🧥 Capa de Sombras, 👢 Botas dos Ventos | 2 peças: +3% de esquiva; 3 peças: +10% de esquiva nas sombras; +4% de dano |
+| **Chama Viva** | 🌋 Coração de Magma, 🪶 Pena da Fênix, ❤️ Coração de Fera | 2 peças: +10% de dano de fogo; 3 peças: -5% de dano recebido; +2 de energia por semana |
+| **Guarda Real** | ⛑️ Elmo do Guardião, 🪞 Escudo Espelhado, 🪄 Cetro do Juiz, 🏅 Medalhão do Comboio | 2 peças: -4% de dano recebido; 3 peças: -4% de dano recebido; +1 de fama a cada 4 semanas; 4 peças: -4% de dano recebido; +4% de dano |
+| **Mercador Supremo** | 💍 Anel do Mercador Eterno, 📜 Selo do Comboio, 🧭 Bússola do Rei Perdido, 📓 Caderno de Anotações | 2 peças: +3 de renda por semana; 3 peças: +3 de renda por semana; +1 de fama a cada 4 semanas; 4 peças: +4 de renda por semana |
+| **Caçador Mestre** | 🦷 Presa Trabalhada, 🪤 Armadilha Ancestral, ❤️ Coração de Fera, ⚔️ Lâmina do Carrasco | 2 peças: +8% de dano contra feras; 3 peças: +4% de dano; 4 peças: +4% de dano; +8% de dano contra feras |
+| **Sábio das Almas** | 🏮 Lanterna da Alma, 🧿 Olho que Tudo Vê, 🏆 Cálice da Concórdia, 🔏 Selo do Escrivão | 2 peças: +1 de fama a cada 4 semanas; 3 peças: +4% de dano; -4% de dano recebido; 4 peças: +4% de dano; -4% de dano recebido; +1 de fama a cada 4 semanas |
+
+### Forja: consertar, aprimorar e criar
+
+Na categoria **Forja** (exige a técnica Metalurgia, ofício de ferreiro ou artesão, ou uma ferraria; as ações são instantâneas):
+
+- **Durabilidade:** toda relíquia consertável começa com 100% e perde de 2 a 5% ao fim de cada combate. Em 0% ela **quebra**: os efeitos e poderes se desligam, mas ela continua no inventário (e não é concedida de novo).
+- As relíquias de missão (Lâmina do Salteador, Coração de Fera e outras) também gastam e podem ser consertadas e aprimoradas. A durabilidade cai ao fim de qualquer combate, inclusive quando você foge.
+- **Consertar relíquia:** restaura 100% de durabilidade. Custa 30 de ouro e 1 Minério de Ferro por nível de raridade da relíquia (Comum 1, Incomum 2, Raro 3, Épico 4, Lendário 5).
+- **Aprimorar relíquia:** sobe do nível 1 ao 3. Cada nível soma 25% aos efeitos numéricos. Custa 100 de ouro e 4 Minérios por nível atual (o nível 1 para o 2 custa 100 e 4; o 2 para o 3, 200 e 8).
+- **Forjar item com materiais de criaturas:** veja a tabela abaixo.
+- **Fabricar bombas:** cada fabricação rende 2 bombas.
+- O **Martelo do Mestre Forjador** reduz em 30% o ouro e os materiais de tudo na Forja.
+
+### Materiais e criaturas
+
+Criaturas derrotadas largam materiais. Dragões, Wyverns, Fênix, Unicórnios e Grifos (os raros que aparecem em expedições) sempre largam. Missões também podem render Minério de Ferro. Quem tem um desses mascotes ganha 1 material dele com 4% de chance por semana.
+
+| Criatura | Material | Quantidade | Chance |
+|---|---|---|---|
+| Dragão | 🐉 Escama de Dragão | 3 a 5 | 100% |
+| Wyvern | 🦎 Couro de Wyvern | 2 a 3 | 100% |
+| Fênix | 🔥 Cinza de Fênix | 2 a 3 | 100% |
+| Unicórnio | 🦄 Crina de Unicórnio | 1 a 2 | 100% |
+| Grifo | 🪶 Pena de Grifo | 2 a 3 | 100% |
+| Grifo ferido | 🪶 Pena de Grifo | 1 a 2 | 80% |
+| Lobo selvagem | 🐺 Pele de Lobo | 1 a 2 | 60% |
+| Lobo-das-sombras | 🐺 Pele de Lobo | 1 a 2 | 70% |
+| Javali gigante | 🐗 Presa de Javali | 1 a 2 | 80% |
+| Urso cavernoso | 🐻 Couro de Urso | 1 a 2 | 80% |
+| Serpente das ravinas | 🐍 Veneno de Serpente | 1 a 2 | 80% |
+| Bandido | ⛏️ Minério de Ferro | 1 | 35% |
+| Assaltante armado | ⛏️ Minério de Ferro | 1 a 2 | 40% |
+| Salteador da estrada | ⛏️ Minério de Ferro | 1 | 35% |
+| Bando de ladrões | ⛏️ Minério de Ferro | 1 a 2 | 40% |
+| Bandoleiro armado | ⛏️ Minério de Ferro | 1 a 2 | 40% |
+
+O Troféu do Caçador de Lendas aumenta em 50% a quantidade de todos os materiais.
+
+### Itens forjados (cada um com habilidade e passiva próprias)
+
+A passiva vale o tempo todo. A habilidade aparece no combate, em **Habilidades > Itens forjados**, e tem recarga.
+
+| Item | Raridade | Criatura | Passiva | Habilidade em combate | Materiais e custo |
+|---|---|---|---|---|---|
+| 🐉 **Armadura de Escamas de Dragão** | Lendário | Dragão | -10% de dano recebido; +15% de dano de fogo | **Postura Escamosa**: reduz o dano em 50% por 3 turnos e queima todos os inimigos (10 de fogo). Recarga de 5 turnos. | 4× Escama de Dragão, 2× Minério de Ferro e 300 de ouro |
+| 🔥 **Manto de Cinzas da Fênix** | Lendário | Fênix | +3 de energia por semana; +10% de dano de fogo | **Renascer em Chamas**: cura 30 de saúde e queima todos os inimigos (15 de fogo). Uma vez por combate. | 4× Cinza de Fênix e 350 de ouro |
+| 🏹 **Arco de Penas de Grifo** | Épico | Grifo | +10% de dano à distância | **Mergulho do Grifo**: 24 de dano à distância com 40% de atordoar. Recarga de 3 turnos. | 3× Pena de Grifo, 2× Minério de Ferro e 240 de ouro |
+| 🦄 **Colar de Crina de Unicórnio** | Épico | Unicórnio | +1 de fama a cada 4 semanas; -4% de dano recebido | **Pureza**: cura 25 de saúde e protege 35% do dano por 2 turnos. Recarga de 4 turnos. | 3× Crina de Unicórnio e 220 de ouro |
+| 🦎 **Couraça de Wyvern** | Épico | Wyvern | +5% de esquiva; -3% de dano recebido | **Ferrão Envenenado**: 20 de dano e veneno por 4 turnos. Recarga de 3 turnos. | 3× Couro de Wyvern, 1× Minério de Ferro e 200 de ouro |
+| 🛡️ **Escudo de Escamas** | Épico | Dragão | -6% de dano recebido | **Muralha de Escamas**: cobertura total por 3 turnos. Recarga de 5 turnos. | 3× Escama de Dragão e 180 de ouro |
+| 🐍 **Adaga de Veneno de Serpente** | Raro | Serpente | +5% de dano contra feras | **Golpe Peçonhento**: 14 de dano e veneno por 4 turnos. Recarga de 3 turnos. | 2× Veneno de Serpente, 1× Minério de Ferro e 100 de ouro |
+| 🐺 **Capa de Pelo de Lobo** | Raro | Lobo | +4% de esquiva; +8% de dano contra feras | **Uivo**: 50% de chance de atordoar cada inimigo a até 1 de distância. Recarga de 4 turnos. | 3× Pele de Lobo e 90 de ouro |
+| 🐗 **Colar de Presas de Javali** | Raro | Javali | +4% de dano em combate | **Investida**: 18 de dano e empurra o alvo para longe. Recarga de 3 turnos. | 3× Presa de Javali e 90 de ouro |
+| 🐻 **Peitoral de Couro de Urso** | Raro | Urso | -7% de dano recebido | **Abraço de Urso**: 16 de dano e atordoa o alvo. Recarga de 4 turnos. | 3× Couro de Urso, 1× Minério de Ferro e 110 de ouro |
+| ⚙️ **Armadura de Ferro Reforçada** | Incomum | Humano | -5% de dano recebido | **Postura de Ferro**: 35% menos dano por 3 turnos. Recarga de 4 turnos. | 5× Minério de Ferro e 80 de ouro |
+
+### Consumíveis de batalha
+
+Ficam guardados no inventário e aparecem no combate em **Consumíveis**, separados por tipo.
+
+| Consumível | Tipo | Efeito | Como obter |
+|---|---|---|---|
+| 🧪 **Poção de Cura** | Poções de cura | Recupera 25 a 60 de saúde, conforme a pureza. | Minigame de alquimia (Poção de Cura), opção Guardar para batalha |
+| ⚡ **Poção de Energia** | Poções de energia | Recupera 30 a 60 de energia, conforme a pureza. | Minigame de alquimia (Poção de Energia), opção Guardar para batalha |
+| 🧴 **Antídoto** | Poções de proteção | Recupera 15 de saúde e protege 35% do dano por 2 turnos. | Minigame de alquimia (Antídoto), opção Guardar para batalha |
+| 💢 **Poção de Fúria** | Poções de combate | Seus golpes ficam 35% mais fortes por 4 turnos e você recupera 20 de energia. | Minigame de alquimia (Poção de Fúria), opção Guardar para batalha |
+| 👁️ **Elixir da Visão** | Poções de combate | Revela todos os objetos e prepara um golpe no ponto fraco (×1,4). | Minigame de alquimia (Elixir da Visão), opção Guardar para batalha |
+| 💣 **Bomba de Fogo** | Bombas | Explosão de fogo em todos os inimigos e queimadura por 3 turnos. | Forja: 1× Minério de Ferro e 20 de ouro por 2 bombas |
+| 💨 **Bomba de Fumaça** | Bombas | Ninguém o acerta por 2 turnos e os inimigos se afastam. | Forja: 1× Minério de Ferro e 15 de ouro por 2 bombas |
+| ⚡ **Bomba Elétrica** | Bombas | Dano de raio em todos os inimigos, com 50% de atordoar cada um. | Forja: 2× Minério de Ferro e 35 de ouro por 2 bombas |
+
+Ao terminar o minigame de alquimia, a poção tem agora **3 opções**: vender, usar agora ou **guardar para batalha**. A pureza (o desempenho no minigame) vale também em combate. O **Frasco do Alquimista Eterno** deixa as poções 25% mais fortes e faz 20% dos frascos não se gastarem.
 
 ### Dons genéticos (raros, de nascença)
 
@@ -665,7 +762,7 @@ Cada pessoa tem cerca de 6% de chance de nascer com um dom. Os dons de Épico e 
 | 🌬️ **Sopro Espiritual** | Raro | +3% de esquiva | 50% de chance de atordoar cada inimigo e recupera 8 de saúde. Custa 12. | Espiritual no nível 4 e 8 vitórias em combate. |
 | ❤️ **Fúria Vital** | Raro | +3% de dano em combate | Gasta 10 de saúde e deixa seus golpes 35% mais fortes por 4 turnos. Custa 8. | Vital no nível 4 e 8 vitórias em combate. |
 
-**Evolução:** cada técnica sobe de nível com o uso em combate: nível 2 com 12 usos e nível 3 com 30 usos. Cada nível soma 25% aos efeitos passivos, e um card avisa a evolução. Algumas técnicas também podem ser ensinadas por missões especiais (veja as histórias abaixo), sem precisar da condição.
+**Evolução:** cada técnica sobe de nível com o uso em combate: nível 2 com 12 usos e nível 3 com 30 usos. Cada nível soma 25% aos efeitos passivos, e um card avisa a evolução. Algumas técnicas também podem ser ensinadas por missões especiais, sem precisar da condição.
 
 ### Passivas ocultas
 
@@ -679,10 +776,18 @@ Cada pessoa tem cerca de 6% de chance de nascer com um dom. Os dons de Épico e 
 | 💥 **Pirotécnico** | Raro | +15% de dano de fogo | Explosões o seguem: mais dano de fogo. | Incendiar objetos 3 vezes. |
 | 🏆 **Lenda Viva** | Raro | +1 de fama a cada 4 semanas | Histórias de suas lutas correm a região: ganha fama com o tempo. | Vencer 40 combates. |
 | 💰 **Faro de Barganha** | Incomum | +2 de renda por semana | Cheiro de bom negócio: renda extra por semana. | 20 semanas em ações de negócio (abrir, gerir, vender ou comprar). |
+| 🧪 **Mão de Alquimista** | Incomum | +1 de renda por semana | Mãos treinadas na alquimia: renda extra com poções. | Criar 8 poções no minigame de alquimia. |
+| 🔧 **Martelo Firme** | Incomum | -3% de dano recebido | Golpes certeiros na forja: resiste melhor ao dano. | Forjar 2 itens ou consertar 2 relíquias. |
+| 🐾 **Domador Nato** | Incomum | +2% de dano em combate | Animais confiam em você: mais dano. | Ter um mascote. |
+| 🪙 **Catador de Materiais** | Incomum | +1 de renda por semana | Nada é desperdiçado: renda extra por semana. | Coletar 20 materiais de criaturas e missões. |
+| 🧨 **Pirotecnia Fina** | Incomum | +10% de dano de fogo | Bombas melhores: mais dano de fogo. | Usar 5 bombas em combate. |
+| 🎖️ **Veterano** | Raro | +5% de dano em combate; -3% de dano recebido | Cicatrizes de mil combates: mais dano e resistência. | Vencer 100 combates. |
+| 😤 **Teimosia** | Incomum | -4% de dano recebido | Quem cai e levanta fica mais duro. | Ser derrotado 5 vezes em combate. |
+| 📇 **Rede de Contatos** | Incomum | +1 de fama a cada 4 semanas | Muitos amigos: a fama cresce sozinha. | Ter 5 amigos próximos (afeto 60 ou mais). |
 
-**Herança:** só os dons genéticos e os itens e relíquias passam ao herdeiro da família (herdeiros de fora não levam os itens). Técnicas, passivas ocultas e status recomeçam do zero.
+**Herança:** só os dons genéticos e os itens e relíquias passam ao herdeiro da família (herdeiros de fora não levam os itens). Técnicas, passivas ocultas, itens forjados, materiais, consumíveis e status recomeçam do zero.
 
-Os contadores (vitórias, ataques à distância, objetos arremessados, fugas, derrotas, duelos vencidos, missões de mediação e de escolta cumpridas, e assim por diante) são do personagem atual e recomeçam com um herdeiro.
+Os contadores (vitórias, derrotas, ataques à distância, objetos usados, arremessados e incendiados, fugas, duelos vencidos, poções criadas, itens forjados, relíquias consertadas, bombas usadas, materiais coletados, semanas como senhor da vila, missões de mediação e de escolta cumpridas, e assim por diante) são do personagem atual e recomeçam com um herdeiro.
 
 ### Recompensas por escolha nas missões
 
@@ -705,7 +810,7 @@ Quando você cumpre uma missão, a abordagem escolhida pode render um item, uma 
 
 ### Recompensas das missões especiais (histórias)
 
-O final de cada história (pontuação 3 ou mais) dá uma recompensa conforme o **estilo** das suas escolhas: força, astúcia, misericórdia ou ganância. Vale o estilo mais escolhido, e, em empate, a ordem é força, astúcia, misericórdia, ganância.
+O final de cada história (pontuação 3 ou mais) dá uma recompensa conforme o **estilo** das suas escolhas: força, astúcia, misericórdia ou ganância. Vale o estilo mais escolhido, e, em empate, a ordem é força, astúcia, misericórdia, ganância. A história lendária O Ninho da Fênix não segue esta tabela (veja a Pena da Fênix).
 
 | História | Força | Astúcia | Misericórdia | Ganância |
 |---|---|---|---|---|
@@ -739,9 +844,55 @@ O final de cada história (pontuação 3 ou mais) dá uma recompensa conforme o 
 | 🌼 **Coroa de Flores** | Relíquia | Épico | +2 de fama a cada 4 semanas; -3% de dano recebido | História A disputa dos pastos, com estilo de misericórdia. |
 | 💎 **Favorito dos Ricos** | Status (30 semanas) | Raro | +5 de renda por semana | História A disputa dos pastos, com estilo de ganância. |
 
-## Combate com distância, vários inimigos e ambiente
+## Pessoas: sexo, habilidades e o Olho que Tudo Vê
 
-- **Distância:** cada inimigo está a uma distância do seu alvo: corpo a corpo, perto ou longe. Ataques corpo a corpo (soco e armas, exceto Lança e Arco) só funcionam colados no alvo. A Lança e a Técnica de Ki chegam a perto, e Arco, magias e técnicas de longe funcionam em qualquer distância. Golpes fora de alcance aparecem com ✖ e não gastam o turno. Use **Aproximar** (a distância do alvo cai 1) ou **Recuar** (todos os inimigos ficam 1 mais longe).
+Ao clicar numa pessoa da vila você vê, além do que já via:
+
+- **Sexo:** sempre visível (masculino ou feminino, fixo para cada pessoa).
+- **Habilidades:** só aparecem se a pessoa for **famosa por elas** (magos, guardas, artistas marciais, curandeiros e ferreiros), se vocês tiverem **afeto 60 ou mais** (aí também aparecem os dons de nascença), ou se você tiver o **Olho que Tudo Vê**. Para os outros ofícios, o jogo mostra "desconhecidas".
+- **Olho que Tudo Vê** (relíquia lendária): mostra também o status (idade, posses, situação), os **pensamentos** (conforme os traços e o afeto) e **o que a pessoa acha de você**, junto com a última lembrança que ela tem de você.
+
+| Ofício | Habilidades |
+|---|---|
+| Mago (famoso) | Magia de um elemento (fogo, gelo, raio ou arcano), escudo arcano |
+| Guarda (famoso) | Combate com uma arma, voz de comando |
+| Artista Marcial (famoso) | Técnicas de Ki, golpes de punho |
+| Curandeiro (famoso) | Cura, preparo de poções |
+| Ferreiro (famoso) | Metalurgia, forja de armas |
+| Sacerdote, Estudioso, Agricultor, Pescador, Artesão, Comerciante, Avaliador, Mensageiro | Ocultas até haver relacionamento ou o Olho |
+
+## Combate tático
+
+### Interface: 4 botões
+
+Em tela cheia, ficam sempre visíveis as ações básicas (**Atacar** ou **Soco**, **Defender** e **Fugir**) e 4 botões que abrem listas **separadas por tipo**. Cada botão mostra quantas opções tem, e o botão da lista aberta fica destacado. Usar qualquer ação fecha a lista.
+
+| Botão | O que lista | Tipos |
+|---|---|---|
+| 🎒 **Consumíveis** | Poções e bombas guardadas | Poções de cura, poções de energia, poções de proteção, poções de combate e bombas |
+| ✨ **Habilidades** | Tudo o que usa energia ou é técnica | Golpes de arma, Poderes de Ki, Mana, Espírito e Vital, cura, técnicas especiais, técnicas de arma, técnicas de energia, relíquias (Manto) e itens forjados |
+| 🌲 **Cenário** | Movimento e objetos do lugar | Posição (aproximar, recuar, trocar alvo), objetos do cenário (arremessar, barril, capim, lustre, estante, brasas) e proteção (cobertura, armadura velha) |
+| 🐾 **Mascotes** | Poderes dos seus mascotes (só aparece se você tiver algum) | Um grupo por mascote |
+
+### Mascotes em combate
+
+Cada mascote tem um poder próprio, com recarga em turnos. O **Cinto do Domador** reduz a recarga em 1 e aumenta o dano em 25%. O bônus de dano que os mascotes já davam continua valendo.
+
+| Mascote | Poder | O que faz | Recarga |
+|---|---|---|---|
+| **Lobo-lunar** | Uivo Lunar | 50% de chance de atordoar cada inimigo a até 1 de distância. | 3 turnos |
+| **Cervo de cristal** | Brilho Cristalino | Cura 20 de saúde e protege 35% do dano por 2 turnos. | 4 turnos |
+| **Raposa-fogo** | Rabo de Fogo | 14 de dano de fogo em todos os inimigos e queimadura. | 3 turnos |
+| **Coruja arcana** | Rajada Arcana | 18 de dano arcano à distância e devolve 10 de energia. | 3 turnos |
+| **Grifo** | Mergulho do Grifo | 22 de dano com 40% de atordoar. | 3 turnos |
+| **Unicórnio** | Chifre Curativo | Cura 30 de saúde e protege 35% do dano por 2 turnos. | 4 turnos |
+| **Fênix** | Chama Revigorante | Cura 25 de saúde e causa 12 de fogo em todos os inimigos. | 4 turnos |
+| **Wyvern** | Ferrão da Wyvern | 22 de dano e veneno por 4 turnos. | 3 turnos |
+| **Dragão** | Sopro do Dragão | 26 de dano de fogo em todos os inimigos e queimadura. | 4 turnos |
+
+### Distância, inimigos e ambiente
+
+- **Distância:** cada inimigo está a uma distância do seu alvo: corpo a corpo, perto ou longe. Ataques corpo a corpo (soco e armas, exceto Lança e Arco) só funcionam colados no alvo. A Lança e a Técnica de Ki chegam a perto, e Arco, magias e técnicas de longe funcionam em qualquer distância. Golpes fora de alcance aparecem com ✖ e não gastam o turno. Use **Aproximar** ou **Recuar**.
 - **Inimigos corpo a corpo** gastam o turno se aproximando quando estão longe. **Inimigos de longe** (cultistas, arqueiros, magos, corujas, grifos, wyverns, dragões, fênix e espectros) atacam de qualquer distância, com 80% do dano.
 - **Vários inimigos espalhados:** emboscadas e bandos de feras trazem de 2 a 3 inimigos, cada um com sua distância e com 70% da vida e 80% do dano do líder. Só o alvo recebe golpes comuns. Use **Trocar alvo** para mirar o mais próximo. Quando o alvo cai, o próximo assume a luta, sem contra-ataque nesse turno. Cada inimigo derrotado paga 60% da recompensa normal. Ataques em área atingem todos de uma vez.
 - **Ambiente:** cada combate acontece num lugar com objetos sorteados. Lugares: floresta, estrada, taverna, praça, masmorra, salão nobre, pântano, castelo, ruínas, acampamento e caverna. Cerca de 1 em 4 objetos está escondido; percepção, Visão Noturna, Lanterna da Alma e Mestre do Ambiente revelam todos.
@@ -763,6 +914,6 @@ O final de cada história (pontuação 3 ou mais) dá uma recompensa conforme o 
 - **Passos Sombrios:** com sombra no ambiente, você surge colado no alvo (a distância vira corpo a corpo), o alvo perde a vez e o seu próximo golpe causa ×1,6 de dano (×1,8 no nível 2 e ×2 no nível 3). Sem sombra, a técnica fica travada.
 - **Metalurgia:** Aço Temperado dá +35% de dano por 4 turnos, e a técnica soma dano e resistência passivos.
 - **Técnicas de arma:** só aparecem no combate com a arma equipada. As de corpo a corpo travam à distância, e as de área só funcionam com algum inimigo a até 1 de distância.
-- **Efeitos de status no combate:** atordoado (perde a vez), queimadura (dano por turno), invisível (ninguém acerta), cobertura (inimigos acertam menos) e protegido (menos dano).
-- **Contadores que desbloqueiam técnicas, passivas e relíquias:** vitórias, vitórias com 20 de saúde ou menos, derrotas, feras e humanos derrotados, inimigos de longe derrotados, ataques à distância, objetos usados, arremessados e incendiados, teleportes pelas sombras, fugas bem-sucedidas, duelos vencidos, e missões de escolta e mediação cumpridas.
+- **Efeitos de status no combate:** atordoado (perde a vez), queimadura ou veneno (dano por turno), invisível (ninguém acerta), cobertura e protegido (inimigos acertam menos ou causam menos dano).
+- **Contadores que desbloqueiam técnicas, passivas e relíquias:** vitórias, derrotas, feras e humanos derrotados, inimigos de longe derrotados, ataques à distância, objetos usados, arremessados e incendiados, teleportes pelas sombras, fugas, duelos vencidos, bombas usadas, dragões derrotados e missões de escolta e mediação cumpridas.
 

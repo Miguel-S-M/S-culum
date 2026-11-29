@@ -1246,7 +1246,7 @@ function bw(n,a){pend=null;for(var i=0;i<n;i++){pend=null;$('act').value='';step
 NA.quit=function(){var m=S.me;m.job='Desempregado';m.pay=4;m.rk=0;m.emp=null;lg('Você pediu demissão.');return true;};
 var RC=[['Poção de Cura',['Água','Erva','Fogo'],'h'],['Poção de Energia',['Água','Sal','Ar','Fogo'],'e'],['Antídoto',['Erva','Terra','Água'],'a'],['Poção de Fúria',['Fogo','Sal','Mercúrio','Fogo'],'f'],['Elixir da Visão',['Ar','Mercúrio','Erva','Água','Ar'],'v']];
 NA.potion=function(){var m=S.me,i=+$('pl').value,rc=RC[i];if(!rc){msg('Escolha uma receita.');return false;}if(m.m<15||m.en<10){msg('Ingredientes custam 15 e a prática 10 de fôlego.');return false;}m.m-=15;m.en-=10;m.pm=m.pm||{};
- XP=function(){openGame('alchemy','Alquimia: '+rc[0],function(s){var v=Math.round(30+s*70);if(s>=.5)m.pm[rc[0]]=(m.pm[rc[0]]||0)+1;pend={x:'Você criou: '+rc[0]+' ('+Math.round(s*100)+'% de pureza)',d:'O que fazer com a poção?',o:[ob('Vender por '+v,function(){m.m+=v;}),ob('Usar agora',function(){var t=rc[2];if(t==='h')m.h=Math.min(100,m.h+Math.round(20+s*30));else if(t==='e')m.en=100;else if(t==='a')m.h=Math.min(100,m.h+15);else if(t==='f')m.en=Math.min(100,m.en+20);else m.k+=3;lg('Você usou '+rc[0]+'.');})]};draw();},0,{r:rc,hint:(m.pm[rc[0]]||0)<3});return null;};return true;};
+ XP=function(){openGame('alchemy','Alquimia: '+rc[0],function(s){var v=Math.round(30+s*70);if(s>=.5)m.pm[rc[0]]=(m.pm[rc[0]]||0)+1;pend={x:'Você criou: '+rc[0]+' ('+Math.round(s*100)+'% de pureza)',d:'O que fazer com a poção?',o:[ob('Vender por '+v,function(){m.m+=v;}),ob('Usar agora',function(){var t=rc[2];if(t==='h')m.h=Math.min(100,m.h+Math.round(20+s*30));else if(t==='e')m.en=100;else if(t==='a')m.h=Math.min(100,m.h+15);else if(t==='f')m.en=Math.min(100,m.en+20);else m.k+=3;lg('Você usou '+rc[0]+'.');}),ob('Guardar para batalha',function(){stockPot(rc[2],s,rc[0]);cnu('pot');})]};draw();},0,{r:rc,hint:(m.pm[rc[0]]||0)<3});return null;};return true;};
 NA.pescar=function(){var m=S.me;if(m.en<10){msg('Precisa de 10 de fôlego.');return false;}m.en-=10;XP=function(){openGame('reel','Pescaria',function(s){var f=Math.round(s*6),g=Math.round(s*20);m.fd=(m.fd||0)+f;m.m+=g;lg('Pescou '+f+' porções de comida e vendeu o resto por '+g+'.');draw();});return null;};return true;};
 NA.cacar=function(){var m=S.me;if(m.en<15){msg('Precisa de 15 de fôlego.');return false;}m.en-=15;XP=function(){bw(1,'cacar');openGame('reflex','Caçada na mata',function(s){var f=Math.round(s*8),g=Math.round(s*30);m.fd=(m.fd||0)+f;m.m+=g;lg('Caçou '+f+' porções de comida e vendeu peles por '+g+'.');draw();},5,{t:'Dispare quando a presa aparecer.'});return null;};return true;};
 NA.plantar=function(){var m=S.me;if(m.en<15){msg('Precisa de 15 de fôlego.');return false;}m.en-=15;XP=function(){bw(2,'plantar');openGame('simon','Plantio: siga as estações',function(s){var f=Math.round(s*12)+2;m.fd=(m.fd||0)+f;lg('A colheita rendeu '+f+' porções de comida.');draw();},5);return null;};return true;};
@@ -1593,7 +1593,7 @@ qnew=function(){var m=S.me,j=m.job,pos=(m.of||0)>=1||(m.ti||0)>=1,ts=[];
   if(hs.length&&(m.fm||0)>=8)gs.push('casa');if(gov)gs.push('gov');g=pk(gs);
   if(g==='npc'){var c=S.npcs.filter(function(p){return!p.dead&&p.age>=18&&p.rel>-30;});if(!c.length)return;gi=pk(c).id;}else if(g==='casa')gi=pk(hs);}
  var gn=gname(g,gi);if(!gn)return;var key=gkey(g,gi),tr=qtier(key),pay=Math.round((ri(25,55)+(m.ti||0)*10)*gmu(g)*(1+.35*tr)),ex=ri(3,6),du=ri(5,9);
- S.qid=(S.qid||0)+1;var q={id:S.qid,t:t,g:g,gn:gn,gi:gi,pay:pay,exp:S.week+ex,du:du,st:0,tr:tr,key:key};if(tr>=2&&rnd()<.5){q.t='hist';q.sid=ri(0,ST.length-1);q.pay=Math.round(q.pay*1.5);q.du+=3;}S.qs.push(q);
+ S.qid=(S.qid||0)+1;var q={id:S.qid,t:t,g:g,gn:gn,gi:gi,pay:pay,exp:S.week+ex,du:du,st:0,tr:tr,key:key};if(tr>=2&&rnd()<.5){q.t='hist';q.sid=ri(0,2);q.pay=Math.round(q.pay*1.5);q.du+=3;}S.qs.push(q);
  lg('Nova oferta: '+qn(q).toLowerCase()+' para '+gn+' (prêmio '+pay+'). Responda em '+ex+' semanas.');};
 function qwin(q,mu,ht){var m=S.me,pay=Math.round(q.pay*mu),t=q.tr||0;m.m+=pay;fa((q.g==='npc'?1:2)+t);qrel(q,(q.g==='npc'?8:4)+t);m.qd=(m.qd||0)+1;
  S.qc=S.qc||{};var o=qtier(qk(q));S.qc[qk(q)]=(S.qc[qk(q)]||0)+1;var n=qtier(qk(q));lg('Missão cumprida: '+qdesc(q)+'. Prêmio de '+pay+'.');
@@ -1747,7 +1747,7 @@ function cnu(k){var m=S.me;m.cn=m.cn||{};m.cn[k]=(m.cn[k]||0)+1;}
 function owns(id){var m=S.me,R=REG[id];if(!m||!R)return false;if(R.k==='tec')return!!(m.tc&&m.tc[id]);if(R.k==='hpa')return(m.hp||[]).indexOf(id)>=0;if(R.k==='gen')return(m.gn||[]).indexOf(id)>=0;if(R.k==='stt')return(m.sts||[]).some(function(x){return x.id===id&&(!x.exp||x.exp>S.week);});return(m.it||[]).some(function(x){return x.id===id;});}
 var KL={gen:'DOM GENÉTICO',tec:'NOVA HABILIDADE ESPECIAL',hpa:'PASSIVA DESCOBERTA',itm:'NOVO ITEM',rel:'NOVA RELÍQUIA',stt:'NOVO STATUS'};
 function rwCard(id,how){var R=REG[id],fx=[R.d].concat(fxTxt(R.fx));if(R.mv)fx.push((R.k==='rel'?'Poder único: ':'Poder de combate: ')+R.mv);if(R.ex)fx.push('Dura '+R.ex+' semanas.');return{t:KL[R.k],r:R.r,e:R.e,h:hh(R.n),n:R.n,s:RN[R.r]+(R.k==='tec'?' · evolui com o uso':''),fx:fx,how:how,rn:RN[R.r]};}
-function give(id,how){var m=S.me,R=REG[id];if(!R||owns(id))return false;
+function give(id,how){var m=S.me,R=REG[id];if(!R||holds(id))return false;
  if(R.k==='tec'){m.tc=m.tc||{};m.tc[id]={u:0,w:S.week};}else if(R.k==='hpa'){(m.hp=m.hp||[]).push(id);}else if(R.k==='gen'){(m.gn=m.gn||[]).push(id);}
  else if(R.k==='stt'){(m.sts=m.sts||[]).push({id:id,how:how,exp:R.ex?S.week+R.ex:0,w:S.week});}else{(m.it=m.it||[]).push({id:id,how:how,w:S.week});}
  lg('Você ganhou: '+R.n+' ('+RN[R.r]+').');showCards([rwCard(id,how)]);return true;}
@@ -1759,7 +1759,7 @@ function FXs(){var m=S.me,o={dm:0,df:0,rd:0,ob:0,ev:0,gd:0,fm:0,bd:0,fire:0,sh:0
  (m.hp||[]).forEach(function(id){if(REG[id])add(REG[id].fx);});(m.it||[]).forEach(function(x){if(REG[x.id])add(REG[x.id].fx);});(m.sts||[]).forEach(function(x){if(REG[x.id]&&(!x.exp||x.exp>S.week))add(REG[x.id].fx);});return o;}
 var HU={sombra:function(m){return hp('somb')&&cn(m,'win')>=3;},metal:function(m){return ac(m,'work')>=12&&(m.job==='Ferreiro'||(m.biz||[]).some(function(b){return b.t==='Ferraria';}));},ponta:function(m){return cn(m,'rk')>=12;},ambi:function(m){return cn(m,'obj')>=10;},salto:function(m){return cn(m,'flee')>=3;},chama:function(m){return cn(m,'fire')>=5;},grito:function(m){return cn(m,'win')>=10;},facas:function(m){return cn(m,'thr')>=8;},raio:function(m){return lvl(1)>=3&&cn(m,'obj')>=5;},
  sfrio:function(m){return cn(m,'low')>=3;},cacaf:function(m){return cn(m,'beast')>=12;},mira:function(m){return cn(m,'rk')>=20;},maol:function(m){return cn(m,'thr')>=10;},sobr:function(m){return cn(m,'flee')>=5;},pirot:function(m){return cn(m,'fire')>=3;},lend:function(m){return cn(m,'win')>=40;},barg:function(m){return ac(m,'open')+ac(m,'manage')+ac(m,'sell')+ac(m,'sellg')+ac(m,'buyg')>=20;}};
-function chkU(){var m=S.me;if(!m||!m.tr)return;Object.keys(HU).forEach(function(id){if(!owns(id)&&HU[id](m))give(id,'Desbloqueado: '+REG[id].src);});}
+function chkU(){var m=S.me;if(!m||!m.tr)return;Object.keys(HU).forEach(function(id){if(!holds(id)&&HU[id](m))give(id,'Desbloqueado: '+REG[id].src);});}
 nextCard=function(){var ov=$("cardov");if(!cardQ.length){cardOpen=false;ov.style.display='none';ov.innerHTML='';return;}cardOpen=true;var c=cardQ.shift();ov.style.display='flex';
  ov.innerHTML='<div class="gcard r'+c.r+'"><div class="gtop">'+c.t+(c.rn?' · '+c.rn.toUpperCase():'')+'</div><div class="gicon"><div class="rays"></div>'+icon(c.e,c.h,96)+'</div><h3>'+c.n+'</h3><div class="gsub">'+c.s+'</div>'+(c.how?'<div class="ghow"><b>Como obtido:</b> '+c.how+'</div>':'')+'<div class="gfx">'+c.fx.map(function(x){return'<div>'+x+'</div>';}).join('')+'</div><button class="btn" onclick="nextCard()">'+(cardQ.length?'Próximo ('+cardQ.length+')':'Continuar')+'</button></div>';};
 var _mkc=mkCard;mkCard=function(k){var c=_mkc(k),a=k.split(':'),ty=a[0];
@@ -1945,6 +1945,191 @@ var _cd11=cbDraw;cbDraw=function(){_cd11();var cv=document.getElementById('cbc')
 var _cu11=cbUpd;cbUpd=function(){_cu11();var c=S.cb;if(!c||!c.objs)return;var h=document.getElementById('cbh');if(!h)return;var p=document.getElementById('cbe');if(!p){p=document.createElement('p');p.id='cbe';p.style.cssText='margin:4px;max-width:760px;color:#9fb0d0;font-size:.9rem';if(h.parentNode)h.parentNode.insertBefore(p,h.nextSibling);}
  var ot=(c.xs||[]).filter(function(a){return a.hp>0;});p.textContent='Ambiente: '+ENV[c.env].n+'. Alvo: '+c.e.n+' ('+DL[c.e.dist]+')'+(ot.length?'. Outros: '+ot.map(function(a){return a.n+' '+a.hp+'/'+a.mhp+' ('+DL[a.dist]+')';}).join(', '):'')+'. Objetos: '+(c.objs.filter(vis).map(function(o){return OBJ[o.k].e+' '+OBJ[o.k].n;}).join(', ')||'nenhum')+(c.tm>0?'. Arma temperada.':'')+(c.cv>0?'. Em cobertura.':'')+(c.ab>0?'. Protegido.':'')+(c.inv>0?'. Invisível.':'')+(c.bs?'. Golpe pelas costas preparado.':'');};
 
+/* ===== v13a: materiais, consumíveis, forja, durabilidade, conjuntos, relíquias do mundo e olhar sobre as pessoas ===== */
+function addR(rows){rows.forEach(function(a){REG[a[0]]={k:a[1],n:a[2],r:a[3],e:a[4],d:a[5],fx:a[6]||{},src:a[7],mv:a[8],ex:a[9]};if(a[10])for(var q in a[10])REG[a[0]][q]=a[10][q];});}
+KL.crf='ITEM FORJADO';
+addR([
+ ['olho','rel','Olho que Tudo Vê',5,'🧿','Um olho de cristal que enxerga a verdade de todos.',{},'Ter 8 amigos próximos (afeto 60 ou mais) e fama 40.','Ao clicar numa pessoa, você vê o sexo, o status, todas as habilidades e dons, os pensamentos e o que ela acha de você.',null,{uq:1}],
+ ['govr','rel','Anel do Governante',4,'👑','O anel de quem manda na vila.',{fm:2},'Ser o senhor da vila por 52 semanas.','Impostos extras: +10 de dinheiro por semana para cada 10 moradores com afeto 30 ou mais.',null,{uq:1}],
+ ['fund','rel','Pergaminho do Fundador',4,'📜','A prova de que você criou algo que dura.',{fm:1},'Ter uma instituição própria de nível 2 ou mais.','Suas instituições ganham +2 de reputação por semana.',null,{uq:1}],
+ ['capit','rel','Estandarte da Casa',3,'🚩','A bandeira da casa que o promoveu.',{fm:1},'Chegar ao posto de Capitão (6 promoções) numa grande casa.','A cada 4 semanas, a relação com a sua casa sobe 1.',null,{uq:1}],
+ ['reirel','rel','Cetro do Rei',5,'⚜️','O cetro de quem tomou o trono.',{fm:3},'Governar o reino depois de um golpe bem-sucedido.','Autoridade: inimigos humanos têm 30% de chance de perder a primeira vez em cada combate.',null,{uq:1}],
+ ['peq','rel','Lanterna dos Pequenos',3,'🧸','Uma luz que os órfãos acendem por você.',{},'Apoiar 3 órfãos ou protegidos ao mesmo tempo.','Cada protegido adulto traz +2 de renda por semana (máximo de +10).',null,{uq:1}],
+ ['alqu','rel','Frasco do Alquimista Eterno',3,'⚗️','Um frasco que nunca esvazia por completo.',{gd:1},'Criar 15 poções no minigame de alquimia.','Poções guardadas ficam 25% mais fortes e 20% das vezes não se gastam ao usar.',null,{uq:1}],
+ ['forja','rel','Martelo do Mestre Forjador',4,'🔨','Um martelo que a bigorna reconhece.',{df:.03},'Forjar 5 itens ou consertar 5 relíquias.','A forja custa 30% menos ouro e materiais.',null,{uq:1}],
+ ['dom','rel','Cinto do Domador',4,'🪢','Um cinto trançado com pelos de mil animais.',{dm:.03},'Ter 2 mascotes ao mesmo tempo.','Os poderes dos mascotes recarregam 1 turno mais rápido e causam 25% mais dano.',null,{uq:1}],
+ ['cacad','rel','Troféu do Caçador de Lendas',5,'🏆','Uma escama do primeiro dragão que você derrotou.',{fm:2},'Derrotar um Dragão.','Criaturas derrotadas dão 50% a mais de materiais.',null,{uq:1}],
+ ['alqm','hpa','Mão de Alquimista',2,'🧪','Mãos treinadas na alquimia: renda extra com poções.',{gd:1},'Criar 8 poções no minigame de alquimia.'],
+ ['forjm','hpa','Martelo Firme',2,'🔧','Golpes certeiros na forja: resiste melhor ao dano.',{df:.03},'Forjar 2 itens ou consertar 2 relíquias.'],
+ ['domad','hpa','Domador Nato',2,'🐾','Animais confiam em você: mais dano.',{dm:.02},'Ter um mascote.'],
+ ['matf','hpa','Catador de Materiais',2,'🪙','Nada é desperdiçado: renda extra por semana.',{gd:1},'Coletar 20 materiais de criaturas e missões.'],
+ ['bombp','hpa','Pirotecnia Fina',2,'🧨','Bombas melhores: mais dano de fogo.',{fire:.1},'Usar 5 bombas em combate.'],
+ ['veter','hpa','Veterano',3,'🎖️','Cicatrizes de mil combates: mais dano e resistência.',{dm:.05,df:.03},'Vencer 100 combates.'],
+ ['teimo','hpa','Teimosia',2,'😤','Quem cai e levanta fica mais duro.',{df:.04},'Ser derrotado 5 vezes em combate.'],
+ ['contat','hpa','Rede de Contatos',2,'📇','Muitos amigos: a fama cresce sozinha.',{fm:1},'Ter 5 amigos próximos (afeto 60 ou mais).'],
+ ['carm_d','crf','Armadura de Escamas de Dragão',5,'🐉','Escamas que o fogo não derrete.',{df:.1,fire:.15},'Forjar com 4 Escamas de Dragão e 2 Minérios de Ferro.','Postura Escamosa: reduz o dano em 50% por 3 turnos e queima todos os inimigos (10 de fogo). Recarga de 5 turnos.',null,{mat:{escama:4,ferro:2},gold:300,sk:'Postura Escamosa',fn:'dr_arm',cd:5,spc:'Dragão'}],
+ ['cesc_d','crf','Escudo de Escamas',4,'🛡️','Um escudo leve e quase indestrutível.',{df:.06},'Forjar com 3 Escamas de Dragão.','Muralha de Escamas: cobertura total por 3 turnos. Recarga de 5 turnos.',null,{mat:{escama:3},gold:180,sk:'Muralha de Escamas',fn:'dr_esc',cd:5,spc:'Dragão'}],
+ ['cwyv','crf','Couraça de Wyvern',4,'🦎','Couro flexível que permite se mover rápido.',{ev:.05,df:.03},'Forjar com 3 Couros de Wyvern e 1 Minério de Ferro.','Ferrão Envenenado: 20 de dano e veneno por 4 turnos. Recarga de 3 turnos.',null,{mat:{couro:3,ferro:1},gold:200,sk:'Ferrão Envenenado',fn:'wy_fer',cd:3,spc:'Wyvern'}],
+ ['cfen','crf','Manto de Cinzas da Fênix',5,'🔥','Um manto que arde sem queimar.',{rn:3,fire:.1},'Forjar com 4 Cinzas de Fênix.','Renascer em Chamas: cura 30 de saúde e queima todos os inimigos (15 de fogo). Uma vez por combate.',null,{mat:{cinza:4},gold:350,sk:'Renascer em Chamas',fn:'fe_ren',cd:99,spc:'Fênix'}],
+ ['cuni','crf','Colar de Crina de Unicórnio',4,'🦄','Uma crina trançada que acalma o espírito.',{fm:1,df:.04},'Forjar com 3 Crinas de Unicórnio.','Pureza: cura 25 de saúde e protege 35% do dano por 2 turnos. Recarga de 4 turnos.',null,{mat:{crina:3},gold:220,sk:'Pureza',fn:'un_pur',cd:4,spc:'Unicórnio'}],
+ ['cgri','crf','Arco de Penas de Grifo',4,'🏹','Penas que guiam a flecha.',{rd:.1},'Forjar com 3 Penas de Grifo e 2 Minérios de Ferro.','Mergulho do Grifo: 24 de dano à distância com 40% de atordoar. Recarga de 3 turnos.',null,{mat:{penag:3,ferro:2},gold:240,sk:'Mergulho do Grifo',fn:'gr_mer',cd:3,spc:'Grifo'}],
+ ['clob','crf','Capa de Pelo de Lobo',3,'🐺','Uma capa quente e silenciosa.',{ev:.04,bd:.08},'Forjar com 3 Peles de Lobo.','Uivo: 50% de chance de atordoar cada inimigo a até 1 de distância. Recarga de 4 turnos.',null,{mat:{pelo:3},gold:90,sk:'Uivo',fn:'lo_uiv',cd:4,spc:'Lobo'}],
+ ['cjav','crf','Colar de Presas de Javali',3,'🐗','Troféu de caça que dá coragem.',{dm:.04},'Forjar com 3 Presas de Javali.','Investida: 18 de dano e empurra o alvo para longe. Recarga de 3 turnos.',null,{mat:{presa:3},gold:90,sk:'Investida',fn:'ja_inv',cd:3,spc:'Javali'}],
+ ['curs','crf','Peitoral de Couro de Urso',3,'🐻','Couro grosso que amortece golpes.',{df:.07},'Forjar com 3 Couros de Urso e 1 Minério de Ferro.','Abraço de Urso: 16 de dano e atordoa o alvo. Recarga de 4 turnos.',null,{mat:{couroU:3,ferro:1},gold:110,sk:'Abraço de Urso',fn:'ur_abr',cd:4,spc:'Urso'}],
+ ['cser','crf','Adaga de Veneno de Serpente',3,'🐍','Uma adaga que goteja veneno.',{bd:.05},'Forjar com 2 Venenos de Serpente e 1 Minério de Ferro.','Golpe Peçonhento: 14 de dano e veneno por 4 turnos. Recarga de 3 turnos.',null,{mat:{veneno:2,ferro:1},gold:100,sk:'Golpe Peçonhento',fn:'se_pec',cd:3,spc:'Serpente'}],
+ ['cfer','crf','Armadura de Ferro Reforçada',2,'⚙️','Placas de ferro bem batidas.',{df:.05},'Forjar com 5 Minérios de Ferro.','Postura de Ferro: 35% menos dano por 3 turnos. Recarga de 4 turnos.',null,{mat:{ferro:5},gold:80,sk:'Postura de Ferro',fn:'fe_pos',cd:4,spc:'Humano'}]
+]);
+REG.fenix.src='Derrotar uma Fênix (a pena cai dela), fazer amizade com uma Fênix (domesticar) ou completar a missão lendária O Ninho da Fênix.';REG.fenix.nr=1;
+delete HU.fenix;
+var MATS={escama:['Escama de Dragão','🐉'],couro:['Couro de Wyvern','🦎'],cinza:['Cinza de Fênix','🔥'],crina:['Crina de Unicórnio','🦄'],penag:['Pena de Grifo','🪶'],pelo:['Pele de Lobo','🐺'],presa:['Presa de Javali','🐗'],couroU:['Couro de Urso','🐻'],veneno:['Veneno de Serpente','🐍'],ferro:['Minério de Ferro','⛏️']};
+var DROP={'Dragão':['escama',3,5,1],'Wyvern':['couro',2,3,1],'Fênix':['cinza',2,3,1],'Unicórnio':['crina',1,2,1],'Grifo':['penag',2,3,1],'Grifo ferido':['penag',1,2,.8],'Lobo selvagem':['pelo',1,2,.6],'Lobo-das-sombras':['pelo',1,2,.7],'Javali gigante':['presa',1,2,.8],'Urso cavernoso':['couroU',1,2,.8],'Serpente das ravinas':['veneno',1,2,.8],'Bandido':['ferro',1,1,.35],'Assaltante armado':['ferro',1,2,.4],'Salteador da estrada':['ferro',1,1,.35],'Bando de ladrões':['ferro',1,2,.4],'Bandoleiro armado':['ferro',1,2,.4]};
+var PETMAT={'Dragão':'escama','Wyvern':'couro','Fênix':'cinza','Unicórnio':'crina','Grifo':'penag'};
+function addMat(id,n,from){var m=S.me;m.mt=m.mt||{};m.mt[id]=(m.mt[id]||0)+n;m.cn=m.cn||{};m.cn.mat=(m.cn.mat||0)+n;lg('Material obtido: '+n+'× '+MATS[id][0]+(from?' ('+from+')':'')+'.');}
+function dropMat(nm){var d=DROP[nm],m=S.me;if(nm==='Dragão')cnu('dragkill');if(nm==='Fênix'){cnu('fenixkill');if(!holds('fenix'))give('fenix','Dropou da Fênix que você derrotou.');}
+ if(d&&rnd()<d[3]){var n=ri(d[1],d[2]);if(owns('cacad'))n=Math.ceil(n*1.5);addMat(d[0],n,'de '+nm);}}
+var CSM={pcura:['Poção de Cura','🧪','Poções de cura','Recupera 25 a 60 de saúde, conforme a pureza.'],pener:['Poção de Energia','⚡','Poções de energia','Recupera 30 a 60 de energia, conforme a pureza.'],pant:['Antídoto','🧴','Poções de proteção','Recupera 15 de saúde e protege 35% do dano por 2 turnos.'],pfur:['Poção de Fúria','💢','Poções de combate','Seus golpes ficam 35% mais fortes por 4 turnos e você recupera 20 de energia.'],pvis:['Elixir da Visão','👁️','Poções de combate','Revela todos os objetos e prepara um golpe no ponto fraco (×1,4).'],bfogo:['Bomba de Fogo','💣','Bombas','Explosão de fogo em todos os inimigos e queimadura por 3 turnos.'],bfum:['Bomba de Fumaça','💨','Bombas','Ninguém o acerta por 2 turnos e os inimigos se afastam.'],belet:['Bomba Elétrica','⚡','Bombas','Dano de raio em todos os inimigos, com 50% de atordoar cada um.']};
+var BOMB={bfogo:{mat:{ferro:1},gold:20},bfum:{mat:{ferro:1},gold:15},belet:{mat:{ferro:2},gold:35}};
+function stockPot(t,s,nm){var m=S.me,id={h:'pcura',e:'pener',a:'pant',f:'pfur',v:'pvis'}[t],x;m.cs=m.cs||{};x=m.cs[id]||(m.cs[id]={n:0,q:s});x.q=(x.q*x.n+s)/(x.n+1);x.n++;lg('Você guardou '+nm+' para batalha (pureza '+Math.round(s*100)+'%).');}
+var SETS=[{n:'Trilha das Sombras',p:['manto','capa','botas'],b:[[2,{ev:.03}],[3,{sh:.1,dm:.04}]]},{n:'Chama Viva',p:['magma','fenix','corfera'],b:[[2,{fire:.1}],[3,{df:.05,rn:2}]]},{n:'Guarda Real',p:['elmo','escudo','cetro','medalh'],b:[[2,{df:.04}],[3,{df:.04,fm:1}],[4,{df:.04,dm:.04}]]},{n:'Mercador Supremo',p:['merc','selo','bussrei','caderno'],b:[[2,{gd:3}],[3,{gd:3,fm:1}],[4,{gd:4}]]},{n:'Caçador Mestre',p:['presa','armad','corfera','carr'],b:[[2,{bd:.08}],[3,{dm:.04}],[4,{dm:.04,bd:.08}]]},{n:'Sábio das Almas',p:['lant','olho','calice','selesc'],b:[[2,{fm:1}],[3,{dm:.04,df:.04}],[4,{dm:.04,df:.04,fm:1}]]}];
+function holds(id){var m=S.me,R=REG[id];if(!m||!R)return false;if(R.k==='tec')return!!(m.tc&&m.tc[id]);if(R.k==='hpa')return(m.hp||[]).indexOf(id)>=0;if(R.k==='gen')return(m.gn||[]).indexOf(id)>=0;if(R.k==='stt')return(m.sts||[]).some(function(x){return x.id===id&&(!x.exp||x.exp>S.week);});if(R.k==='crf')return(m.cr||[]).some(function(x){return x.id===id;});return(m.it||[]).some(function(x){return x.id===id;});}
+owns=function(id){var R=REG[id];if(!holds(id))return false;if(R&&R.k==='rel'){var x=(S.me.it||[]).find(function(y){return y.id===id;});return x.d===undefined||x.d>0;}return true;};
+FXs=function(){var m=S.me,o={dm:0,df:0,rd:0,ob:0,ev:0,gd:0,fm:0,bd:0,fire:0,sh:0,rn:0};if(!m)return o;
+ function add(f,s){Object.keys(f||{}).forEach(function(k){o[k]=(o[k]||0)+f[k]*(s||1);});}
+ (m.gn||[]).forEach(function(id){if(REG[id])add(REG[id].fx);});Object.keys(m.tc||{}).forEach(function(id){if(REG[id])add(REG[id].fx,1+.25*(tcl(id)-1));});
+ (m.hp||[]).forEach(function(id){if(REG[id])add(REG[id].fx);});(m.it||[]).forEach(function(x){if(REG[x.id]&&(x.d===undefined||x.d>0))add(REG[x.id].fx,1+.25*((x.lv||1)-1));});
+ (m.sts||[]).forEach(function(x){if(REG[x.id]&&(!x.exp||x.exp>S.week))add(REG[x.id].fx);});(m.cr||[]).forEach(function(x){if(REG[x.id])add(REG[x.id].fx);});
+ SETS.forEach(function(st){var n=st.p.filter(function(id){return owns(id);}).length;st.b.forEach(function(b){if(n>=b[0])add(b[1]);});});return o;};
+function wear(){var m=S.me;(m.it||[]).forEach(function(x){var R=REG[x.id];if(!R||R.k!=='rel'||R.nr)return;if(x.d===undefined)x.d=100;if(x.d>0){x.d=Math.max(0,x.d-ri(2,5));if(x.d===0)lg('A relíquia '+R.n+' quebrou! Conserte-a na Forja.');}});}
+function forgeOk(m){return owns('metal')||m.job==='Ferreiro'||m.job==='Artesão'||(m.biz||[]).some(function(b){return b.t==='Ferraria';});}
+function fq(x){return owns('forja')?Math.ceil(x*.7):x;}
+function matTxt(mat){return Object.keys(mat).map(function(k){return fq(mat[k])+'× '+MATS[k][0];}).join(', ');}
+function hasMat(mat){var m=S.me;return Object.keys(mat).every(function(k){return((m.mt||{})[k]||0)>=fq(mat[k]);});}
+function spendMat(mat){var m=S.me;Object.keys(mat).forEach(function(k){m.mt[k]-=fq(mat[k]);});}
+CT.push('Forja');
+[{v:'fcraft',c:'Forja',n:'Forjar item com materiais de criaturas',d:'Cada item tem uma habilidade de combate e uma passiva própria. Exige Metalurgia, ofício de ferreiro ou artesão, ou uma ferraria. Escolha abaixo.'},
+ {v:'frep',c:'Forja',n:'Consertar relíquia',d:'Restaura a durabilidade de uma relíquia quebrada ou gasta. A Pena da Fênix não pode ser consertada. Escolha abaixo.'},
+ {v:'fup',c:'Forja',n:'Aprimorar relíquia',d:'Sobe a relíquia até o nível 3: +25% nos efeitos numéricos por nível. Escolha abaixo.'},
+ {v:'fbomb',c:'Forja',n:'Fabricar bombas',d:'Produz 2 bombas para usar em combate. Escolha abaixo.'}].forEach(function(a){ACTS.push(a);});
+FREE.fcraft=FREE.frep=FREE.fup=FREE.fbomb=1;AV.fcraft=AV.frep=AV.fup=AV.fbomb=function(m){return forgeOk(m);};
+function relRep(){return(S.me.it||[]).filter(function(x){return REG[x.id]&&REG[x.id].k==='rel'&&!REG[x.id].nr;});}
+var _ra13=renderActs;renderActs=function(){_ra13();var cur=$('act').value,pl=$('pl'),m=S.me,h=null;
+ if(cur==='fcraft')h=Object.keys(REG).filter(function(k){return REG[k].k==='crf';}).map(function(k){var R=REG[k];return'<option value="'+k+'">'+R.n+' ('+RN[R.r]+'): '+matTxt(R.mat)+' e '+fq(R.gold)+' de ouro'+(holds(k)?' (já forjado)':'')+'</option>';}).join('');
+ else if(cur==='frep')h=relRep().map(function(x){var d=x.d===undefined?100:x.d;return'<option value="'+x.id+'">'+REG[x.id].n+': durabilidade '+d+'% (custa '+fq(30*REG[x.id].r)+' de ouro e '+fq(REG[x.id].r)+'× Minério de Ferro)</option>';}).join('')||'<option value="">(nenhuma relíquia consertável)</option>';
+ else if(cur==='fup')h=relRep().filter(function(x){return(x.lv||1)<3;}).map(function(x){var lv=x.lv||1;return'<option value="'+x.id+'">'+REG[x.id].n+': nível '+lv+' para '+(lv+1)+' (custa '+fq(100*lv)+' de ouro e '+fq(4*lv)+'× Minério de Ferro)</option>';}).join('')||'<option value="">(nenhuma relíquia para aprimorar)</option>';
+ else if(cur==='fbomb')h=Object.keys(BOMB).map(function(k){return'<option value="'+k+'">'+CSM[k][0]+' ×2: '+matTxt(BOMB[k].mat)+' e '+fq(BOMB[k].gold)+' de ouro</option>';}).join('');
+ if(h===null)return;var old=pl.value;pl.innerHTML=h;if(old&&pl.querySelector('option[value="'+old+'"]'))pl.value=old;pl.style.display='block';pl.dataset.k='';};
+NA.fcraft=function(){var m=S.me,id=$('pl').value,R=REG[id];if(!R||R.k!=='crf'){msg('Escolha um item.');return false;}if(!forgeOk(m)){msg('Exige Metalurgia, ofício de ferreiro ou artesão, ou uma ferraria.');return false;}if(holds(id)){msg('Você já forjou este item.');return false;}if(!hasMat(R.mat)){msg('Faltam materiais: '+matTxt(R.mat)+'.');return false;}if(m.m<fq(R.gold)){msg('Custa '+fq(R.gold)+' de ouro.');return false;}
+ var tx=matTxt(R.mat);spendMat(R.mat);m.m-=fq(R.gold);(m.cr=m.cr||[]).push({id:id,how:'Forjado por você com '+tx+'.',w:S.week});cnu('craft');lg('Você forjou: '+R.n+'.');showCards([rwCard(id,'Forjado por você com '+tx+'.')]);return true;};
+NA.frep=function(){var m=S.me,id=$('pl').value,x=(m.it||[]).find(function(y){return y.id===id;}),R=REG[id];if(!x||!R||R.nr){msg('Escolha uma relíquia consertável.');return false;}if(!forgeOk(m)){msg('Exige Metalurgia, ofício de ferreiro ou artesão, ou uma ferraria.');return false;}if((x.d===undefined?100:x.d)>=100){msg('Esta relíquia está perfeita.');return false;}
+ var mat={ferro:R.r},g=fq(30*R.r);if(!hasMat(mat)||m.m<g){msg('Custa '+g+' de ouro e '+fq(R.r)+'× Minério de Ferro.');return false;}spendMat(mat);m.m-=g;x.d=100;cnu('rep');lg('Você consertou '+R.n+': durabilidade 100%.');return true;};
+NA.fup=function(){var m=S.me,id=$('pl').value,x=(m.it||[]).find(function(y){return y.id===id;}),R=REG[id];if(!x||!R||R.k!=='rel'||R.nr){msg('Escolha uma relíquia.');return false;}if(!forgeOk(m)){msg('Exige Metalurgia, ofício de ferreiro ou artesão, ou uma ferraria.');return false;}var lv=x.lv||1;if(lv>=3){msg('Esta relíquia já está no nível máximo.');return false;}
+ var mat={ferro:4*lv},g=fq(100*lv);if(!hasMat(mat)||m.m<g){msg('Custa '+g+' de ouro e '+fq(4*lv)+'× Minério de Ferro.');return false;}spendMat(mat);m.m-=g;x.lv=lv+1;lg('Você aprimorou '+R.n+' para o nível '+x.lv+': +25% nos efeitos numéricos.');return true;};
+NA.fbomb=function(){var m=S.me,id=$('pl').value,B=BOMB[id];if(!B){msg('Escolha uma bomba.');return false;}if(!forgeOk(m)){msg('Exige Metalurgia, ofício de ferreiro ou artesão, ou uma ferraria.');return false;}if(!hasMat(B.mat)||m.m<fq(B.gold)){msg('Custa '+matTxt(B.mat)+' e '+fq(B.gold)+' de ouro.');return false;}spendMat(B.mat);m.m-=fq(B.gold);m.cs=m.cs||{};var x=m.cs[id]||(m.cs[id]={n:0,q:.6});x.n+=2;lg('Você fabricou 2× '+CSM[id][0]+'.');return true;};
+/* conquistas */
+HU.olho=function(m){return S.npcs.filter(function(p){return!p.dead&&p.rel>=60;}).length>=8&&(m.fm||0)>=40;};HU.govr=function(m){return cn(m,'lordw')>=52;};HU.fund=function(m){return(m.ins||[]).some(function(i){return i&&i.lv>=2;});};HU.capit=function(m){return(m.hr||0)>=6;};HU.reirel=function(m){return!!(S.rk&&S.rk.on);};HU.peq=function(m){return wardsL().length>=3;};
+HU.alqu=function(m){return cn(m,'pot')>=15;};HU.forja=function(m){return cn(m,'craft')+cn(m,'rep')>=5;};HU.dom=function(m){return(m.pets||[]).length>=2;};HU.cacad=function(m){return cn(m,'dragkill')>=1;};
+HU.alqm=function(m){return cn(m,'pot')>=8;};HU.forjm=function(m){return cn(m,'craft')+cn(m,'rep')>=2;};HU.domad=function(m){return(m.pets||[]).length>=1;};HU.matf=function(m){return cn(m,'mat')>=20;};HU.bombp=function(m){return cn(m,'bomb')>=5;};HU.veter=function(m){return cn(m,'win')>=100;};HU.teimo=function(m){return cn(m,'def')>=5;};
+HU.contat=function(m){return S.npcs.filter(function(p){return!p.dead&&p.rel>=60;}).length>=5;};
+var _tk13=tick;tick=function(){_tk13();var m=S.me;if(!m||!m.tr||S.over)return;
+ if(S.lord==='me'){cnu('lordw');if(owns('govr')){var f=S.npcs.filter(function(p){return!p.dead&&p.rel>=30;}).length;m.m+=Math.floor(f/10)*10;}}
+ if(owns('fund'))(m.ins||[]).forEach(function(i){if(i)i.rep+=2;});
+ if(owns('capit')&&S.week%4===0){var H=W().fh[m.hm];if(H)H.r+=1;}
+ if(owns('peq'))m.m+=Math.min(10,2*wardsL().filter(function(p){return p.age>=18;}).length);
+ (m.pets||[]).forEach(function(p){if(PETMAT[p]&&rnd()<.04)addMat(PETMAT[p],1,'deixado pelo seu '+p);});
+ if((m.pets||[]).indexOf('Fênix')>=0&&!m.fxb){m.fxb=1;if(!holds('fenix'))give('fenix','Fez amizade com uma Fênix: ela deixou uma pena.');else addMat('cinza',2,'presente da Fênix');}
+ if(S.week%4===0&&(m.fm||0)>=30&&!m.nest&&rnd()<.2){m.nest=1;S.qid=(S.qid||0)+1;S.qs=S.qs||[];S.qs.push({id:S.qid,t:'hist',sid:3,g:'gov',gn:'o Oráculo das Cinzas',gi:null,pay:150,exp:S.week+8,du:12,st:0,tr:2,key:'gov:g'});lg('Missão lendária: o Oráculo das Cinzas fala de um ninho de Fênix num vulcão distante.');}};
+ST.push({n:'O Ninho da Fênix',s:[
+ {d:'Lendas dizem que uma Fênix faz ninho num vulcão distante. Como se preparar para a subida?',o:[['Estudar as lendas com os sábios',85,2,1,0],['Contratar guias locais',75,2,0,3],['Subir às pressas, sem preparo',50,3,0,14]]},
+ {d:'O calor é insuportável e rochas bloqueiam o caminho.',o:[['Abrir passagem com paciência',70,2,1,6],['Usar a força bruta',55,3,0,12],['Procurar outro caminho',80,1,0,0]]},
+ {d:'Você chega ao ninho. A Fênix observa em silêncio.',o:[['Oferecer comida e respeito',75,3,1,0],['Cantar para acalmá-la',60,3,0,4],['Tentar roubar uma pena',40,1,0,18]]}],
+ e:['A Fênix lhe confiou uma de suas penas.','A Fênix o tolerou e deixou algumas cinzas.','A Fênix o expulsou do vulcão.']});
+STG.push([['m','a','f'],['m','f','a'],['m','a','g']]);SR.push(null);
+var _es13=endStory;endStory=function(q,sc){_es13(q,sc);if(q.sid===3){if(sc>=6){if(!give('fenix','Missão lendária: O Ninho da Fênix.'))addMat('cinza',3,'do ninho');}else if(sc>=3)addMat('cinza',3,'do ninho');}};
+/* sexo e olhar sobre as pessoas */
+var FAMJ=['Mago','Guarda','Artista Marcial','Curandeiro','Ferreiro'];
+function sexOf(p){if(!p.sex)p.sex=((p.id*7+(p.hue||0))%2)?'Feminino':'Masculino';return p.sex;}
+function npcAb(p){var E4=['fogo','gelo','raio','arcano'],W4=['Espada','Lança','Machado','Arco'],J={'Mago':['Magia de '+E4[(p.hue||0)%4],'Escudo arcano'],'Guarda':['Combate com '+W4[p.id%4],'Voz de comando'],'Artista Marcial':['Técnicas de Ki','Golpes de punho'],'Curandeiro':['Cura','Preparo de poções'],'Ferreiro':['Metalurgia','Forja de armas'],'Sacerdote':['Bênçãos','Exorcismo'],'Estudioso':['Alquimia','Línguas antigas'],'Agricultor':['Domar animais','Plantio'],'Pescador':['Pesca','Leitura das marés'],'Artesão':['Artesanato fino','Reparos'],'Comerciante':['Barganha','Contas rápidas'],'Avaliador':['Avaliar relíquias','Detectar fraudes'],'Mensageiro':['Corrida','Rotas secretas']};return J[p.job]||['Nenhum ofício definido'];}
+function nThought(p){var t=p.t||[50,50,50,50],mx=0;t.forEach(function(v,i){if(v>t[mx])mx=i;});var b=['Sonha em subir na vida e calcula cada passo.','Procura uma boa briga para provar seu valor.','Pensa nos amigos e na família antes de tudo.','Quer descobrir o que existe além da vila.'][mx];return b+(p.rel>=50?' Confia em você.':p.rel>=20?' Gosta de você.':p.rel<=-60?' Guarda rancor de você.':p.rel<=-30?' Desconfia de você.':' Ainda não formou opinião sobre você.');}
+function npcX(n){var ol=owns('olho'),fam=FAMJ.indexOf(n.job)>=0,amigo=n.rel>=60,ab=npcAb(n),h='<div class="kv"><span>Sexo</span><span>'+sexOf(n)+'</span></div>';
+ if(fam||amigo||ol){h+='<div class="kv"><span>Habilidades</span><span>'+ab.join(', ')+(fam&&!amigo&&!ol?' (famoso por isso)':'')+'</span></div>';}else h+='<div class="kv"><span>Habilidades</span><span>desconhecidas (conviva mais para descobrir)</span></div>';
+ if(amigo||ol){var gn=(n.gn||[]).map(function(id){return REG[id].n;});h+='<div class="kv"><span>Dons de nascença</span><span>'+(gn.join(', ')||'nenhum')+'</span></div>';}
+ if(ol){h+='<div class="kv"><span>Status (Olho que Tudo Vê)</span><span>'+n.age+' anos, posses '+n.w+', '+nsit(n)+'</span></div><div class="kv"><span>Pensamentos</span><span>'+nThought(n)+'</span></div><div class="kv"><span>O que acha de você</span><span>'+af(n.rel)+' ('+n.rel+')'+((n.mem||[]).length?'. Lembra: '+n.mem[n.mem.length-1]:'')+'</span></div>';}
+ return h;}
+var _dr13=draw;draw=function(){_dr13();var n=S.sel?byId(S.sel):null,el=$('npc');if(n&&el&&S.me&&S.me.tr)el.insertAdjacentHTML('beforeend',npcX(n));};
+/* aba Itens */
+itnHtml=function(){var m=S.me,o='<h4>Itens e relíquias</h4>',it=m.it||[],st=(m.sts||[]).filter(function(x){return!x.exp||x.exp>S.week;});
+ o+=it.length?it.map(function(x){var R=REG[x.id],d=x.d===undefined?100:x.d,ex=R.k==='rel'?(R.nr?' Não pode ser consertada.':' Durabilidade: '+d+'%'+(d<=0?' (QUEBRADA: efeitos desligados)':'')+'. Nível '+(x.lv||1)+'/3.'):'';return rrow(R,x.how,ex);}).join(''):'<p class="sd">Nenhum item de missão ainda. Cada abordagem escolhida nas missões pode render uma recompensa diferente.</p>';
+ var nu=Object.keys(REG).filter(function(k){return REG[k].uq&&!holds(k);}).length;if(nu)o+=srow('','Relíquias únicas ocultas',nu+' ainda por descobrir. Cada uma exige um feito diferente.',1);
+ o+='<h4>Itens forjados</h4>';o+=(m.cr||[]).length?m.cr.map(function(x){return rrow(REG[x.id],x.how);}).join(''):'<p class="sd">Nenhum. Derrote criaturas para ganhar materiais e use a Forja.</p>';
+ var mt=Object.keys(m.mt||{}).filter(function(k){return m.mt[k]>0;});o+='<h4>Materiais</h4>'+(mt.length?mt.map(function(k){return srow(MATS[k][1],MATS[k][0],'Quantidade: '+m.mt[k]+'.');}).join(''):'<p class="sd">Nenhum material.</p>');
+ var cs=Object.keys(m.cs||{}).filter(function(k){return m.cs[k].n>0;});o+='<h4>Consumíveis de batalha</h4>'+(cs.length?cs.map(function(k){return srow(CSM[k][1],CSM[k][0]+' ×'+m.cs[k].n,CSM[k][3]+(m.cs[k].q?' Pureza média: '+Math.round(m.cs[k].q*100)+'%.':''));}).join(''):'<p class="sd">Nenhum. Crie poções (opção Guardar para batalha) ou fabrique bombas na Forja.</p>');
+ var sl=SETS.filter(function(s2){return s2.p.some(function(id){return holds(id);});});if(sl.length){o+='<h4>Conjuntos</h4>';sl.forEach(function(s2){var n=s2.p.filter(function(id){return owns(id);}).length;o+=srow('🧩',s2.n+': '+n+'/'+s2.p.length,s2.b.map(function(b){return b[0]+' peças: '+fxTxt(b[1]).join(', ');}).join(' | '));});}
+ o+='<h4>Status únicos</h4>';o+=st.length?st.map(function(x){var R=REG[x.id];return rrow(R,x.how,x.exp?' Acaba em '+(x.exp-S.week)+' semanas.':'');}).join(''):'<p class="sd">Nenhum status ativo.</p>';return o;};
+/* minigame de poções: terceira opção */
+
+/* ===== v13b: combate com 4 botões (Consumíveis, Habilidades, Cenário, Mascotes), consumíveis, mascotes e itens forjados ===== */
+var PETM={'Lobo-lunar':['Uivo Lunar','50% de chance de atordoar cada inimigo a até 1 de distância.',3],'Cervo de cristal':['Brilho Cristalino','Cura 20 de saúde e protege 35% do dano por 2 turnos.',4],'Raposa-fogo':['Rabo de Fogo','14 de dano de fogo em todos os inimigos e queimadura.',3],'Coruja arcana':['Rajada Arcana','18 de dano arcano à distância e devolve 10 de energia.',3],'Grifo':['Mergulho do Grifo','22 de dano com 40% de atordoar.',3],'Unicórnio':['Chifre Curativo','Cura 30 de saúde e protege 35% do dano por 2 turnos.',4],'Fênix':['Chama Revigorante','Cura 25 de saúde e causa 12 de fogo em todos os inimigos.',4],'Wyvern':['Ferrão da Wyvern','22 de dano e veneno por 4 turnos.',3],'Dragão':['Sopro do Dragão','26 de dano de fogo em todos os inimigos e queimadura.',4]};
+function catOf(v){if(v.k==='f'||v.k==='x'||/^Atacar|^Soco/.test(v.n))return['base',''];if(v.ut==='cs')return['cons',v.grp];if(v.ut==='pet')return['masc',v.grp];
+ if(['ap','re','tg'].indexOf(v.ut)>=0)return['cen','Posição'];if(['th','bf','br','cp','lu','es','fo'].indexOf(v.ut)>=0)return['cen','Objetos do cenário'];if(['cv','ar'].indexOf(v.ut)>=0)return['cen','Proteção'];
+ var g;if(v.ut==='cr')g='Itens forjados';else if(v.ut==='manto')g='Relíquias';else if(v.ut&&REG[v.ut]&&REG[v.ut].k==='tec')g=REG[v.ut].wp?'Técnicas de arma':(['ondaki','escarc','sopro','furia'].indexOf(v.ut)>=0?'Técnicas de energia':'Técnicas especiais');
+ else if(v.k==='h')g='Cura';else if(v.w)g='Golpes de arma';else if(v.e!==undefined)g='Poderes de '+['Ki','Mana','Espírito','Vital'][v.e];else g='Outros poderes';return['hab',g];}
+var _mv13=moves;moves=function(){var L=_mv13(),c=S.cb,m=S.me;if(!c||!m)return L;ensureField(c);c.tn=c.tn||0;c.pr=c.pr||{};var add=[];
+ Object.keys(m.cs||{}).forEach(function(id){var x=m.cs[id];if(x.n>0)add.push({n:CSM[id][0]+' ×'+x.n,id:'cs-'+id,c:0,k:'u',ut:'cs',cs:id,grp:CSM[id][2],tip:CSM[id][3]});});
+ (m.pets||[]).forEach(function(p){var P=PETM[p];if(!P)return;var cd=Math.max(0,(c.pr[p]||0)-c.tn);add.push({n:P[0]+(cd?' ✖':''),id:'pt-'+p,c:0,k:'u',ut:'pet',pet:p,grp:p,tip:cd?'Recarga: '+cd+' turno(s).':P[1],lock:cd?1:0});});
+ (m.cr||[]).forEach(function(x){var R=REG[x.id];if(!R||!R.fn)return;var cd=Math.max(0,(c.pr[x.id]||0)-c.tn);add.push({n:R.sk+(cd?' ✖':''),id:'cr-'+x.id,c:0,k:'u',ut:'cr',cr:x.id,grp:'Itens forjados',tip:cd?(cd>90?'Já usada neste combate.':'Recarga: '+cd+' turno(s).'):R.mv,lock:cd?1:0});});
+ Array.prototype.splice.apply(L,[L.length-2,0].concat(add));return L;};
+var _du13=doUt;doUt=function(c,v){var u=v.ut;if(u!=='cs'&&u!=='pet'&&u!=='cr')return _du13(c,v);
+ var m=S.me,e=c.e,F=FXs(),t='',skip=false,all=function(f){liv(c).forEach(f);},stn=function(x){if(x===c.e)c.st=1;else x.stn=1;},heal=function(h){m.h=Math.min(100,m.h+h);fxp('heal');};
+ if(u==='cs'){var id=v.cs,x=(m.cs||{})[id];if(!x||x.n<=0)return;var q=x.q||.6,bo=owns('alqu')?1.25:1;
+  if(id==='pcura'){var h=Math.round((25+q*35)*bo);heal(h);t='Você bebe a Poção de Cura: +'+h+' de saúde.';}
+  else if(id==='pener'){var en=Math.round((30+q*30)*bo);m.en=Math.min(100,m.en+en);fxp('heal');t='Você bebe a Poção de Energia: +'+en+' de energia.';}
+  else if(id==='pant'){heal(Math.round(15*bo));c.ab=2;c.abp=.35;t='Você bebe o Antídoto: recupera saúde e fica protegido por 2 turnos.';}
+  else if(id==='pfur'){c.tm=Math.max(c.tm||0,5);m.en=Math.min(100,m.en+Math.round(20*bo));fxp('smash');t='Poção de Fúria: seus golpes ficam mais fortes por 4 turnos.';}
+  else if(id==='pvis'){c.objs.forEach(function(o){o.hid=false;});c.bs=Math.max(c.bs||0,1.4);fxp('heal');t='Elixir da Visão: nada fica escondido e o próximo golpe acerta o ponto fraco.';}
+  else if(id==='bfogo'){var d=[];all(function(y){d.push(dmgTo(y,22*(1+F.fire+F.ob),'fogo'));});burn(c,3,4);cnu('bomb');cnu('fire');t='A Bomba de Fogo explode: '+d[0]+' no alvo e todos queimam.';fxp('fire');}
+  else if(id==='bfum'){c.inv=2;all(function(y){y.dist=Math.min(2,y.dist+1);});cnu('bomb');t='A Bomba de Fumaça cobre o campo: ninguém o acerta por 2 turnos.';fxp('shadow');}
+  else if(id==='belet'){all(function(y){dmgTo(y,14,'raio');if(rnd()<.5)stn(y);});cnu('bomb');t='A Bomba Elétrica descarrega em todos os inimigos.';fxp('bolt');}
+  if(!(owns('alqu')&&rnd()<.2)){x.n--;if(x.n<=0)delete m.cs[id];}else t+=' O frasco não se gastou!';}
+ else if(u==='pet'){var p=v.pet,bp=owns('dom')?1.25:1;
+  if(p==='Lobo-lunar')all(function(y){if(y.dist<=1&&rnd()<.5)stn(y);});
+  else if(p==='Cervo de cristal'){heal(20);c.ab=2;c.abp=.35;}
+  else if(p==='Raposa-fogo'){all(function(y){dmgTo(y,14*bp,'fogo');});burn(c,3,3);fxp('fire');}
+  else if(p==='Coruja arcana'){dmgTo(e,18*bp,'arc');m.en=Math.min(100,m.en+10);fxp('arc');}
+  else if(p==='Grifo'){dmgTo(e,22*bp,'fis');if(rnd()<.4)c.st=1;fxp('slash');}
+  else if(p==='Unicórnio'){heal(30);c.ab=2;c.abp=.35;}
+  else if(p==='Fênix'){heal(25);all(function(y){dmgTo(y,12*bp,'fogo');});fxp('fire');}
+  else if(p==='Wyvern'){dmgTo(e,22*bp,'fis');burn(c,4,4);fxp('slash');}
+  else if(p==='Dragão'){all(function(y){dmgTo(y,26*bp,'fogo');});burn(c,3,5);fxp('fire');}
+  c.pr[p]=c.tn+Math.max(1,PETM[p][2]-(owns('dom')?1:0));t='Seu mascote age: '+PETM[p][0]+'!';}
+ else if(u==='cr'){var cid=v.cr,fn=REG[cid].fn;
+  if(fn==='dr_arm'){c.ab=3;c.abp=.5;all(function(y){dmgTo(y,10,'fogo');});fxp('fire');}
+  else if(fn==='dr_esc'){c.cv=3;fxp('shield');}
+  else if(fn==='wy_fer'){dmgTo(e,20,'fis');burn(c,4,4);fxp('slash');}
+  else if(fn==='fe_ren'){heal(30);all(function(y){dmgTo(y,15,'fogo');});fxp('fire');}
+  else if(fn==='un_pur'){heal(25);c.ab=2;c.abp=.35;}
+  else if(fn==='gr_mer'){dmgTo(e,24*(1+F.rd),'fis');if(rnd()<.4)c.st=1;cnu('rk');fxp('slash');}
+  else if(fn==='lo_uiv'){all(function(y){if(y.dist<=1&&rnd()<.5)stn(y);});}
+  else if(fn==='ja_inv'){dmgTo(e,18,'fis');e.dist=Math.min(2,e.dist+1);fxp('smash');}
+  else if(fn==='ur_abr'){dmgTo(e,16,'fis');c.st=1;fxp('smash');}
+  else if(fn==='se_pec'){dmgTo(e,14,'fis');burn(c,4,4);fxp('slash');}
+  else if(fn==='fe_pos'){c.ab=3;c.abp=.35;fxp('shield');}
+  c.pr[cid]=c.tn+REG[cid].cd;t='Você usa '+REG[cid].sk+'.';}
+ sweep(c);if(c.e.hp<=0){c.l.push(t);killMain(c);return;}
+ ePhase(c,t,skip);};
+function cbTab(k){var c=S.cb;if(!c)return;c.tab=c.tab===k?null:k;cbUpd();}
+var CATB=[['cons','🎒 Consumíveis'],['hab','✨ Habilidades'],['cen','🌲 Cenário'],['masc','🐾 Mascotes']],CATE={cons:'Nenhum consumível. Crie poções no minigame de alquimia (opção Guardar para batalha) ou fabrique bombas na Forja.',hab:'Nenhuma habilidade disponível agora.',cen:'Nada utilizável no cenário.',masc:'Você não tem mascotes.'};
+var _cu13=cbUpd;cbUpd=function(){_cu13();var c=S.cb,m=S.me;if(!c||!c.objs)return;var el=document.getElementById('cbm');if(!el)return;var L=moves(),B={cons:{},hab:{},cen:{},masc:{}},base=[],cnt={cons:0,hab:0,cen:0,masc:0};
+ L.forEach(function(v,i){var k=catOf(v);if(k[0]==='base'){base.push(i);return;}(B[k[0]][k[1]]=B[k[0]][k[1]]||[]).push(i);cnt[k[0]]++;});
+ var st='background:#2c3858;color:#fff;border:1px solid #6a7aa8;padding:8px 12px;border-radius:8px;cursor:pointer',stc='background:#3a2c58;color:#fff;border:1px solid #9a7ad0;padding:8px 12px;border-radius:8px;cursor:pointer',
+ btn=function(i){var v=L[i];return'<button class="btn alt" style="'+st+(v.lock?';opacity:.55':'')+'" title="'+mvTip(v).replace(/"/g,'')+'" onclick="cbAct('+i+')">'+v.n+(v.c?' ('+v.c+')':'')+'</button>';},
+ h=base.map(btn).join('')+'<div style="width:100%;height:0"></div>';
+ CATB.forEach(function(x){if(x[0]==='masc'&&!(m.pets||[]).length)return;h+='<button class="btn" style="'+stc+(c.tab===x[0]?';outline:2px solid #ffd34a':'')+'" onclick="cbTab(\''+x[0]+'\')">'+x[1]+' ('+cnt[x[0]]+')</button>';});
+ if(c.tab&&B[c.tab]){var ks=Object.keys(B[c.tab]);if(!ks.length)h+='<div style="width:100%;color:#9fb0d0;margin:6px 0">'+CATE[c.tab]+'</div>';ks.forEach(function(g){h+='<div style="width:100%;text-align:left;margin:8px 0 2px;color:#ffd34a;font-size:.85rem;border-bottom:1px solid #3a4668">'+g+'</div>'+B[c.tab][g].map(btn).join('');});}
+ el.innerHTML=h;};
+var _ca13=cbAct;cbAct=function(i){var c=S.cb;if(!c)return;var v=moves()[i];if(v&&!v.lock){c.tab=null;c.tn=(c.tn||0)+1;}_ca13(i);};
+var _ce13=cbEnd;cbEnd=function(){var c=S.cb;if(c&&c.objs){if(c.e.hp<=0)dropMat(c.e.n);if(!(c.e.hp<=0&&(c.xs||[]).some(function(a){return a.hp>0;})))wear();}_ce13();};
+var _kx13=killX;killX=function(c,x){_kx13(c,x);dropMat(x.n);};
+var _ef13=ensureField;ensureField=function(c){var f=c.fi;_ef13(c);if(!f&&owns('reirel')&&hum(c.e.n)&&rnd()<.3)c.first=1;};
 (function(){var ok=0;try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.me&&o.npcs){S=o;ok=1;}}}catch(e){}$("bz").innerHTML=Object.keys(BZ).map(function(k){return'<option value="'+k+'">'+k+' (custo '+BZ[k].c+(BZ[k].q?', exige '+TG[BZ[k].q]:'')+')</option>';}).join("");initActs();if(!ok)newGame();draw();})();
 </script>
 <div id="cardov" class="cov" style="display:none"></div></body>
