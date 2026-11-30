@@ -1,0 +1,12 @@
+const fs=require('fs');const V={v:''};
+const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k==='dataset'?{}:k==='style'?{}:k==='classList'?{add(){},remove(){},toggle(){}}:k==='value'?V.v:(typeof k==='symbol'?undefined:el()),set:()=>true,apply:()=>el()});
+global.document={getElementById:()=>el(),querySelector:()=>el(),querySelectorAll:()=>[],addEventListener(){},createElement:()=>el(),body:el(),head:el()};
+global.window=global;global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
+global.addEventListener=()=>{};global.setInterval=()=>0;global.setTimeout=()=>0;global.alert=()=>{};global.confirm=()=>true;
+require('./_carregar.js')();
+const S=__('S');global.CARDS=[];__("showCards=function(l){l.forEach(function(c){global.CARDS.push(c);});}");
+let m=S.me;__('give')('lamina','teste');__('give')('saque','teste');
+const k=__('mk')(20);k.pf=1;k.gn=['alma'];k.job='Desempregado';S.npcs.push(k);S.over=['Você morreu','t'];
+__('succ')(k.id);m=S.me;
+console.log('herdeiro:',m.n,'itens:',(m.it||[]).map(x=>x.id+' ['+x.how+']').join(', '),'| dons:',m.gn,'| status:',(m.sts||[]).length);
+console.log(CARDS.map(c=>c.t+': '+c.n+' ('+c.rn+') - '+c.how).join('\n'));

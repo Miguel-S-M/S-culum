@@ -1,13 +1,13 @@
 # Aldeburgo: mundo vivo
 
-Jogo de vida e estratégia medieval-fantástico que roda no navegador, em um único arquivo (`index.html`).
+Jogo de vida e estratégia medieval-fantástico que roda no navegador, sem servidor: o `index.html` carrega os arquivos de `js/` e `data/` (veja o `CODEMAP.md`).
 Você começa como alguém comum numa vila, faz carreira, aprende energias e técnicas, funda instituições, convive com as grandes casas, e pode até derrubar o rei e comandar guerras num mapa de hexágonos. O mundo continua mudando mesmo quando você não faz nada.
 
 > Este README descreve o que existe no jogo e como desbloquear cada coisa. Os números (preços, danos, chances) ainda não foram balanceados com muitas horas de jogo: se algo ficar forte, fraco ou chato demais, ajuste ou peça ajuste.
 
 ## Como jogar
 
-- Abra o `index.html` no navegador (ou publique no GitHub Pages). Não precisa de servidor.
+- Abra o `index.html` no navegador (ou publique a pasta inteira no GitHub Pages: `index.html`, `css/`, `js/` e `data/`). Não precisa de servidor.
 - Escolha uma **ação** na barra de categorias e clique no botão principal para **avançar a semana**. O botão "Tempo automático" avança sozinho.
 - O jogo salva sozinho no navegador. Apagar os dados do site apaga o save.
 - Só aparecem as ações que você já pode usar. Se uma ação sumiu, falta cumprir um requisito (veja as tabelas abaixo).
@@ -580,7 +580,7 @@ O submundo se desbloqueia quando você abre uma taverna, vira mercenário, fica 
 - A pixel art dos monstros é simples (cerca de 10 desenhos base, com cor própria por nome).
 - Vários minigames compartilham a mesma mecânica com temas e parâmetros diferentes.
 - Origens e predisposições só valem em partidas novas.
-- O jogo é um único arquivo grande, montado em camadas. Mudanças futuras podem precisar de reorganização do código.
+- O código está dividido em arquivos por assunto, mas ainda é montado em camadas (veja o `CODEMAP.md`). Mudanças futuras podem precisar de reorganização do código.
 
 ## Habilidades especiais, relíquias, forja, consumíveis e combate tático
 
