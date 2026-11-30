@@ -37,7 +37,10 @@ Leia este arquivo antes de mexer no código. Ele diz onde fica cada coisa, para 
 | 23 | `data/consumiveis-mascotes.js` | 1 | 3 | DADOS: consumíveis de batalha (CSM), bombas (BOMB) e poderes dos mascotes (PETM). |
 | 24 | `js/19-forja-pessoas-itens.js` | 15 | 82 | Forja (criar, consertar, aprimorar), durabilidade, conjuntos, materiais, relíquias do mundo, sexo e informações das pessoas (Olho que Tudo Vê), minigame de poções guardáveis, aba Itens. |
 | 25 | `js/20-combate-interface.js` | 7 | 62 | Interface de combate com 4 botões (Consumíveis, Habilidades, Cenário, Mascotes), uso de consumíveis, mascotes e itens forjados, queda de materiais e desgaste de relíquias ao fim do combate. |
-| 26 | `js/99-inicio.js` | 0 | 1 | Inicialização: carrega o save ou cria um jogo novo. Tem de ser o último arquivo. |
+| 26 | `data/guerra-dados.js` | 15 | 167 | DADOS dos eventos mundiais: perfil de cada país (WPS, WPEN, patentes WPTS), papel de cada profissão (WROLE), tipos de evento (WEV, WCAL), inimigos e lutas de guerra (WENM, WLUTA), habilidades e passivas exclusivas de guerra (WSK), medalhas e honras (WMED) e castigos (WCST). |
+| 27 | `js/21-eventos-mundiais.js` | 20 | 181 | Eventos mundiais (guerra, epidemia, fome, horda): início, andamento e fim (wevIniciar, wevAvanca, wevFim), convocação por profissão e país (wevChamado, wevRecusar), rotina restrita em campanha (av, renderActs), prisão, cerimônia de fim de guerra, aba Guerra do Status. Registra no REG as habilidades, medalhas e honras de guerra. |
+| 28 | `js/22-guerra-campo.js` | 23 | 178 | Guerra no campo: ações de campanha (g_*), de calamidade (e_*) e de prisão (p_*), combate de guerra (wluta, ensureField, cbEnd), habilidades exclusivas (wSkill, doUt), honra e desonra (wevHonra), patentes, medalhas e pergaminhos de guerra. |
+| 29 | `js/99-inicio.js` | 0 | 1 | Inicialização: carrega o save ou cria um jogo novo. Tem de ser o último arquivo. |
 
 ## Onde mexer para...
 

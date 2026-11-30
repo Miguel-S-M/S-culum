@@ -574,6 +574,52 @@ Ação **Declarar guerra a um reino** (custa 100 de ouro do reino). Abre um mapa
 
 O submundo se desbloqueia quando você abre uma taverna, vira mercenário, fica procurado ou tem influência no submundo. Inclui chantagem, contrabando, contrato de servidão, libertar servos, comprar animal ou artefato raro, redes criminosas e suborno. Algumas grandes casas (Rakkar, Nocthar) fazem parte do mercado negro e você pode se tornar sócio delas.
 
+## Eventos mundiais e guerra
+
+Às vezes o mundo muda sozinho: uma **Guerra**, uma **Epidemia**, uma **Grande Fome** ou uma **Horda de monstros** começa e dura algumas semanas. Cada evento afeta o país onde você mora (Aldeburgo ou o reino do lugar onde vive) e muda sua vida conforme sua **profissão**, a **lei** e a **cultura** do país. Uma guerra também pode nascer de um ultimato recusado, pelo sistema de reinos que já existia. Quem governa Aldeburgo ou reina decide em vez de ser convocado.
+
+### Convocação por profissão
+
+- **Combatentes** (Guarda, Guarda Real, Mago, Mago da Corte, Artista Marcial, Mestre de Armas) são convocados ao front.
+- **Apoio** (Ferreiro, Curandeiro, Sacerdote, Mensageiro) é chamado à retaguarda, com ações próprias.
+- **Mercenários** recebem um contrato: soldo dobrado, mas sem honras da pátria.
+- **Civis** sofrem requisições e imposto de guerra, e podem fornecer suprimentos, doar ou se alistar como voluntários.
+- Menores de 18 anos não são convocados. Em tempos de convocação obrigatória, quem está desempregado é recrutado.
+- Nas calamidades, curandeiros, guardas, agricultores e outros são chamados conforme o caso, com ações próprias (tratar doentes, defender a muralha, escoltar comida).
+
+### Aceitar ou recusar: depende do país
+
+| País | Convocação | Quem recusa |
+|---|---|---|
+| Reino humano | obrigatória | **crime de deserção**: vira foragido, pode ser preso e fica marcado como Desertor |
+| Clã anão | obrigatória | é riscado do clã: perde fama e respeito e vira **Sem-Clã** |
+| Bosque élfico | voluntária | sem crime, mas perde o respeito do povo |
+| Clã de garras | obrigatória | **desafio de honra** contra o campeão do clã, ou **exílio** |
+| Aldeburgo | pela lei (padrão obrigatória) | multa e registro como procurado; se a convocação for voluntária, só perde o respeito |
+
+A lei de Aldeburgo pode ser mudada na ação de propor leis: **convocação de guerra obrigatória** ou **voluntária**. Em países humanos também há a opção de pagar um substituto. Quem mora fora da sua espécie pode alegar ser estrangeiro, com chance de dar certo. Capturado por desertar, o personagem fica preso por algumas semanas e só tem ações de prisão (cumprir pena, subornar, tentar fugir).
+
+### Rotina em campanha
+
+Enquanto está alistado, o personagem **só vê ações de guerra**: batalha campal, patrulha, dormir junto à fogueira, saquear vila inimiga, emboscar comboio, assaltar fortaleza (Cabo), comandar companhia (Sargento), missão do comandante (Soldado), treino com a tropa e desertar. Cada profissão de apoio ou magia tem sua ação (forjar armas, tratar feridos, abençoar a tropa, levar mensagens, barragem arcana). O soldo cobre a vida na caserna. A guerra termina por prazo, por vitória decisiva ou por paz.
+
+### Honra, desonra e carreira
+
+- Cada ação dá **mérito**, **honra** ou **desonra**. Mérito leva a sete **patentes**, com nomes próprios de cada cultura (por exemplo, Recruta a Comandante entre humanos, Aprendiz de Escudo a Marechal do Clã entre anões).
+- Métodos desonrosos (queimar vilas, executar prisioneiros, fugir da batalha, usar técnicas desonrosas) rendem butim ou avanço, mas custam fama. A desonra pesa mais entre elfos e anões que entre humanos e povo-fera.
+- As ações também mudam o placar da guerra: o fim dela (vitória, derrota ou paz) altera o ânimo do mundo, a relação com o reino inimigo e pode custar tributo.
+- Ao fim de uma guerra há uma **cerimônia**: o veterano pode seguir carreira militar como oficial (muda de ofício), voltar à vida civil ou pedir o título de **Cavaleiro**, se tiver honra suficiente.
+
+### Recompensas
+
+- **Medalhas** (itens): Bravura, Cicatriz de Guerra, Ordem do Mérito, Cruz da Misericórdia, Honra do Cerco e a honraria patriótica de cada país.
+- **Honras** (status): Herói de Guerra, Protetor do Povo, Veterano de Guerra e o infame Carniceiro de Guerra.
+- **Pergaminhos de guerra**: ensinam habilidades e passivas exclusivas. Eles **só caem durante guerras** (em vitórias, missões, promoções e no fim da guerra). Quem age com honra tende a receber habilidades patrióticas; quem age sem, desonrosas.
+
+### Habilidades exclusivas de guerra
+
+São 14 habilidades e 5 passivas, de Comum a Lendário. Todas causam **dano muito alto contra humanos** e pouco contra feras. As desonrosas (Facada pelas Costas, Lâmina Envenenada, Fogo Grego, Escudo Humano, Degola no Escuro, Terra Arrasada...) geram desonra ao serem usadas contra humanos. As patrióticas (Brado da Pátria, Muralha de Escudos, Carga Heroica, **Raio da Pátria** para paladinos, Juramento de Sangue...) rendem honra em campanha. Algumas só caem para a classe certa (magos, lutadores, paladinos). A lista completa, com raridade e como obter, está nas tabelas mais abaixo. A aba **Guerra** do Status mostra sua carreira, medalhas e habilidades.
+
 ## Limitações conhecidas
 
 - O balanceamento (preços, danos, chances, ritmo de eventos) não foi testado em partidas longas jogadas à mão.
@@ -740,6 +786,20 @@ Cada pessoa tem cerca de 6% de chance de nascer com um dom. Os dons de Épico e 
 | 📣 **Grito de Guerra** | Incomum | +3% de dano em combate | Inimigos a até 1 de distância têm 50% de chance de perder a vez; seus golpes ficam 30% mais fortes por 3 turnos. Custa 10. | Vencer 10 combates, ou ser ensinado numa missão especial. |
 | 🗡️ **Chuva de Facas** | Raro | +6% de dano à distância | Ataque à distância contra todos os inimigos. Custa 14. | Arremessar objetos 8 vezes em combate. |
 | ⚡ **Raio em Cadeia** | Épico | — | Atinge todos os inimigos; ×1,6 se houver água no ambiente. Custa 18. | Mana no nível 3 e usar objetos do ambiente 5 vezes. |
+| 🗡️ **Facada pelas Costas** | Comum | +2% de dano em combate | Ataque pelas costas: dano enorme em humanos (×2 se o alvo estiver atordoado ou desprevenido). Desonroso. Custa 8. | Pergaminho de guerra (desonroso). Só cai durante guerras. |
+| 📣 **Brado da Pátria** | Comum | +2% de dano em combate | Inimigos a até 1 de distância tomam dano e têm 50% de chance de perder a vez; golpes 40% mais fortes por 4 turnos. Custa 8. | Pergaminho de guerra (patriótico). Só cai durante guerras. |
+| 🏹 **Salva de Emboscada** | Incomum | +5% de dano à distância | Dano a todos os humanos à distância (×1,5 se você preparou golpe pelas costas). Desonroso. Custa 12. | Pergaminho de guerra (desonroso). Só cai durante guerras. |
+| 🧪 **Lâmina Envenenada** | Incomum | +3% de dano em combate | Golpe corpo a corpo forte em humanos e veneno por 4 turnos. Desonroso. Custa 10. | Pergaminho de guerra (desonroso). Só cai durante guerras. |
+| 🛡️ **Muralha de Escudos** | Incomum | -3% de dano recebido | Por 3 turnos, reduz em 50% o dano recebido e contra-ataca o alvo com dano alto em humanos. Custa 10. | Pergaminho de guerra (patriótico). Só cai durante guerras. |
+| 🔥 **Fogo Grego** | Raro | +10% de dano de fogo | Dano de fogo altíssimo em todos os humanos e queimadura por 3 turnos. Desonroso. Custa 16. | Pergaminho de guerra (desonroso, raro). Só cai durante guerras. |
+| 🧍 **Escudo Humano** | Raro | -3% de dano recebido | Atordoa o alvo, causa dano e reduz em 60% o dano recebido por 2 turnos. Desonroso. Custa 10. | Pergaminho de guerra (desonroso, raro). Só cai durante guerras. |
+| 🐎 **Carga Heroica** | Raro | +3% de dano em combate | Fecha a distância e causa dano muito alto no alvo e 60% no seguinte. Custa 14. | Pergaminho de guerra (patriótico, raro). Só cai durante guerras. |
+| 🩸 **Degola no Escuro** | Épico | +3% de dano em combate | Dano brutal pelas costas; executa na hora um alvo (menos chefes) com metade da vida ou menos que esteja atordoado, desprevenido ou na sombra. Desonroso. Custa 14. | Pergaminho de guerra (desonroso, épico). Só cai durante guerras. |
+| ⚡ **Trovão de Cerco** | Épico | +3% de dano em combate | Dano arcano altíssimo a todos os humanos e 40% de chance de atordoar cada um. Custa 22. | Pergaminho de guerra (épico, para magos). Só cai durante guerras. |
+| 👊 **Punho Quebra-Ossos** | Épico | +4% de dano em combate | Golpe devastador em humanos; 60% de chance de atordoar. Desonroso se o alvo estiver atordoado. Custa 16. | Pergaminho de guerra (desonroso, épico, para lutadores). Só cai durante guerras. |
+| 🌩️ **Raio da Pátria** | Épico | -3% de dano recebido | Dano sagrado altíssimo no alvo e alto nos demais humanos; cura 8 de saúde. Custa 20. | Pergaminho de guerra (patriótico, épico, para paladinos). Só cai durante guerras. |
+| 🌋 **Terra Arrasada** | Lendário | +15% de dano de fogo | Uma vez por combate: dano de fogo monstruoso a todos os humanos e queimadura por 4 turnos. Muito desonroso. Custa 24. | Pergaminho de guerra (desonroso, lendário). Só cai durante guerras. |
+| 🩸 **Juramento de Sangue** | Lendário | -4% de dano recebido; +4% de dano em combate | Por 4 turnos: golpes 35% mais fortes e -50% de dano recebido; recupera 15 de saúde. Custa 18. | Pergaminho de guerra (patriótico, lendário). Só cai durante guerras. |
 
 ### Técnicas de arma (só funcionam com a arma equipada)
 
@@ -784,6 +844,11 @@ Cada pessoa tem cerca de 6% de chance de nascer com um dom. Os dons de Épico e 
 | 🎖️ **Veterano** | Raro | +5% de dano em combate; -3% de dano recebido | Cicatrizes de mil combates: mais dano e resistência. | Vencer 100 combates. |
 | 😤 **Teimosia** | Incomum | -4% de dano recebido | Quem cai e levanta fica mais duro. | Ser derrotado 5 vezes em combate. |
 | 📇 **Rede de Contatos** | Incomum | +1 de fama a cada 4 semanas | Muitos amigos: a fama cresce sozinha. | Ter 5 amigos próximos (afeto 60 ou mais). |
+| 🪖 **Calos de Veterano** | Comum | -4% de dano recebido; +6% de dano contra humanos | Meses de lama e ferro endurecem o corpo e o olhar. | Pergaminho de guerra: servir numa guerra. |
+| 🩸 **Sede de Sangue** | Incomum | +12% de dano contra humanos; -1 de fama a cada 4 semanas | Você aprendeu a gostar do que faz, e todos percebem. | Pergaminho de guerra (desonroso): matar sem honra. |
+| 🏳️ **Devoção à Pátria** | Raro | +10% de dano contra humanos; -6% de dano recebido; +1 de fama a cada 4 semanas | Cada golpe seu carrega a certeza de estar do lado certo. | Pergaminho de guerra (patriótico, raro). |
+| 💀 **Algoz de Guerra** | Épico | +20% de dano contra humanos; +4% de dano em combate; -1 de fama a cada 4 semanas | O inimigo teme seu nome mais do que suas armas. | Pergaminho de guerra (desonroso, épico). |
+| 👑 **Lenda da Pátria** | Lendário | +15% de dano contra humanos; -10% de dano recebido; +5% de dano em combate; +2 de fama a cada 4 semanas | Os soldados contam histórias de você ao redor das fogueiras. | Pergaminho de guerra (patriótico, lendário). |
 
 **Herança:** só os dons genéticos e os itens e relíquias passam ao herdeiro da família (herdeiros de fora não levam os itens). Técnicas, passivas ocultas, itens forjados, materiais, consumíveis e status recomeçam do zero.
 
@@ -843,6 +908,23 @@ O final de cada história (pontuação 3 ou mais) dá uma recompensa conforme o 
 | 🪄 **Cajado do Pastor** | Relíquia | Épico | -6% de dano recebido; +10% de dano contra feras | História A disputa dos pastos, com estilo de força. |
 | 🌼 **Coroa de Flores** | Relíquia | Épico | +2 de fama a cada 4 semanas; -3% de dano recebido | História A disputa dos pastos, com estilo de misericórdia. |
 | 💎 **Favorito dos Ricos** | Status (30 semanas) | Raro | +5 de renda por semana | História A disputa dos pastos, com estilo de ganância. |
+| 🎖️ **Medalha de Bravura** | Item | Raro | -3% de dano recebido; +1 de fama a cada 4 semanas | Vencer uma batalha de guerra com 30 de saúde ou menos, ou derrotar um capitão inimigo. |
+| 🩹 **Cicatriz de Guerra** | Item | Incomum | -3% de dano recebido | Ser derrotado e retirado ferido do campo de uma guerra. |
+| 🏅 **Ordem do Mérito Militar** | Item | Épico | +3% de dano em combate; +1 de fama a cada 4 semanas | Acumular 100 pontos de mérito numa carreira militar. |
+| ✚ **Cruz da Misericórdia** | Item | Raro | +2 de fama a cada 4 semanas | Poupar ou salvar civis e feridos 3 vezes, ou servir bem numa epidemia. |
+| 🏰 **Honra do Cerco** | Item | Épico | +4% de dano em combate | Vencer um assalto a fortaleza numa guerra. |
+| 🌾 **Medalha do Povo** | Item | Incomum | +1 de fama a cada 4 semanas | Servir na Grande Fome. |
+| 👑 **Ordem da Coroa** | Item | Épico | -4% de dano recebido; +1 de fama a cada 4 semanas | Alcançar 12 pontos de honra servindo a um reino humano ou a Aldeburgo. |
+| 🔨 **Ordem do Martelo** | Item | Épico | -4% de dano recebido; +1 de fama a cada 4 semanas | Alcançar 12 pontos de honra servindo a um clã anão. |
+| 🍃 **Ordem da Folha Eterna** | Item | Épico | -4% de dano recebido; +1 de fama a cada 4 semanas | Alcançar 12 pontos de honra servindo a um bosque élfico. |
+| 🦷 **Colar de Presas** | Item | Épico | -4% de dano recebido; +1 de fama a cada 4 semanas | Alcançar 12 pontos de honra servindo a um clã de garras. |
+| 🛡️ **Herói de Guerra** | Status | Épico | +2 de fama a cada 4 semanas; +3% de dano em combate | Alcançar 30 pontos de honra e vencer 3 batalhas numa carreira militar. |
+| 🕊️ **Protetor do Povo** | Status | Raro | +1 de fama a cada 4 semanas; -3% de dano recebido | Poupar civis 5 vezes e ter 10 pontos de honra. |
+| 🪖 **Veterano de Guerra** | Status | Incomum | -2% de dano recebido; +1 de fama a cada 4 semanas | Servir até o fim de uma guerra. |
+| 🩸 **Carniceiro de Guerra** | Status | Incomum | +5% de dano contra humanos; -2 de fama a cada 4 semanas | Acumular 12 pontos de desonra. |
+| ⛓️ **Marca de Desertor** | Status (60 semanas) | Comum | -1 de fama a cada 4 semanas | Desertar ou ser preso por faltar a uma convocação. |
+| 🚫 **Sem-Clã** | Status (40 semanas) | Comum | -1 de fama a cada 4 semanas | Recusar a convocação de um clã anão. |
+| 🏜️ **Exilado do Clã** | Status (40 semanas) | Comum | -1 de fama a cada 4 semanas | Aceitar o exílio de um clã de garras. |
 
 ## Pessoas: sexo, habilidades e o Olho que Tudo Vê
 

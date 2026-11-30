@@ -32,6 +32,9 @@ DESC={
 'data/consumiveis-mascotes.js':'DADOS: consumíveis de batalha (CSM), bombas (BOMB) e poderes dos mascotes (PETM).',
 'js/19-forja-pessoas-itens.js':'Forja (criar, consertar, aprimorar), durabilidade, conjuntos, materiais, relíquias do mundo, sexo e informações das pessoas (Olho que Tudo Vê), minigame de poções guardáveis, aba Itens.',
 'js/20-combate-interface.js':'Interface de combate com 4 botões (Consumíveis, Habilidades, Cenário, Mascotes), uso de consumíveis, mascotes e itens forjados, queda de materiais e desgaste de relíquias ao fim do combate.',
+'data/guerra-dados.js':'DADOS dos eventos mundiais: perfil de cada país (WPS, WPEN, patentes WPTS), papel de cada profissão (WROLE), tipos de evento (WEV, WCAL), inimigos e lutas de guerra (WENM, WLUTA), habilidades e passivas exclusivas de guerra (WSK), medalhas e honras (WMED) e castigos (WCST).',
+'js/21-eventos-mundiais.js':'Eventos mundiais (guerra, epidemia, fome, horda): início, andamento e fim (wevIniciar, wevAvanca, wevFim), convocação por profissão e país (wevChamado, wevRecusar), rotina restrita em campanha (av, renderActs), prisão, cerimônia de fim de guerra, aba Guerra do Status. Registra no REG as habilidades, medalhas e honras de guerra.',
+'js/22-guerra-campo.js':'Guerra no campo: ações de campanha (g_*), de calamidade (e_*) e de prisão (p_*), combate de guerra (wluta, ensureField, cbEnd), habilidades exclusivas (wSkill, doUt), honra e desonra (wevHonra), patentes, medalhas e pergaminhos de guerra.',
 'js/99-inicio.js':'Inicialização: carrega o save ou cria um jogo novo. Tem de ser o último arquivo.'}
 def nomes(txt):
     fn=re.findall(r'^function ([A-Za-z]\w*)\(',txt,re.M);vr=re.findall(r'^var ([A-Za-z]\w*)=',txt,re.M)

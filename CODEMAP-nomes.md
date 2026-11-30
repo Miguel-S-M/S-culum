@@ -147,6 +147,20 @@ Lista automática: funções e variáveis globais definidas no início de linha,
 - Variáveis e tabelas: `CATB`
 - Embrulha: `moves`, `doUt`, `cbUpd`, `cbAct`, `cbEnd`, `killX`, `ensureField`
 
+### `data/guerra-dados.js`
+
+- Variáveis e tabelas: `WPS`, `WPEN`, `WPTS`, `WROLE`, `WEV`, `WCAL`, `WCALM`, `WENM`, `WLUTA`, `WSK`, `WMED`, `WCST`
+
+### `js/21-eventos-mundiais.js`
+
+- Funções: `wevAtivo`, `wmilNovo`, `wmil`, `wpais`, `wconv`, `wpen`, `wrole`, `wmodo`, `wpatente`, `wnpcs`, `wevStatus`, `wevInimigo`, `wevIniciar`, `wevTalvez`, `wevAvanca`, `wevFim`, `wevDesmobilizar`, `wevChamado`, `wevConvocacao`, `wevContrato`, `wevRequisicao`, `wevGoverno`, `wevAlistar`, `wevRecusar`, `wevExilio`, `wevPrender`, `wevCondecora`, `wevFinal`, `wevBarra`, `guerraHtml`
+- Embrulha: `pdm`, `tick`, `av`, `renderActs`, `draw`, `stat`
+
+### `js/22-guerra-campo.js`
+
+- Funções: `wevEmGuerra`, `wcls`, `wevHonra`, `wevPromo`, `wevMedalhas`, `wevPergaminho`, `wevDesonra`, `wevPatria`, `wev0`, `wact`, `wchk`, `wCamp`, `wCmb`, `wApo`, `wCivil`, `wCalam`, `wFogueira`, `wPilhagem`, `wComando`, `wMissao`, `wluta`, `wevFimLuta`, `wd`, `wSkill`
+- Embrulha: `ensureField`, `cbEnd`, `doUt`
+
 ### `js/99-inicio.js`
 
 - (só instruções soltas)
