@@ -40,7 +40,10 @@ Leia este arquivo antes de mexer no código. Ele diz onde fica cada coisa, para 
 | 26 | `data/guerra-dados.js` | 15 | 167 | DADOS dos eventos mundiais: perfil de cada país (WPS, WPEN, patentes WPTS), papel de cada profissão (WROLE), tipos de evento (WEV, WCAL), inimigos e lutas de guerra (WENM, WLUTA), habilidades e passivas exclusivas de guerra (WSK), medalhas e honras (WMED) e castigos (WCST). |
 | 27 | `js/21-eventos-mundiais.js` | 20 | 181 | Eventos mundiais (guerra, epidemia, fome, horda): início, andamento e fim (wevIniciar, wevAvanca, wevFim), convocação por profissão e país (wevChamado, wevRecusar), rotina restrita em campanha (av, renderActs), prisão, cerimônia de fim de guerra, aba Guerra do Status. Registra no REG as habilidades, medalhas e honras de guerra. |
 | 28 | `js/22-guerra-campo.js` | 23 | 178 | Guerra no campo: ações de campanha (g_*), de calamidade (e_*) e de prisão (p_*), combate de guerra (wluta, ensureField, cbEnd), habilidades exclusivas (wSkill, doUt), honra e desonra (wevHonra), patentes, medalhas e pergaminhos de guerra. |
-| 29 | `js/99-inicio.js` | 0 | 1 | Inicialização: carrega o save ou cria um jogo novo. Tem de ser o último arquivo. |
+| 29 | `data/metamorfo-dados.js` | 15 | 143 | DADOS da classe Metamorfo: partes do corpo (MMS), níveis (MMXP, MMLN, MMLIB), faixas de feralização (MMFER) e o que ela bloqueia (MMSOC, MMLOJA), as 17 formas de animais com status, partes, habilidades e passivas (MMF), fusões (MMFU) e Quimeras Lendárias (MMQN). |
+| 30 | `js/23-metamorfo.js` | 20 | 193 | Classe Metamorfo: despertar (mmDespertar), formas e como aprendê-las (mmAprender, derrotar, devorar, mercado negro, vínculo), feralização (mmTick, mmBloq, mmPerder), transformações (mmSet), fusão (mmFusao) e quimeras (mmQuimera), ações mm_*, aba Metamorfo e faixa de feralização. |
+| 31 | `js/24-metamorfo-combate.js` | 7 | 77 | Metamorfo em combate: status das formas somados em FXs (mmFx), botão e menu Transformação, habilidades das formas e partes (mmSkMove, mmExec), feralização por turno (mmTurno) e perda de controle ao fim da luta. |
+| 32 | `js/99-inicio.js` | 0 | 1 | Inicialização: carrega o save ou cria um jogo novo. Tem de ser o último arquivo. |
 
 ## Onde mexer para...
 

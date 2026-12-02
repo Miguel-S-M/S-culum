@@ -620,6 +620,98 @@ Enquanto está alistado, o personagem **só vê ações de guerra**: batalha cam
 
 São 14 habilidades e 5 passivas, de Comum a Lendário. Todas causam **dano muito alto contra humanos** e pouco contra feras. As desonrosas (Facada pelas Costas, Lâmina Envenenada, Fogo Grego, Escudo Humano, Degola no Escuro, Terra Arrasada...) geram desonra ao serem usadas contra humanos. As patrióticas (Brado da Pátria, Muralha de Escudos, Carga Heroica, **Raio da Pátria** para paladinos, Juramento de Sangue...) rendem honra em campanha. Algumas só caem para a classe certa (magos, lutadores, paladinos). A lista completa, com raridade e como obter, está nas tabelas mais abaixo. A aba **Guerra** do Status mostra sua carreira, medalhas e habilidades.
 
+## Classe Metamorfo
+
+O Metamorfo veste o corpo dos animais que derrota, devora ou ama. É uma classe de fim de jogo, com um preço: quanto mais tempo passa como besta, menos humano permanece.
+
+### Como desbloquear
+
+Leve a **Energia Espiritual** e a **Energia Vital** ao nível máximo (5). Em seguida o **Chamado da Besta** é oferecido; se recusar, ele volta depois de 20 semanas. Há uma aba **Metamorfo** no Status e um quadro de feralização na tela principal.
+
+### Níveis da classe
+
+A experiência vem de aprender e devorar formas, de semanas e de golpes em forma animal, e de fusões. Cada nível libera uma modalidade:
+
+| Nível | Nome | Libera |
+|---|---|---|
+| 1 | Aprendiz da Pele | Transformação **parcial** (uma parte do corpo) |
+| 2 | Mudador | Transformação **híbrida** |
+| 3 | Besta-Pensante | Transformação **completa** |
+| 4 | Senhor das Formas | **Quimeras** (até 3 partes de espécies diferentes) |
+| 5 | Primeiro Metamorfo | **Fusão** de espécimes e **Quimeras Lendárias** (até 5 partes) |
+
+### Como aprender formas
+
+- **Derrotar** um animal ensina a forma (domínio 1) e guarda uma carcaça (até 3 por espécie).
+- **Devorar** uma carcaça (ação *Devorar carcaça*) sobe o domínio. O domínio 2 libera a transformação completa e a mistura de partes em quimeras; o domínio 3 dá a **passiva permanente**, ativa até em forma humana.
+- **Comprar animais no mercado negro** (ação própria, exige contato com o submundo) dá carcaças para devorar. Os preços e a influência exigida crescem com a raridade, há risco de fraude e a fama de procurado aumenta.
+- **Vínculo afetivo**: companheiros ganham vínculo a cada semana, e mais ainda na ação *Passar tempo com um companheiro*. Com vínculo 10 você aprende a forma do animal (domínio 2) e com 25 a domina por completo, sem matá-lo.
+
+### Modalidades
+
+- **Parcial**: transforma só uma parte (por exemplo, *Garras de Lobo* transforma só as mãos). Dá os status da parte e custa pouca feralização. Habilidades parciais também podem ser usadas **sem estar transformado**, de forma improvisada: custam 40% mais e rendem 15% menos.
+- **Híbrida**: 65% dos status da forma, todas as partes da espécie e suas habilidades parciais.
+- **Completa**: todos os status da forma e a **habilidade exclusiva da forma completa**, como o *Sopro do Dragão*, que só funciona com o corpo inteiro de dragão. É a que mais aumenta a feralização.
+- **Quimera**: partes de espécies diferentes ao mesmo tempo, montadas fora de combate e guardadas (até 4) para reaplicar em combate pelo botão **Transformação**.
+
+Em combate, o botão **Transformação** abre um menu (abrir o menu não gasta turno; transformar-se gasta). As habilidades aparecem agrupadas por espécie.
+
+### Feralização
+
+A feralização vai de 0 a 100 e sobe a cada semana e a cada turno de combate em forma de besta (mais na completa e nas espécies raras); cai sozinha em forma humana e cai muito com a ação *Meditar para domar a besta*. Faixas: Humano (0), Instinto (25), Besta (50), Quase fera (75) e Feral (100).
+
+- **Completa**: não conversa, não trabalha e não usa lojas humanas.
+- **Híbrida** com feralização 40: as lojas recusam; com 50, não conversa mais.
+- **Em forma humana**: com 75, sem conversas, trabalho e vida social; com 90, nem lojas.
+- Como besta (híbrida ou completa) as pessoas passam a temer você e a relação com elas cai por semana.
+- Com feralização alta, a besta pode **assumir o corpo sozinha**.
+- Em **100** você perde o controle por 4 semanas: só resta vagar pela mata. Ao voltar, perde 30% do ouro, fama e a confiança de várias pessoas, e a feralização cai para 55.
+
+### Fusão de espécimes (nível 5)
+
+Funde duas formas com domínio 2 ou mais (custa 30 de energia e aumenta a feralização). Receitas conhecidas:
+
+- Urso + Águia = **Grifo**
+- Serpente + Morcego = **Wyvern**
+- Cervo + Coruja = **Unicórnio**
+- Águia + Raposa = **Fênix**
+- Wyvern + Fênix = **Dragão**
+
+Qualquer outra dupla gera uma **forma única** (por exemplo, Lobo-Tigre), com status somados e reduzidos a 65%, a melhor parte de cada espaço e as habilidades das duas espécies.
+
+### Quimeras Lendárias
+
+Uma quimera com **3 partes de 3 espécies diferentes** é Lendária e ganha um bônus. Combinações livres geram uma quimera própria; algumas receitas dão nome, bônus maior e uma habilidade exclusiva:
+
+- **Colosso Alado** (asas de Dragão, garras de Tigre, pele de Golem): +8% dano, +10% resistência, +4% esquiva, e a habilidade **Queda do Colosso**.
+- **Quimera Clássica** (cabeça de Tigre, pernas de Cervo, cauda de Serpente): +8% dano, +6% esquiva, +4% resistência, e a habilidade **Tríplice Ataque**.
+- **Besta da Noite** (asas de Morcego, cabeça de Coruja, pernas de Aranha): +10% esquiva, +10% furtividade, +4% dano, e a habilidade **Emboscada Noturna**.
+- **Fera Celeste** (asas de Águia, cabeça de Unicórnio, cauda de Fênix): +8% precisão à distância, +2 recuperação por turno, +6% fogo, e a habilidade **Chama Celeste**.
+
+### Formas de animais
+
+Cada forma tem status próprios, 2 ou 3 partes, 3 habilidades únicas (2 parciais e 1 exclusiva da forma completa) e 2 passivas. Os animais já existentes no jogo dão forma pelo nome; Tigre, Águia, Serpente, Aranha e outros também podem ser comprados no mercado negro.
+
+| Forma | Raridade | Status (completa) | Partes | Habilidades (parcial · completa) | Passivas (em forma · permanente no domínio 3) |
+|---|---|---|---|---|---|
+| 🐺 **Lobo** | Comum | +12% dano, +6% esquiva, +5% dano contra feras | Garras de Lobo, Presas de Lobo, Patas de Lobo | Garras de Lobo, Mordida Dilacerante · **Uivo da Alcateia** | Faro de Lobo · Olfato Lupino |
+| 🐗 **Javali** | Comum | +14% resistência, +8% dano | Presas de Javali, Couro de Javali | Presas de Javali, Couro Grosso · **Investida Selvagem** | Couro Duro · Estômago de Ferro |
+| 🐻 **Urso** | Incomum | +12% dano, +12% resistência | Garras de Urso, Pele de Urso | Patada de Urso, Pelagem Espessa · **Abraço Esmagador** | Vigor de Urso · Hibernação |
+| 🦊 **Raposa** | Comum | +10% esquiva, +8% fogo | Cauda de Raposa, Olhos de Raposa | Rabo Flamejante, Truque da Raposa · **Fogo-Fátuo** | Astúcia · Sorte de Raposa |
+| 🦌 **Cervo** | Comum | +8% esquiva, +6% resistência, +2 recuperação por turno | Chifres de Cervo, Pernas de Cervo | Chifrada, Salto do Cervo · **Brilho de Cristal** | Passo Leve · Frescor da Floresta |
+| 🦉 **Coruja** | Incomum | +10% precisão à distância, +10% furtividade, +5% esquiva | Asas de Coruja, Olhos de Coruja | Rajada de Penas, Visão Noturna · **Voo Arcano** | Silêncio · Sabedoria da Coruja |
+| 🦇 **Morcego** | Comum | +10% esquiva, +8% furtividade | Asas de Morcego, Sonar de Morcego | Guincho Sônico, Mordida Vampírica · **Nuvem de Morcegos** | Eco · Sangue Frio |
+| 🐍 **Serpente** | Comum | +6% esquiva, +8% dano | Presas Venenosas, Cauda de Serpente | Presas Venenosas, Constrição · **Bote da Víbora** | Pele de Escamas · Imunidade |
+| 🕷️ **Aranha** | Incomum | +8% esquiva, +8% dano, +4% furtividade | Quelíceras, Pernas de Aranha, Fiandeira | Picada Paralisante, Teia · **Armadilha de Seda** | Oito Olhos · Teia Fina |
+| 🐯 **Tigre** | Incomum | +18% dano, +6% esquiva | Garras de Tigre, Pernas de Tigre | Garras de Tigre, Salto do Predador · **Rugido do Tigre** | Instinto de Caçador · Presença Felina |
+| 🦅 **Águia** | Incomum | +12% precisão à distância, +8% esquiva | Asas de Águia, Garras de Águia, Visão de Águia | Mergulho Rasante, Visão de Águia · **Rapina** | Olhar Aguçado · Visão Longínqua |
+| 🦁 **Grifo** | Raro | +16% dano, +10% resistência, +6% esquiva | Asas de Grifo, Garras de Grifo, Bico de Grifo | Rasante do Grifo, Bico Dilacerante · **Fúria do Grifo** | Nobreza do Grifo · Coração de Grifo |
+| 🦄 **Unicórnio** | Raro | +10% resistência, +4 recuperação por turno, +4% esquiva | Chifre de Unicórnio, Crina Pura | Chifre Curativo, Aura Pura · **Galope Sagrado** | Pureza · Bênção do Unicórnio |
+| 🗿 **Golem** | Raro | +20% resistência, +10% dano | Pele de Constructo, Punhos de Pedra | Punho de Pedra, Pele de Pedra · **Terremoto** | Pedra Viva · Núcleo Estável |
+| 🦎 **Wyvern** | Épico | +16% dano, +6% esquiva, +6% resistência | Asas de Wyvern, Ferrão de Wyvern | Ferrão de Wyvern, Rasante da Wyvern · **Chuva de Veneno** | Couro de Wyvern · Sangue de Wyvern |
+| 🔥 **Fênix** | Épico | +20% fogo, +5 recuperação por turno, +6% resistência | Asas de Fênix, Plumas de Fênix | Plumas Flamejantes, Lágrima da Fênix · **Renascimento** | Chama Viva · Brasa Eterna |
+| 🐲 **Dragão** | Lendário | +22% dano, +16% resistência, +20% fogo | Asas de Dragão, Escamas de Dragão, Chifres de Dragão | Asas de Dragão, Escamas Dracônicas · **Sopro do Dragão** | Orgulho Dracônico · Sangue de Dragão |
+
 ## Limitações conhecidas
 
 - O balanceamento (preços, danos, chances, ritmo de eventos) não foi testado em partidas longas jogadas à mão.
@@ -849,6 +941,7 @@ Cada pessoa tem cerca de 6% de chance de nascer com um dom. Os dons de Épico e 
 | 🏳️ **Devoção à Pátria** | Raro | +10% de dano contra humanos; -6% de dano recebido; +1 de fama a cada 4 semanas | Cada golpe seu carrega a certeza de estar do lado certo. | Pergaminho de guerra (patriótico, raro). |
 | 💀 **Algoz de Guerra** | Épico | +20% de dano contra humanos; +4% de dano em combate; -1 de fama a cada 4 semanas | O inimigo teme seu nome mais do que suas armas. | Pergaminho de guerra (desonroso, épico). |
 | 👑 **Lenda da Pátria** | Lendário | +15% de dano contra humanos; -10% de dano recebido; +5% de dano em combate; +2 de fama a cada 4 semanas | Os soldados contam histórias de você ao redor das fogueiras. | Pergaminho de guerra (patriótico, lendário). |
+| 🐺 **Dom do Metamorfo** | Lendário | — | Você aprendeu a vestir o corpo de outros seres. Mas quanto mais tempo passa como besta, menos humano permanece. | Atingir o nível máximo (5) em Energia Espiritual e em Energia Vital. |
 
 **Herança:** só os dons genéticos e os itens e relíquias passam ao herdeiro da família (herdeiros de fora não levam os itens). Técnicas, passivas ocultas, itens forjados, materiais, consumíveis e status recomeçam do zero.
 

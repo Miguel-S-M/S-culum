@@ -161,6 +161,20 @@ Lista automática: funções e variáveis globais definidas no início de linha,
 - Funções: `wevEmGuerra`, `wcls`, `wevHonra`, `wevPromo`, `wevMedalhas`, `wevPergaminho`, `wevDesonra`, `wevPatria`, `wev0`, `wact`, `wchk`, `wCamp`, `wCmb`, `wApo`, `wCivil`, `wCalam`, `wFogueira`, `wPilhagem`, `wComando`, `wMissao`, `wluta`, `wevFimLuta`, `wd`, `wSkill`
 - Embrulha: `ensureField`, `cbEnd`, `doUt`
 
+### `data/metamorfo-dados.js`
+
+- Variáveis e tabelas: `MMS`, `MMXP`, `MMLN`, `MMLIB`, `MMFER`, `MMSOC`, `MMLOJA`, `MMF`, `MMFU`, `MMQN`
+
+### `js/23-metamorfo.js`
+
+- Funções: `mmM`, `mmF`, `mmFormas`, `mmLv`, `mmFxTxt`, `mmMatch`, `mmEstado`, `mmXp`, `mmDespertar`, `mmAceitar`, `mmAprender`, `mmVinc`, `mmBloq`, `mmRestr`, `mmPerder`, `mmRetorno`, `mmTick`, `mmLeg`, `mmSet`, `mmReverter`, `mmNomeCur`, `mmCustom`, `mmFusao`, `mmMenuForma`, `mmMenuLista`, `mmMenuParte`, `mmQuimera`, `mmQuimeraFim`, `mmMenuDevorar`, `mmMenuComprar`, `mmMenuVinculo`, `mmMenuFundir`, `mact`, `mmBarra`, `mmHtml`
+- Embrulha: `dropMat`, `av`, `tick`, `draw`, `stat`
+
+### `js/24-metamorfo-combate.js`
+
+- Funções: `mmFx`, `mmSkMove`, `mmMovesMenu`, `mmMenu`, `mmExec`, `mmTurno`
+- Embrulha: `FXs`, `catOf`, `moves`, `doUt`, `ePhase`, `cbEnd`
+
 ### `js/99-inicio.js`
 
 - (só instruções soltas)
