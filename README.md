@@ -622,54 +622,90 @@ São 14 habilidades e 5 passivas, de Comum a Lendário. Todas causam **dano muit
 
 ## Classe Metamorfo
 
-O Metamorfo veste o corpo dos animais que derrota, devora ou ama. É uma classe de fim de jogo, com um preço: quanto mais tempo passa como besta, menos humano permanece.
+O Metamorfo é a classe da **evolução biológica, da adaptação e da experimentação**. Ele não só ganha formas mais fortes: descobre criaturas, estuda suas características, desenvolve linhagens e combina espécies. Dois Metamorfos podem terminar a campanha com repertórios completamente diferentes. É uma classe de fim de jogo, com um preço: quanto mais tempo passa como besta, menos humano permanece.
 
 ### Como desbloquear
 
-Leve a **Energia Espiritual** e a **Energia Vital** ao nível máximo (5). Em seguida o **Chamado da Besta** é oferecido; se recusar, ele volta depois de 20 semanas. Há uma aba **Metamorfo** no Status e um quadro de feralização na tela principal.
+Leve a **Energia Espiritual** e a **Energia Vital** ao nível máximo (5). Em seguida o **Chamado da Besta** é oferecido; se recusar, ele volta depois de 20 semanas. Há duas abas no Status (**Metamorfo** e **Catálogo**) e um quadro de feralização na tela principal.
 
 ### Níveis da classe
 
-A experiência vem de aprender e devorar formas, de semanas e de golpes em forma animal, e de fusões. Cada nível libera uma modalidade:
+A experiência vem de aprender e devorar formas, de semanas e de golpes em forma animal, de fusões e de descobertas. Cada nível libera uma modalidade e dá **2 pontos de especialização**:
 
 | Nível | Nome | Libera |
 |---|---|---|
 | 1 | Aprendiz da Pele | Transformação **parcial** (uma parte do corpo) |
-| 2 | Mudador | Transformação **híbrida** |
+| 2 | Mudador | Transformação **híbrida** (corpo de uma espécie com enxertos de outras) |
 | 3 | Besta-Pensante | Transformação **completa** |
 | 4 | Senhor das Formas | **Quimeras** (até 3 partes de espécies diferentes) |
 | 5 | Primeiro Metamorfo | **Fusão** de espécimes e **Quimeras Lendárias** (até 5 partes) |
 
-### Como aprender formas
+### Como adquirir espécimes
 
-- **Derrotar** um animal ensina a forma (domínio 1) e guarda uma carcaça (até 3 por espécie).
-- **Devorar** uma carcaça (ação *Devorar carcaça*) sobe o domínio. O domínio 2 libera a transformação completa e a mistura de partes em quimeras; o domínio 3 dá a **passiva permanente**, ativa até em forma humana.
-- **Comprar animais no mercado negro** (ação própria, exige contato com o submundo) dá carcaças para devorar. Os preços e a influência exigida crescem com a raridade, há risco de fraude e a fama de procurado aumenta.
-- **Vínculo afetivo**: companheiros ganham vínculo a cada semana, e mais ainda na ação *Passar tempo com um companheiro*. Com vínculo 10 você aprende a forma do animal (domínio 2) e com 25 a domina por completo, sem matá-lo.
+Existem seis caminhos, cada um com custos e dificuldades próprios. **A aquisição não é automática para todas as criaturas.**
 
-### Modalidades
+1. **Derrotar**: ensina a forma (domínio 1), registra a espécie e guarda uma carcaça (até 3 por espécie). Em espécies comuns isso basta. Em espécies de **estudo** e **raras** o espécime nem sempre serve: a chance depende do habitat, da estação e do nível de classe. Quando falha, o combate rende uma **amostra**.
+2. **Devorar** uma carcaça (ação *Devorar carcaça*): sobe o domínio de uma forma conhecida. Em espécie desconhecida segue as mesmas regras de condição.
+3. **Mercado negro** (ação própria, exige contato com o submundo): vende animais para matar e devorar. Preço e influência exigida crescem com a raridade, há risco de fraude e sua fama de procurado aumenta. Espécies que só nascem de fusão não são vendidas.
+4. **Vínculo afetivo**: companheiros ganham vínculo a cada semana, e mais ainda na ação *Passar tempo com um companheiro*. Com vínculo 10 você aprende a forma do animal (domínio 2) e com 25 a domina, sem matá-lo.
+5. **Eventos especiais**: ao explorar, avistar uma **criatura rara** abre um encontro. Vencer garante o espécime; observar de longe rende amostras (exige sentidos aguçados). Há também **lendas**, encontros únicos de evolução.
+6. **Exploração**: a ação *Explorar em busca de espécimes* e a exploração comum da mata revelam espécies presentes no habitat, em forma de carcaças, vestígios ou formas novas.
+
+**Estudar amostras**: acumular 3 amostras (espécies de estudo) ou 5 (raras) permite estudá-las e aprender a forma sem depender de sorte.
+
+### Catálogo biológico
+
+Cada espécie registrada tem uma ficha com: classificação, raridade, origem (como você a obteve e onde ela vive naturalmente), habitat, atributos, habilidades, passivas, características físicas e especiais, movimentação, sentidos, comportamento natural, ecologia (reprodução, presas, predadores e variações regionais), vantagens e desvantagens ambientais, linhagem evolutiva, potencial de evolução (o que falta), compatibilidade com outras famílias e as transformações já liberadas. Espécimes sem forma e espécies ainda não encontradas também aparecem.
+
+### Modalidades de transformação
 
 - **Parcial**: transforma só uma parte (por exemplo, *Garras de Lobo* transforma só as mãos). Dá os status da parte e custa pouca feralização. Habilidades parciais também podem ser usadas **sem estar transformado**, de forma improvisada: custam 40% mais e rendem 15% menos.
-- **Híbrida**: 65% dos status da forma, todas as partes da espécie e suas habilidades parciais.
-- **Completa**: todos os status da forma e a **habilidade exclusiva da forma completa**, como o *Sopro do Dragão*, que só funciona com o corpo inteiro de dragão. É a que mais aumenta a feralização.
-- **Quimera**: partes de espécies diferentes ao mesmo tempo, montadas fora de combate e guardadas (até 4) para reaplicar em combate pelo botão **Transformação**.
+- **Híbrida**: 65% dos status do corpo da espécie, suas habilidades parciais e até 1 a 3 **enxertos** de características de outras espécies (com domínio 2 ou mais). O corpo só comporta uma estrutura por espaço, então só se enxerta o que a espécie base não tem (por exemplo, asas de dragão num corpo de lobo).
+- **Completa**: todos os status da forma e a **habilidade exclusiva da forma completa**, como o *Sopro do Dragão*, que só funciona com o corpo inteiro de dragão. Cada forma altera também a exploração (veja abaixo).
+- **Quimera**: partes de espécies diferentes ao mesmo tempo, montadas fora de combate e guardadas (até 4, híbridos incluídos) para reaplicar em combate.
 
-Em combate, o botão **Transformação** abre um menu (abrir o menu não gasta turno; transformar-se gasta). As habilidades aparecem agrupadas por espécie.
+Em combate, o botão **Transformação** abre um menu (abrir o menu não gasta turno; transformar-se gasta). As habilidades aparecem agrupadas por espécie, e as derivadas de sinergias, de instinto e de especialização têm grupos próprios.
 
-### Feralização
+### Evolução das espécies
 
-A feralização vai de 0 a 100 e sobe a cada semana e a cada turno de combate em forma de besta (mais na completa e nas espécies raras); cai sozinha em forma humana e cai muito com a ação *Meditar para domar a besta*. Faixas: Humano (0), Instinto (25), Besta (50), Quase fera (75) e Feral (100).
+Cada espécie tem uma **linhagem** com estágios (nem todas têm o mesmo número: do Morcego, com 1 evolução, ao Dragão, com 3). A evolução depende de **experiência com a espécie** (turnos em combate, transformações, semanas, habilidades, abates), **domínio**, **habitats explorados**, **alimentação** (carcaças devoradas), **eventos mundiais vividos**, **artefatos** e **desafios**. Use a ação *Evoluir uma espécie*.
 
-- **Completa**: não conversa, não trabalha e não usa lojas humanas.
-- **Híbrida** com feralização 40: as lojas recusam; com 50, não conversa mais.
-- **Em forma humana**: com 75, sem conversas, trabalho e vida social; com 90, nem lojas.
-- Como besta (híbrida ou completa) as pessoas passam a temer você e a relação com elas cai por semana.
-- Com feralização alta, a besta pode **assumir o corpo sozinha**.
-- Em **100** você perde o controle por 4 semanas: só resta vagar pela mata. Ao voltar, perde 30% do ouro, fama e a confiança de várias pessoas, e a feralização cai para 55.
+- **Ramos alternativos**: vários estágios têm mais de um caminho (por exemplo, Lobo-Sombrio, Lobo-de-Gelo ou Lobo-Feroz). A experiência acumula **afinidades** (predador, resistência, velocidade, elemental, sensorial, defensiva) conforme como você usa a espécie, e o jogo sugere o ramo que ela favorece. Quando há mais de um viável, você decide.
+- **Evoluções lendárias**: só 6 das 23 espécies têm um estágio lendário, e ele exige um **encontro com uma lenda** em habitat e estação específicos, só nas áreas profundas, mais domínio 3, nível 5 e muita experiência:
 
-### Fusão de espécimes (nível 5)
+- **Fenrir, o Lobo Ancestral**: Terras geladas, no inverno; evolução lendária de Lobo.
+- **O Urso Ancestral**: Montanha; evolução lendária de Urso.
+- **O Tigre Primordial**: Floresta; evolução lendária de Tigre.
+- **O Roc**: Montanha, no verão; evolução lendária de Águia.
+- **A Fênix Eterna**: Deserto, no verão; evolução lendária de Fênix.
+- **O Dragão Ancestral**: Subsolo; evolução lendária de Dragão.
 
-Funde duas formas com domínio 2 ou mais (custa 30 de energia e aumenta a feralização). Receitas conhecidas:
+### Herança genética
+
+Combinar características não soma tudo. Cada característica (gene) pertence a um espaço do corpo (garras, cabeça, pele, asas, cauda, pernas, **olhos** e **órgãos**) e tem etiquetas (voo, defesa, regeneração, sentido, velocidade, resistência elemental...). O resultado considera:
+
+- **Compatibilidade entre famílias** (mamíferos, aves, répteis, aracnídeos, constructos, dracônicos, místicos e quimeras naturais). Algumas combinam (ave e mamífero; dracônico e constructo) e outras conflitam (constructo e mamífero; aracnídeo e ave).
+- **Estabilidade** (0 a 100): cai com mais espécies, mais características e conflitos; sobe com afinidades e sinergias. Abaixo de 60, a forma rende 20% menos; abaixo de 40, **convulsiona** em combate (dano e feralização).
+- **Custo de manutenção**: híbridos e quimeras gastam energia a cada turno e a cada semana; sem energia a forma se desfaz. Quanto mais complexa a combinação, maior o custo.
+- **Bônus reduzidos**: a combinação nunca soma tudo; cada característica extra rende um pouco menos, e uma quimera complexa não supera automaticamente as formas individuais.
+- **Descoberta**: a estabilidade e as sinergias de uma combinação só ficam conhecidas **depois de testá-la**.
+
+**Herança de habilidades**: certas combinações geram sinergias, com passivas e, em alguns casos, uma habilidade derivada (sempre mais fraca que as das espécies de origem). As sinergias exigem características de espécies diferentes:
+
+| Sinergia | Etiquetas | Efeito | Habilidade derivada |
+|---|---|---|---|
+| Carne Reforçada | regen + defesa | +1 recuperação por turno, +4% resistência | Regeneração Blindada |
+| Predador Veloz | sentido + velocidade | +5% esquiva, +3% dano | Golpe Visado |
+| Fúria Elemental | res_elem + fogo | +10% fogo, +3% resistência | Chama Resistente |
+| Rapina Aérea | voo + ofensa | +4% dano, +3% esquiva | Rapina Aérea |
+| Olhar do Alto | voo + sentido | +8% precisão à distância, +3% furtividade | — |
+| Estrutura Defensiva | res_elem + res_fis | +10% resistência | Muralha de Escamas |
+| Picada Veloz | veneno + velocidade | +4% dano, +2% esquiva | — |
+| Couraça Anfíbia | aquatico + defesa | +5% resistência, +1 recuperação por turno | — |
+
+### Fusão de espécimes e quimeras
+
+No nível 5, a ação *Fundir espécimes* une duas formas com domínio 2 ou mais (custa 30 de energia, mais para espécies raras, e aumenta a feralização). Receitas conhecidas:
 
 - Urso + Águia = **Grifo**
 - Serpente + Morcego = **Wyvern**
@@ -677,40 +713,145 @@ Funde duas formas com domínio 2 ou mais (custa 30 de energia e aumenta a ferali
 - Águia + Raposa = **Fênix**
 - Wyvern + Fênix = **Dragão**
 
-Qualquer outra dupla gera uma **forma única** (por exemplo, Lobo-Tigre), com status somados e reduzidos a 65%, a melhor parte de cada espaço e as habilidades das duas espécies.
+Algumas receitas ficam **escondidas** e são descobertas por experimentação: Serpente + Golem revela o Basilisco; Tigre + Wyvern, a Mantícora; Cervo + Águia, o Hipogrifo. Cada espécie nascida de fusão tem nome próprio, aparência, habilidades, passivas e linhagem. Qualquer outra dupla gera uma **forma única** (por exemplo, Lobo-Tigre), com status somados e reduzidos a 65%, a melhor parte de cada espaço e as habilidades das duas espécies.
 
-### Quimeras Lendárias
-
-Uma quimera com **3 partes de 3 espécies diferentes** é Lendária e ganha um bônus. Combinações livres geram uma quimera própria; algumas receitas dão nome, bônus maior e uma habilidade exclusiva:
+Uma quimera com **3 partes de 3 espécies diferentes** é **Lendária** e ganha um bônus. Combinações livres geram uma quimera própria; algumas receitas dão nome, bônus maior e uma habilidade exclusiva:
 
 - **Colosso Alado** (asas de Dragão, garras de Tigre, pele de Golem): +8% dano, +10% resistência, +4% esquiva, e a habilidade **Queda do Colosso**.
 - **Quimera Clássica** (cabeça de Tigre, pernas de Cervo, cauda de Serpente): +8% dano, +6% esquiva, +4% resistência, e a habilidade **Tríplice Ataque**.
 - **Besta da Noite** (asas de Morcego, cabeça de Coruja, pernas de Aranha): +10% esquiva, +10% furtividade, +4% dano, e a habilidade **Emboscada Noturna**.
 - **Fera Celeste** (asas de Águia, cabeça de Unicórnio, cauda de Fênix): +8% precisão à distância, +2 recuperação por turno, +6% fogo, e a habilidade **Chama Celeste**.
 
+### Especialização
+
+Três caminhos, sem exclusão: pontos vêm de níveis de classe e de evoluções, e você pode investir em todas as árvores. O **foco** (escolhido no nível 2) deixa os nós da árvore 1 ponto mais baratos.
+
+**🐾 Predador**: Caça, perseguição e ataques especializados.
+
+| Nó | Custo | Nível | Efeito |
+|---|---|---|---|
+| Faro de Presa | 1 | 1 | +6% dano contra feras, +2% dano |
+| Perseguição | 1 | 2 | +3% esquiva · habilidade **Perseguição** |
+| Técnica de Caça | 2 | 3 | +3% dano · habilidade **Golpe de Caçador** |
+| Marca da Presa | 2 | 4 | habilidade **Marca da Presa** |
+| Predador Alfa | 3 | 5 | +6% dano, +6% dano contra humanos, +6% dano contra feras |
+
+**🛡️ Guardião**: Defesa, resistência e proteção.
+
+| Nó | Custo | Nível | Efeito |
+|---|---|---|---|
+| Pele Reforçada | 1 | 1 | +5% resistência |
+| Postura Protetora | 1 | 2 | habilidade **Postura Protetora** |
+| Instinto Protetor | 2 | 3 | +4% resistência, +1 recuperação por turno |
+| Interposição | 2 | 4 | habilidade **Interposição** |
+| Bastião Vivo | 3 | 5 | +8% resistência, +1 recuperação por turno |
+
+**🧬 Quimérico**: Combinações, híbridos e quimeras complexas.
+
+| Nó | Custo | Nível | Efeito |
+|---|---|---|---|
+| Afinidade Genética | 1 | 1 | Melhora a estabilidade das combinações. |
+| Sutura Rápida | 1 | 2 | Reduz o custo de manter formas complexas. |
+| Sinergia Ampliada | 2 | 3 | As sinergias rendem 50% mais. |
+| Gene Raro | 2 | 4 | Permite mais uma característica em híbridos e quimeras. |
+| Mestre das Quimeras | 3 | 5 | habilidade **Surto Quimérico** |
+
+### Instinto bestial
+
+O jogo separa dois contadores por espécie:
+
+- **Familiaridade** (experiência geral): cresce com o tempo na forma. Desperta **instintos** (passivas especiais, em 20 e 60) e **reduz a feralização**.
+- **Domínio** (uso das habilidades da espécie): aumenta o poder e reduz o custo das habilidades e, com 30 usos, libera a **técnica exclusiva** da espécie.
+
+Usar muito o lobo desenvolve sentidos de caça; usar muito a águia aprimora a percepção e a movimentação aérea.
+
+### Ecologia
+
+As criaturas vivem em 8 habitats e têm população própria em cada um. A estação do ano (primavera, verão, outono, inverno) muda quem está presente: o urso hiberna, a fênix só aparece no verão.
+
+| Habitat | Áreas profundas exigem | Segredos |
+|---|---|---|
+| Floresta | sentidos, escalada | clareiras antigas e ninhos escondidos |
+| Montanha | voo, escalada | picos e ninhos inacessíveis por terra |
+| Planície | veloz, sentidos | rastros distantes e tocas de caça |
+| Pântano e rios | aquatico | cavernas e tesouros submersos |
+| Subsolo | subterraneo, pequeno | túneis estreitos e câmaras fechadas |
+| Terras geladas | resistente, sentidos | grutas de gelo e rastros sob a neve |
+| Deserto | resistente, subterraneo | oásis ocultos e ruínas enterradas |
+| Ruínas arcanas | sentidos, voo | câmaras de mana e relíquias antigas |
+
+Caçar demais tem consequências: a espécie **desaparece temporariamente**; **predadores sem presas passam fome e atacam povoados**; **presas sem predadores viram praga** e destroem plantações. Eventos mundiais mexem na ecologia (uma Horda multiplica predadores). Use a ação *Observar a ecologia*.
+
+### Exploração
+
+A ação *Explorar em busca de espécimes* leva você a um habitat. Em forma humana você só alcança a **superfície**. Formas com as capacidades certas abrem as **áreas profundas** (mais ouro, segredos, espécies raras e lendas): **voo** (águia, dragão, morcego), **natação** (crocodilo), **escavação** (toupeira, golem), **escalada** (aranha), **sentidos** (lobo, coruja, tigre), **veloz** (cervo, hipogrifo) e **resistente** (urso, golem, escorpião). Combinações também valem: asas de águia em um corpo de lobo dão voo. Em combate, o ambiente dá vantagens e desvantagens a cada forma (o crocodilo rende mais no pântano).
+
+### Feralização
+
+A feralização vai de 0 a 100. Sobe a cada semana e a cada turno em forma de besta, e o ritmo **varia conforme a espécie** (predadores e dracônicos mais, aves e constructos menos), com o **tempo contínuo na mesma forma** (alternar formas e voltar ao normal ajuda) e com a familiaridade. Cai sozinha em forma humana e cai muito com *Meditar para domar a besta*. Faixas: Humano (0), Instinto (25), Besta (50), Quase fera (75) e Feral (100).
+
+- **Completa**: não conversa, não trabalha e não usa lojas humanas.
+- **Híbrida** com feralização 40: as lojas recusam; com 50, não conversa mais.
+- **Em forma humana**: com 75, sem conversas, trabalho e vida social; com 90, nem lojas.
+- Como besta (híbrida ou completa) as pessoas passam a temer você e a relação com elas cai por semana. Lutar como besta numa guerra conta como **desonra**.
+- Com feralização 50 ou mais, a **espécie assume o comportamento**: o predador sente o chamado da caça, a presa entra em pânico, o dracônico cede à ganância e a ave quer voar sem rumo. Você pode resistir (energia) ou ceder (consequências). Constructos não têm instinto.
+- Com feralização alta, a besta pode **assumir o corpo sozinha**. Em **100** você perde o controle por 4 semanas e só resta vagar pela mata. Ao voltar, perde 30% do ouro, fama e a confiança de várias pessoas, e a feralização cai para 55.
+
 ### Formas de animais
 
-Cada forma tem status próprios, 2 ou 3 partes, 3 habilidades únicas (2 parciais e 1 exclusiva da forma completa) e 2 passivas. Os animais já existentes no jogo dão forma pelo nome; Tigre, Águia, Serpente, Aranha e outros também podem ser comprados no mercado negro.
+Cada forma tem status próprios, partes (incluindo olhos e órgãos), 3 habilidades únicas (2 parciais e 1 exclusiva da forma completa), 2 passivas, 2 instintos e 1 técnica exclusiva. Os animais já existentes no jogo dão forma pelo nome.
 
-| Forma | Raridade | Status (completa) | Partes | Habilidades (parcial · completa) | Passivas (em forma · permanente no domínio 3) |
+| Forma | Raridade | Aquisição | Habitat | Status (completa) | Capacidades | Linhagem |
+|---|---|---|---|---|---|---|
+| 🐺 **Lobo** | Comum | derrotar ensina | Floresta, Terras geladas, Montanha | +12% dano, +6% esquiva, +5% dano contra feras | sentidos, veloz | Lobo Alfa → Lobo-Sombrio / Lobo-de-Gelo / Lobo-Feroz → Fenrir |
+| 🐗 **Javali** | Comum | derrotar ensina | Floresta, Planície | +14% resistência, +8% dano | resistente | Javali Furioso → Javali-Colosso / Javali de Guerra |
+| 🐻 **Urso** | Incomum | derrotar ensina | Floresta, Montanha, Terras geladas | +12% dano, +12% resistência | resistente | Urso Veterano → Urso de Guarda / Urso Devastador → Urso Ancestral |
+| 🦊 **Raposa** | Comum | derrotar ensina | Floresta, Planície, Deserto | +10% esquiva, +8% fogo | furtivo, pequeno | Raposa Astuta → Raposa-Espírito / Raposa de Fogo Branco |
+| 🦌 **Cervo** | Comum | derrotar ensina | Floresta, Planície, Ruínas arcanas | +8% esquiva, +6% resistência, +2 recuperação por turno | veloz, sentidos | Cervo Real → Cervo-Aurora / Cervo Veloz |
+| 🦉 **Coruja** | Incomum | derrotar ensina | Floresta, Ruínas arcanas, Montanha | +10% precisão à distância, +10% furtividade, +5% esquiva | voo, sentidos, furtivo | Coruja Sábia → Coruja-Rúnica / Coruja Caçadora |
+| 🦇 **Morcego** | Comum | derrotar ensina | Subsolo, Floresta | +10% esquiva, +8% furtividade | voo, pequeno, sentidos, furtivo | Morcego Sanguessuga |
+| 🐍 **Serpente** | Comum | derrotar ensina | Floresta, Planície, Deserto, Pântano e rios | +6% esquiva, +8% dano | furtivo, pequeno | Víbora Maior → Naja Real / Serpente de Pedra |
+| 🕷️ **Aranha** | Incomum | derrotar ensina | Subsolo, Floresta | +8% esquiva, +8% dano, +4% furtividade | pequeno, escalada, furtivo | Aranha Tecelã → Viúva Negra / Aranha-Sombra |
+| 🐯 **Tigre** | Incomum | derrotar ensina | Floresta, Planície | +18% dano, +6% esquiva | veloz, sentidos, furtivo | Predador Aprimorado → Rei dos Felinos / Tigre-Fantasma → Tigre Primordial |
+| 🦅 **Águia** | Incomum | derrotar ensina | Montanha, Planície | +12% precisão à distância, +8% esquiva | voo, sentidos | Águia Real Adulta → Águia-Tempestade / Águia Caçadora → Roc |
+| 🦁 **Grifo** | Raro | estudo de amostras | Montanha | +16% dano, +10% resistência, +6% esquiva | voo, resistente, sentidos | Grifo Real → Grifo de Guerra / Grifo Guardião |
+| 🦄 **Unicórnio** | Raro | estudo de amostras | Ruínas arcanas, Floresta | +10% resistência, +4 recuperação por turno, +4% esquiva | veloz, sentidos | Unicórnio Radiante |
+| 🗿 **Golem** | Raro | derrotar ensina | Ruínas arcanas, Montanha, Subsolo | +20% resistência, +10% dano | resistente, subterraneo | Golem Reforçado → Golem de Ferro / Golem de Guerra |
+| 🦎 **Wyvern** | Épico | estudo de amostras | Montanha, Ruínas arcanas, Pântano e rios | +16% dano, +6% esquiva, +6% resistência | voo, resistente | Wyvern Adulta → Wyvern Venenosa / Wyvern de Tempestade |
+| 🔥 **Fênix** | Épico | condições e amostras | Ruínas arcanas, Deserto | +20% fogo, +5 recuperação por turno, +6% resistência | voo, resistente | Fênix Radiante → Fênix Eterna |
+| 🐲 **Dragão** | Lendário | condições e amostras | Montanha, Subsolo, Ruínas arcanas | +22% dano, +16% resistência, +20% fogo | voo, resistente | Dragão Adulto → Dragão Rubro / Dragão de Ferro → Dragão Ancestral |
+| 🐊 **Crocodilo** | Incomum | derrotar ensina | Pântano e rios | +14% resistência, +10% dano | aquatico, resistente | Crocodilo Anciano → Dracossauro / Jacaré Blindado |
+| 🦡 **Toupeira** | Comum | derrotar ensina | Subsolo | +10% resistência, +6% esquiva | subterraneo, pequeno | Toupeira Escavadora |
+| 🦂 **Escorpião** | Incomum | derrotar ensina | Deserto | +14% dano, +8% resistência | resistente, pequeno | Escorpião Real → Escorpião-Rei / Escorpião de Obsidiana |
+| 🐉 **Basilisco** | Épico | condições e amostras | Subsolo, Ruínas arcanas | +14% dano, +12% resistência, +4% esquiva | resistente, sentidos | Basilisco Primevo |
+| 🐆 **Mantícora** | Épico | condições e amostras | Deserto, Montanha | +20% dano, +6% esquiva, +6% resistência | voo, sentidos | Mantícora Sanguinária |
+| 🐴 **Hipogrifo** | Raro | estudo de amostras | Planície, Montanha | +10% esquiva, +10% dano, +6% precisão à distância | voo, veloz | Hipogrifo Nobre |
+
+| Forma | Parciais | Completa | Instintos | Técnica exclusiva (domínio 30) | Passivas |
 |---|---|---|---|---|---|
-| 🐺 **Lobo** | Comum | +12% dano, +6% esquiva, +5% dano contra feras | Garras de Lobo, Presas de Lobo, Patas de Lobo | Garras de Lobo, Mordida Dilacerante · **Uivo da Alcateia** | Faro de Lobo · Olfato Lupino |
-| 🐗 **Javali** | Comum | +14% resistência, +8% dano | Presas de Javali, Couro de Javali | Presas de Javali, Couro Grosso · **Investida Selvagem** | Couro Duro · Estômago de Ferro |
-| 🐻 **Urso** | Incomum | +12% dano, +12% resistência | Garras de Urso, Pele de Urso | Patada de Urso, Pelagem Espessa · **Abraço Esmagador** | Vigor de Urso · Hibernação |
-| 🦊 **Raposa** | Comum | +10% esquiva, +8% fogo | Cauda de Raposa, Olhos de Raposa | Rabo Flamejante, Truque da Raposa · **Fogo-Fátuo** | Astúcia · Sorte de Raposa |
-| 🦌 **Cervo** | Comum | +8% esquiva, +6% resistência, +2 recuperação por turno | Chifres de Cervo, Pernas de Cervo | Chifrada, Salto do Cervo · **Brilho de Cristal** | Passo Leve · Frescor da Floresta |
-| 🦉 **Coruja** | Incomum | +10% precisão à distância, +10% furtividade, +5% esquiva | Asas de Coruja, Olhos de Coruja | Rajada de Penas, Visão Noturna · **Voo Arcano** | Silêncio · Sabedoria da Coruja |
-| 🦇 **Morcego** | Comum | +10% esquiva, +8% furtividade | Asas de Morcego, Sonar de Morcego | Guincho Sônico, Mordida Vampírica · **Nuvem de Morcegos** | Eco · Sangue Frio |
-| 🐍 **Serpente** | Comum | +6% esquiva, +8% dano | Presas Venenosas, Cauda de Serpente | Presas Venenosas, Constrição · **Bote da Víbora** | Pele de Escamas · Imunidade |
-| 🕷️ **Aranha** | Incomum | +8% esquiva, +8% dano, +4% furtividade | Quelíceras, Pernas de Aranha, Fiandeira | Picada Paralisante, Teia · **Armadilha de Seda** | Oito Olhos · Teia Fina |
-| 🐯 **Tigre** | Incomum | +18% dano, +6% esquiva | Garras de Tigre, Pernas de Tigre | Garras de Tigre, Salto do Predador · **Rugido do Tigre** | Instinto de Caçador · Presença Felina |
-| 🦅 **Águia** | Incomum | +12% precisão à distância, +8% esquiva | Asas de Águia, Garras de Águia, Visão de Águia | Mergulho Rasante, Visão de Águia · **Rapina** | Olhar Aguçado · Visão Longínqua |
-| 🦁 **Grifo** | Raro | +16% dano, +10% resistência, +6% esquiva | Asas de Grifo, Garras de Grifo, Bico de Grifo | Rasante do Grifo, Bico Dilacerante · **Fúria do Grifo** | Nobreza do Grifo · Coração de Grifo |
-| 🦄 **Unicórnio** | Raro | +10% resistência, +4 recuperação por turno, +4% esquiva | Chifre de Unicórnio, Crina Pura | Chifre Curativo, Aura Pura · **Galope Sagrado** | Pureza · Bênção do Unicórnio |
-| 🗿 **Golem** | Raro | +20% resistência, +10% dano | Pele de Constructo, Punhos de Pedra | Punho de Pedra, Pele de Pedra · **Terremoto** | Pedra Viva · Núcleo Estável |
-| 🦎 **Wyvern** | Épico | +16% dano, +6% esquiva, +6% resistência | Asas de Wyvern, Ferrão de Wyvern | Ferrão de Wyvern, Rasante da Wyvern · **Chuva de Veneno** | Couro de Wyvern · Sangue de Wyvern |
-| 🔥 **Fênix** | Épico | +20% fogo, +5 recuperação por turno, +6% resistência | Asas de Fênix, Plumas de Fênix | Plumas Flamejantes, Lágrima da Fênix · **Renascimento** | Chama Viva · Brasa Eterna |
-| 🐲 **Dragão** | Lendário | +22% dano, +16% resistência, +20% fogo | Asas de Dragão, Escamas de Dragão, Chifres de Dragão | Asas de Dragão, Escamas Dracônicas · **Sopro do Dragão** | Orgulho Dracônico · Sangue de Dragão |
+| 🐺 Lobo | Garras de Lobo, Mordida Dilacerante | **Uivo da Alcateia** | Sentidos de Caça, Fôlego de Matilha | Cerco da Matilha | Faro de Lobo · Olfato Lupino |
+| 🐗 Javali | Presas de Javali, Couro Grosso | **Investida Selvagem** | Couro Calejado, Fúria Cega | Investida Devastadora | Couro Duro · Estômago de Ferro |
+| 🐻 Urso | Patada de Urso, Pelagem Espessa | **Abraço Esmagador** | Gordura Armazenada, Força Descomunal | Rugido do Urso | Vigor de Urso · Hibernação |
+| 🦊 Raposa | Rabo Flamejante, Truque da Raposa | **Fogo-Fátuo** | Passos Leves, Faro de Fogo | Dança das Mil Caudas | Astúcia · Sorte de Raposa |
+| 🦌 Cervo | Chifrada, Salto do Cervo | **Brilho de Cristal** | Passo Leve, Coração da Floresta | Galope do Vento | Passo Leve · Frescor da Floresta |
+| 🦉 Coruja | Rajada de Penas, Visão Noturna | **Voo Arcano** | Visão Noturna, Sentido Arcano | Julgamento da Coruja | Silêncio · Sabedoria da Coruja |
+| 🦇 Morcego | Guincho Sônico, Mordida Vampírica | **Nuvem de Morcegos** | Sonar Afiado, Escuridão Aliada | Chuva de Guinchos | Eco · Sangue Frio |
+| 🐍 Serpente | Presas Venenosas, Constrição | **Bote da Víbora** | Calor Sentido, Veneno Refinado | Bote Mortal | Pele de Escamas · Imunidade |
+| 🕷️ Aranha | Picada Paralisante, Teia | **Armadilha de Seda** | Teia Sensível, Veneno Paralisante | Teia Mortal | Oito Olhos · Teia Fina |
+| 🐯 Tigre | Garras de Tigre, Salto do Predador | **Rugido do Tigre** | Instinto Predador, Passo de Sombra | Salto Mortal | Instinto de Caçador · Presença Felina |
+| 🦅 Águia | Mergulho Rasante, Visão de Águia | **Rapina** | Percepção Aérea, Domínio dos Ventos | Rasante Cruel | Olhar Aguçado · Visão Longínqua |
+| 🦁 Grifo | Rasante do Grifo, Bico Dilacerante | **Fúria do Grifo** | Orgulho de Grifo, Guarda dos Picos | Rugido do Alto | Nobreza do Grifo · Coração de Grifo |
+| 🦄 Unicórnio | Chifre Curativo, Aura Pura | **Galope Sagrado** | Aura Calma, Pureza Radiante | Luz Purificadora | Pureza · Bênção do Unicórnio |
+| 🗿 Golem | Punho de Pedra, Pele de Pedra | **Terremoto** | Corpo de Pedra, Vontade Inabalável | Muralha Viva | Pedra Viva · Núcleo Estável |
+| 🦎 Wyvern | Ferrão de Wyvern, Rasante da Wyvern | **Chuva de Veneno** | Faro de Caça, Veneno Profundo | Rasante Venenoso | Couro de Wyvern · Sangue de Wyvern |
+| 🔥 Fênix | Plumas Flamejantes, Lágrima da Fênix | **Renascimento** | Calor Interior, Cinzas Vivas | Renascer das Cinzas | Chama Viva · Brasa Eterna |
+| 🐲 Dragão | Asas de Dragão, Escamas Dracônicas | **Sopro do Dragão** | Escamas Antigas, Fôlego de Fogo | Rugido Dracônico | Orgulho Dracônico · Sangue de Dragão |
+| 🐊 Crocodilo | Mandíbulas de Crocodilo, Chicote de Cauda | **Rolo da Morte** | Imobilidade Paciente, Mordida de Aço | Mordida da Morte | Pele Reptiliana · Sangue Frio |
+| 🦡 Toupeira | Garras Escavadoras, Faro Subterrâneo | **Abalo Subterrâneo** | Faro das Profundezas, Toca Firme | Desabamento | Toca Segura · Faro de Toupeira |
+| 🦂 Escorpião | Ferroada de Escorpião, Pinças de Escorpião | **Tempestade de Areia Venenosa** | Carapaça Calejada, Veneno Mortal | Ferrão Duplo | Carapaça Dura · Veneno Latente |
+| 🐉 Basilisco | Olhar Petrificante, Couro Petrificado | **Hálito Peçonhento** | Olhar Pesado, Pele Petrificada | Olhar da Morte | Olhar Mortal · Sangue Venenoso |
+| 🐆 Mantícora | Garras de Mantícora, Chuva de Espinhos | **Fúria da Mantícora** | Instinto Alado, Espinhos Afiados | Tempestade de Espinhos | Predador Alado · Espinhos Eternos |
+| 🐴 Hipogrifo | Galope Aéreo, Coice de Hipogrifo | **Investida Alada** | Leveza no Ar, Orgulho Inabalável | Investida Orgulhosa | Leveza · Orgulho Alado |
 
 ## Limitações conhecidas
 

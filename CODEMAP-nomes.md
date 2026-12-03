@@ -167,13 +167,28 @@ Lista automática: funções e variáveis globais definidas no início de linha,
 
 ### `js/23-metamorfo.js`
 
-- Funções: `mmM`, `mmF`, `mmFormas`, `mmLv`, `mmFxTxt`, `mmMatch`, `mmEstado`, `mmXp`, `mmDespertar`, `mmAceitar`, `mmAprender`, `mmVinc`, `mmBloq`, `mmRestr`, `mmPerder`, `mmRetorno`, `mmTick`, `mmLeg`, `mmSet`, `mmReverter`, `mmNomeCur`, `mmCustom`, `mmFusao`, `mmMenuForma`, `mmMenuLista`, `mmMenuParte`, `mmQuimera`, `mmQuimeraFim`, `mmMenuDevorar`, `mmMenuComprar`, `mmMenuVinculo`, `mmMenuFundir`, `mact`, `mmBarra`, `mmHtml`
+- Funções: `mmM`, `mmF`, `mmFormas`, `mmLv`, `mmFxTxt`, `mmMatch`, `mmEstado`, `mmXp`, `mmDespertar`, `mmAceitar`, `mmAprender`, `mmVinc`, `mmBloq`, `mmRestr`, `mmPerder`, `mmRetorno`, `mmTick`, `mmLeg`, `mmMaxGx`, `mmSet`, `mmReverter`, `mmNomeCur`, `mmCustom`, `mmFusaoCusto`, `mmFusao`, `mmMenuForma`, `mmMenuLista`, `mmMenuParte`, `mmQuimera`, `mmQuimeraFim`, `mmMenuDevorar`, `mmMenuComprar`, `mmMenuVinculo`, `mmMenuFundir`, `mact`, `mmBarra`, `mmHtml`
 - Embrulha: `dropMat`, `av`, `tick`, `draw`, `stat`
 
 ### `js/24-metamorfo-combate.js`
 
 - Funções: `mmFx`, `mmSkMove`, `mmMovesMenu`, `mmMenu`, `mmExec`, `mmTurno`
-- Embrulha: `FXs`, `catOf`, `moves`, `doUt`, `ePhase`, `cbEnd`
+- Embrulha: `FXs`, `catOf`, `moves`, `doUt`, `ePhase`, `cbAct`, `cbEnd`
+
+### `data/metamorfo-expansao.js`
+
+- Variáveis e tabelas: `MMNEW`, `MMFUH`, `MMNS`, `MMGT`, `MMCP`, `MMSN`, `MMEST`, `MMHB`, `MMENV`, `MMX`, `MMEV`, `MMLEND`, `MMIN`, `MMSP`
+
+### `js/25-metamorfo-biologia.js`
+
+- Funções: `mmEstacao`, `mmWev`, `mmFam`, `mmRar`, `mmHabAtual`, `mmEvE`, `mmNome`, `mmEvFx`, `mmEvXp`, `mmAff`, `mmEvReq`, `mmEvProx`, `mmEvoluir`, `mmEvSugere`, `mmGeneTags`, `mmGenes`, `mmTemSin`, `mmSpec`, `mmEstab`, `mmAssin`, `mmPrevia`, `mmDescobre`, `mmSinFx`, `mmCaps`, `mmEco`, `mmPres`, `mmEcoCaca`, `mmAbund`, `mmEcoTick`, `mmEcoEvento`, `mmCondOk`, `mmCondTxt`, `mmRegistra`, `mmTentaForma`, `mmKill`, `mmMenuEstudar`, `mmPct`, `mmCompat`, `mmFicha`, `mmCatHtml`
+- Variáveis e tabelas: `MMXT`, `MMRN`, `MMFAMN`
+- Embrulha: `hum`, `mon`, `wevIniciar`, `wevFim`
+
+### `js/26-metamorfo-instinto.js`
+
+- Funções: `mmEsp`, `mmEspBase`, `mmIn`, `mmInstFx`, `mmFamAdd`, `mmDom`, `mmUsoSet`, `mmUsoSemana`, `mmUsoTurno`, `mmAffSkill`, `mmFerRate`, `mmNode`, `mmNodeCusto`, `mmNodeMotivo`, `mmMenuFoco`, `mmMenuEspec`, `mmFocoTick`, `mmComport`, `mmCede`, `mmMenuExplorar`, `mmExplora`, `mmRaro`, `mmLenda`, `mmSkMove3`, `mmMenuEnxerto`, `mmMenuEvoluir`, `mmMenuEcologia`
+- Embrulha: `cbEnd`, `step`, `moves`, `mmBarra`, `mmHtml`, `stat`
 
 ### `js/99-inicio.js`
 

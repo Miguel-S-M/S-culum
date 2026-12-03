@@ -16,9 +16,10 @@ const mv=(c,id)=>__('moves')(c).find(x=>x.id&&x.id.indexOf(id)===0);
 const chamadoBesta=(n=8)=>{for(let i=0;i<n;i++){__('pend=null;XP=null');__('tick')();const p=__('pend');if(p&&/Chamado da Besta/.test(p.x))return p;}return null;};
 // 1) dados
 const ids=Object.keys(MMF);
-ok(ids.length===17,'17 formas de animais');
+const ORIG=['lobo','javali','urso','raposa','cervo','coruja','morcego','serpente','aranha','tigre','aguia','grifo','unicornio','golem','wyvern','fenix','dragao'];
+ok(ORIG.every(i=>MMF[i])&&ids.length===23,'as 17 formas originais continuam e a expansão soma 6 (23 no total)');
 ok(ids.every(i=>MMF[i].sk.length===3&&MMF[i].pv.length===2&&Object.keys(MMF[i].pt).length>=2&&Object.keys(MMF[i].fx).length>=2),'toda forma tem status, 3 habilidades, 2 passivas e ao menos 2 partes');
-const sks=[].concat(...ids.map(i=>MMF[i].sk.map(s=>s[0])));ok(new Set(sks).size===sks.length&&sks.length===51,'51 habilidades únicas');
+const sks=[].concat(...ids.map(i=>MMF[i].sk.map(s=>s[0])));ok(new Set(sks).size===sks.length&&sks.length===69,'69 habilidades únicas (3 por forma)');
 ok(ids.every(i=>MMF[i].sk.filter(s=>s[3]==='full').length===1&&MMF[i].sk.filter(s=>s[3]!=='full').every(s=>MMF[i].pt[s[3]])),'cada forma tem 1 habilidade só de transformação completa e as parciais usam partes que ela tem');
 ok(MMF.dragao.sk.find(s=>s[1]==='Sopro do Dragão')[3]==='full'&&MMF.lobo.sk.find(s=>s[1]==='Garras de Lobo')[3]==='garras','Sopro do Dragão exige forma completa; Garras de Lobo é parcial');
 ok(new Set(ids.map(i=>MMF[i].t)).size===5,'formas de todas as 5 raridades');
@@ -34,7 +35,7 @@ ok(S.me.mm&&__('holds')('metamorfo'),'aceitar cria a classe Metamorfo');
 novo();let M=aceita();__('dropMat')('Lobo selvagem');
 ok(M.fm.lobo===1&&M.carc.lobo===1,'derrotar um lobo ensina a forma e guarda uma carcaça');
 __('dropMat')('Lobo-lunar');ok(M.fm.lobo===1&&M.carc.lobo===2,'derrotar outro lobo não duplica a forma');
-__('dropMat')('Golem de pedra');__('dropMat')('Dragão');ok(M.fm.golem===1&&M.fm.dragao===1,'constructo e dragão também ensinam formas');
+__('dropMat')('Golem de pedra');__('rnd=function(){return .99}');__('dropMat')('Dragão');__('rnd=Math.random');ok(M.fm.golem===1,'constructo ensina a forma ao ser derrotado');ok(!M.fm.dragao&&M.am.dragao===1&&M.carc.dragao===1,'dragão é raro: derrotá-lo nem sempre ensina a forma, mas rende amostra e carcaça');
 novo();aceita();__('dropMat')('Soldado Inimigo');ok(Object.keys(__('mmM')().fm).length===0,'derrotar humanos não ensina forma');
 S.me.mm=null;__('dropMat')('Lobo selvagem');ok(!S.me.mm,'sem a classe, nada acontece');
 // 4) devorar
