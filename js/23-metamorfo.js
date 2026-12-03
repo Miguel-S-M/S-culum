@@ -23,6 +23,13 @@ function mmXp(n){var M=mmM();if(!M)return;var l0=M.lv;M.xp+=n;M.lv=mmLv(M.xp);
     showCards([{t:'NÍVEL DE METAMORFO',r:Math.min(5,M.lv),e:'🐺',h:hh(MMLN[M.lv-1]),n:MMLN[M.lv-1],s:'Nível '+M.lv+' de 5',fx:[MMLIB[M.lv-1]],how:'Experiência de classe: '+M.xp+'.',rn:RN[Math.min(5,M.lv)]}]);}}
 
 /* --- despertar da classe --- */
+function mmPode(){return lvl(2)>=5&&lvl(3)>=5;}
+/* o que falta, por energia: treino, conhecimento ou uma fonte de energia (nível 4 e 5 exigem fonte) */
+function mmFalta(i){var m=S.me,f=[];if(Math.floor(m.tr[i]/15)<5)f.push('treino ('+m.tr[i]+' de 75)');if(1+Math.floor(m.k/8)<5)f.push('conhecimento ('+m.k+' de 32)');if(!src(i))f.push('uma fonte desta energia (despertar da energia ou um aspecto no nível 3)');return f;}
+function mmProgresso(){var m=S&&S.me;if(!m||!m.tr||m.mm)return'';if(Math.max(lvl(2),lvl(3))<3&&Math.max(m.tr[2],m.tr[3])<45)return'';
+  var h='<h2>🐺 Caminho do Metamorfo</h2><div class="kv"><span>Energia Espiritual</span><span>nível '+lvl(2)+' de 5</span></div><div class="kv"><span>Energia Vital</span><span>nível '+lvl(3)+' de 5</span></div>';
+  if(mmPode())return h+'<div class="kv"><span>Situação</span><span>pronto: use a ação Despertar o Metamorfo (categoria Metamorfo)</span></div>';
+  [2,3].forEach(function(i){if(lvl(i)<5){var f=mmFalta(i);if(f.length)h+='<div class="kv"><span>Falta em '+EN[i]+'</span><span>'+f.join('; ')+'</span></div>';}});return h;}
 function mmDespertar(){var m=S.me;
   return{x:'🐺 O Chamado da Besta',d:'Suas energias espiritual e vital chegaram ao ápice e passaram a ressoar juntas. Você sente a pele pedir outras formas: lobo, águia, dragão. Quem segue esse chamado aprende a vestir os animais que derrota ou devora, mas corre o risco de esquecer o próprio rosto. Aceitar?',
    o:[ob('Aceitar o chamado: tornar-me Metamorfo',function(){mmAceitar();}),ob('Recusar por enquanto',function(){m.mmr=S.week+1;lg('Recusou o chamado da besta por enquanto.');})]};}
@@ -159,6 +166,7 @@ function mmMenuFundir(a){var M=mmM(),o=[];
 /* --- ações da classe --- */
 function mact(v,n,d,avf,naf){ACTS.push({v:v,c:'Metamorfo',n:n,d:d});AV[v]=avf;NA[v]=naf;}
 var _mmAv=function(m){return!!m.mm;};
+mact('mm_despertar','Despertar o Metamorfo','Aceita o Chamado da Besta. Exige Energia Espiritual e Vital no nível máximo (5).',function(m){return!m.mm&&mmPode();},function(){XP=function(){return mmDespertar();};return true;});
 mact('mm_forma','Transformar-se','Assume uma transformação parcial, híbrida, completa ou de quimera.',_mmAv,function(){XP=function(){return mmMenuForma();};return true;});
 mact('mm_reverter','Voltar à forma humana','Desfaz a transformação atual.',function(m){return!!m.mm&&!!m.mm.cur;},function(){mmReverter();return true;});
 mact('mm_quimera','Montar quimera','Combina partes de várias espécies numa quimera. Exige nível 4 de Metamorfo.',function(m){return!!m.mm&&m.mm.lv>=4;},function(){XP=function(){return mmQuimera(0,{});};return true;});
@@ -168,7 +176,7 @@ mact('mm_vinculo','Passar tempo com um companheiro','Fortalece o vínculo com um
 mact('mm_meditar','Meditar para domar a besta','Reduz muito a feralização. Custa 10 de energia.',_mmAv,function(){var m=S.me,M=mmM();if(m.en<10){msg('Você precisa de 10 de energia.');return false;}m.en-=10;M.cur=null;M.fer=Math.max(0,M.fer-(12+4*lvl(2)));mmXp(1);lg('Meditou e domou a besta: feralização '+Math.round(M.fer)+'.');return true;});
 mact('mm_fundir','Fundir espécimes','Funde duas formas numa só. Exige nível 5 de Metamorfo.',function(m){return!!m.mm&&m.mm.lv>=5;},function(){if(S.me.en<30){msg('Você precisa de 30 de energia.');return false;}XP=function(){return mmMenuFundir(null);};return true;});
 mact('mm_vagar','Vagar pela mata como besta','Você perdeu o controle e a besta segue o instinto.',function(m){return!!m.mm&&m.mm.lost>0;},function(){var m=S.me;m.h=Math.min(100,m.h+6);lg('A besta vagou pela mata durante a semana.');XP=function(){if(rnd()<.35)foe('hunt',['Lobo selvagem',55,8,14,28]);return null;};return true;});
-FREE.mm_forma=1;FREE.mm_reverter=1;FREE.mm_quimera=1;FREE.mm_devorar=1;FREE.mm_comprar=1;
+FREE.mm_despertar=1;FREE.mm_forma=1;FREE.mm_reverter=1;FREE.mm_quimera=1;FREE.mm_devorar=1;FREE.mm_comprar=1;
 CT.push('Metamorfo');
 
 /* --- feralização na rotina: bloqueia conversa, trabalho e lojas; feralização total deixa só a ação da besta --- */
@@ -182,7 +190,7 @@ var _tkmm=tick;tick=function(){_tkmm();var m=S.me;if(!m||!m.tr||S.over)return;
   else if(!pend&&!XP&&!S.cb&&lvl(2)>=5&&lvl(3)>=5&&(!m.mmr||S.week+1-m.mmr>=20))pend=mmDespertar();};
 
 /* --- interface: faixa de feralização e aba Metamorfo no Status --- */
-function mmBarra(){var M=mmM();if(!M)return'';var r=mmRestr(),h='<h2>🐺 Metamorfo, nível '+M.lv+': '+MMLN[M.lv-1]+'</h2>';
+function mmBarra(){var M=mmM();if(!M)return mmProgresso();var r=mmRestr(),h='<h2>🐺 Metamorfo, nível '+M.lv+': '+MMLN[M.lv-1]+'</h2>';
   h+='<div class="kv"><span>Forma</span><span>'+mmNomeCur()+'</span></div><div class="kv"><span>Feralização</span><span>'+Math.round(M.fer)+' de 100 ('+mmEstado()+')</span></div>';
   if(M.lost>0)h+='<div class="kv"><span>Controle</span><span>perdido: '+M.lost+' semana(s)</span></div>';
   else if(r.length)h+='<div class="kv"><span>Restrições</span><span>'+r.join('; ')+'</span></div>';

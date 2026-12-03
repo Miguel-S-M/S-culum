@@ -31,6 +31,14 @@ __('pend=null');p.o[1].f();ok(S.me.mmr&&!S.me.mm,'recusar adia o chamado');
 S.week+=5;ok(!chamadoBesta(3),'depois de recusar, não insiste logo');
 S.week+=25;p=chamadoBesta();ok(p,'depois de semanas, oferece de novo');__('pend=null');p.o[0].f();
 ok(S.me.mm&&__('holds')('metamorfo'),'aceitar cria a classe Metamorfo');
+// 2b) o jogador vê o caminho e pode pedir o despertar
+novo(false);S.me.tr=[0,0,100,100];S.me.acl=[0,0,0,0];let pr=__('mmProgresso')();ok(/Caminho do Metamorfo/.test(pr)&&/fonte/.test(pr),'sem fonte de energia, o quadro explica o que falta (uma fonte da energia)');
+ok(!__('av')('mm_despertar'),'sem os requisitos, a ação de despertar não aparece');
+novo(false);S.me.tr=[0,0,40,40];S.me.k=8;ok(__('mmProgresso')()==='','muito longe dos requisitos, nada é mostrado');
+novo(false);S.me.tr=[0,0,70,70];S.me.k=100;S.me.acl=[3,3,3,3];pr=__('mmProgresso')();ok(/treino/.test(pr)&&!/fonte/.test(pr),'com fonte mas pouco treino, o quadro mostra o treino que falta');
+novo();ok(__('mmPode')()&&__('av')('mm_despertar')&&/pronto/.test(__('mmProgresso')()),'com Espiritual e Vital no máximo, a ação Despertar o Metamorfo aparece e o quadro avisa');
+V.v='mm_despertar';__('pend=null;XP=null');__('step')();let pa=__('pend');ok(pa&&/Chamado da Besta/.test(pa.x),'a ação abre o Chamado da Besta na hora');
+pa.o[0].f();ok(S.me.mm&&!__('av')('mm_despertar')&&__('av')('mm_forma'),'depois de aceitar, a ação some e as ações da classe aparecem');
 // 3) derrotar um animal ensina a forma
 novo();let M=aceita();__('dropMat')('Lobo selvagem');
 ok(M.fm.lobo===1&&M.carc.lobo===1,'derrotar um lobo ensina a forma e guarda uma carcaça');

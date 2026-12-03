@@ -138,7 +138,7 @@ mact('mm_ecologia','Observar a ecologia','Mostra a abundância de cada espécie 
 FREE.mm_estudar=1;FREE.mm_evoluir=1;FREE.mm_especializar=1;FREE.mm_ecologia=1;
 
 /* --- interface: mais seções na aba Metamorfo e nova aba Catálogo --- */
-var _mmBarra=mmBarra;mmBarra=function(){var h=_mmBarra();if(!h)return h;var M=mmM();return h+'<div class="kv"><span>Estação</span><span>'+MMEST[mmEstacao()]+'</span></div>'+(M.spp?'<div class="kv"><span>Pontos de especialização</span><span>'+M.spp+'</span></div>':'');};
+var _mmBarra=mmBarra;mmBarra=function(){var h=_mmBarra(),M=mmM();if(!h||!M)return h;return h+'<div class="kv"><span>Estação</span><span>'+MMEST[mmEstacao()]+'</span></div>'+(M.spp?'<div class="kv"><span>Pontos de especialização</span><span>'+M.spp+'</span></div>':'');};
 var _mmHtml=mmHtml;mmHtml=function(){var o=_mmHtml(),M=mmM();if(!M)return o;
   var ev=Object.keys(M.fm).filter(function(id){return MMEV[id];});
   if(ev.length)o+='<h4>Evolução</h4>'+ev.map(function(id){var P=mmEvProx(id),E=mmEvE(id);return srow(mmF(id).e,mmNome(id)+' · estágio '+E.st+' · experiência '+Math.floor(E.xp||0),P?P.map(function(p){return p.n+(p.falta.length?' (falta: '+p.falta.join('; ')+')':' (pronto)');}).join(' | '):'Linhagem completa.');}).join('');

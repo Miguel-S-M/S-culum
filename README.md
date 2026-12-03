@@ -626,7 +626,7 @@ O Metamorfo é a classe da **evolução biológica, da adaptação e da experime
 
 ### Como desbloquear
 
-Leve a **Energia Espiritual** e a **Energia Vital** ao nível máximo (5). Em seguida o **Chamado da Besta** é oferecido; se recusar, ele volta depois de 20 semanas. Há duas abas no Status (**Metamorfo** e **Catálogo**) e um quadro de feralização na tela principal.
+Leve a **Energia Espiritual** e a **Energia Vital** ao nível máximo (5). Antes disso, um quadro na tela principal (**Caminho do Metamorfo**) mostra o seu nível nas duas energias e o que falta: treino, conhecimento ou uma **fonte** da energia (os níveis 4 e 5 exigem uma fonte, como um despertar). Quando os requisitos são cumpridos, a ação **Despertar o Metamorfo** (categoria Metamorfo) aparece, e o **Chamado da Besta** também é oferecido sozinho ao passar a semana; se recusar, ele volta depois de 20 semanas e a ação continua disponível. Há duas abas no Status (**Metamorfo** e **Catálogo**) e um quadro de feralização na tela principal.
 
 ### Níveis da classe
 
